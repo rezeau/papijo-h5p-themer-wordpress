@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Official class provenance + real appearance services; no CMS bootstrap/database. */
 if ( 'cli' !== PHP_SAPI || empty( $argv[1] ) ) { exit( 1 ); }
 ob_start(); require __DIR__ . '/run.php'; ob_end_clean();
@@ -11,7 +14,7 @@ use Papijo\H5PThemerWordPress\Runtime\Appearance_Endpoint;
 use Papijo\H5PThemerWordPress\Runtime\Appearance_Service;
 
 define( 'WP_PLUGIN_DIR', dirname( realpath( $argv[1] ) ) );
-define( 'PJH5PWP_FILE', dirname( __DIR__, 2 ) . '/papijo-h5p-themer-wordpress.php' );
+define( 'PJH5PWP_FILE', dirname( __DIR__, 2 ) . '/papijo-h5p-themer.php' );
 $checks = 0; $viewer = 2; $admin_context = true; $ajax_context = false;
 $screen = 'toplevel_page_h5p'; $hooks = array(); $assets = array();
 $caps = array( 1 => array('view_h5p_contents','view_others_h5p_contents'), 2 => array('view_h5p_contents'), 3 => array() );
@@ -36,6 +39,9 @@ function wp_enqueue_script(...$args) { $GLOBALS['assets'][]=$args; }
 function wp_enqueue_style(...$args) { $GLOBALS['assets'][]=$args; }
 function plugins_url($path,$file) { return 'https://wp-test/papijo/'.$path; }
 function esc_attr($value) { return htmlspecialchars($value,ENT_QUOTES,'UTF-8'); }
+// WordPress ingress seam; production wp_unslash removes its added layer once.
+function __($text,$domain) { return $text; }
+function wp_unslash($text) { return stripslashes($text); }
 function esc_html__($text,$domain) { return esc_attr($text); }
 function esc_attr__($text,$domain) { return esc_attr($text); }
 function wp_json_encode($value) { return json_encode($value); }

@@ -27,10 +27,12 @@ final class Owned_WPDB extends \wpdb {
 		throw new Storage_Exception( 'storage_read_failed' );
 	}
 	public function thread_id() {
+		// phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_thread_id -- Observe this private session identity without a query/reconnect; callers detect replacement and uncertain writes. The global wpdb session is not equivalent.
 		try { return $this->dbh instanceof \mysqli ? mysqli_thread_id( $this->dbh ) : 0; }
 		catch ( \Throwable $error ) { return 0; }
 	}
 	public function error_number() {
+		// phpcs:ignore WordPress.DB.RestrictedFunctions.mysql_mysqli_errno -- Read the private connection numeric error without overwriting it; callers distinguish duplicate conflicts, missing tables and unknown write outcomes. wpdb last_error is not equivalent.
 		try { return $this->dbh instanceof \mysqli ? mysqli_errno( $this->dbh ) : 0; }
 		catch ( \Throwable $error ) { return 0; }
 	}

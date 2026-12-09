@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Phase 1C-B: isolated form, authorization, rendering and lifecycle verification. */
 if('cli'!==PHP_SAPI){exit;}
 error_reporting(E_ALL);
@@ -47,7 +50,7 @@ $input=post_for($store,'initialize');$reads=$store->reads;
 $GLOBALS['pjh5pwp_test_cap']=false;rejects($service,$input,'forbidden');same('forbidden',$service->status()['state'],'Unauthorized status');same($reads,$store->reads,'Unauthorized cannot read storage');
 $GLOBALS['pjh5pwp_test_cap']=true;$GLOBALS['pjh5pwp_test_multisite']=true;rejects($service,$input,'forbidden');$GLOBALS['pjh5pwp_test_multisite']=false;
 $bad=$input;$bad['pjh5pwp_nonce']='forged';rejects($service,$bad,'invalid_nonce');same($reads,$store->reads,'Nonce failure before storage read');
-ok($service,$input);same(Schema::initial(),$store->state,'Explicit initial state');rejects($service,$input,'storage_conflict');
+ok($service,$input);same(Schema::initial_with_bundled_theme(),$store->state,'Explicit initial state includes the unpublished editable bundle');rejects($service,$input,'storage_conflict');
 $p='--h5p-theme-background';$colors=fields();$colors[$p]='#aBc';$input=post_for($store,'create','',array_merge(extra(),array('colors'=>$colors)));
 ok($service,$input);same(array($p=>'#aBc'),$store->state['definitions']['example']['colors'],'Sparse override stored');same('daylight',$store->state['definitions']['example']['base_preset']['id'],'Core Add fallback pinned Daylight');same(false,$store->state['publication']['themes']['custom:example'],'New theme unpublished');
 rejects($service,post_for($store,'create','',extra()),'destination_unavailable');
@@ -104,7 +107,7 @@ check(false!==strpos($preview->render(null,array()),'H5P Core defaults'),'Explic
 $malicious=new Theme_Preview(static function(){return '</STYLE><script>evil()</script>';});check(false===strpos($malicious->render(null,array()),'<iframe'),'Unsafe local CSS fails closed');
 $GLOBALS['pjh5pwp_test_cap']=false;same('',$preview->render(null,array()),'Preview access guarded');$html=$view->render($service->status());check(false===strpos($html,'<form'),'Unauthorized rendering has no forms');$GLOBALS['pjh5pwp_test_cap']=true;
 // Menu fallback, precise page-only assets, page-load POST and PRG.
-define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-h5p-themer-wordpress.php');define('PJH5PWP_VERSION','0.1.1-beta.1');
+define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-h5p-themer.php');define('PJH5PWP_VERSION','0.1.1-beta.1');
 $controller=new Admin_Controller(static function()use($service){return $service;});$controller->register();same(array('admin_menu','admin_enqueue_scripts'),array_keys($GLOBALS['pjh5pwp_test_hooks']),'No runtime/profile/activity hooks');
 $menu=array(array('H5P','view_h5p_contents','h5p'));$controller->menu();same('h5p',$GLOBALS['pjh5pwp_test_menus'][0][0],'Verified H5P menu parent');same('pjh5pwp-themes',$GLOBALS['pjh5pwp_test_menus'][0][4],'Unique page slug');
 $controller->assets('foreign-page');same(array(),$GLOBALS['pjh5pwp_test_assets'],'No assets on foreign admin pages');$controller->assets('h5p_page_pjh5pwp-themes');same(2,count($GLOBALS['pjh5pwp_test_assets']),'Only our admin CSS and JS');check(0===strpos($GLOBALS['pjh5pwp_test_inline'][1],"window['pjh5pwp-admin'] = "),'Hyphenated JS identifier uses bracket notation');same('before',$GLOBALS['pjh5pwp_test_inline'][2],'Messages provided before behavior script');

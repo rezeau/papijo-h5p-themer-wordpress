@@ -1,5 +1,5 @@
 LICENSE
-THIRD-PARTY-NOTICES.md
+THIRD-PARTY-NOTICES.txt
 assets/css/admin.css
 assets/css/anonymous-selector.css
 assets/css/preview.css
@@ -95,6 +95,6 @@ includes/wordpress-storage.php
 languages/README.md
 licenses/GPL-2.0.txt
 licenses/MIT-H5P-THEME-PICKER.txt
-papijo-h5p-themer-wordpress.php
+papijo-h5p-themer.php
 presets/moodle-478fed30d2a4.php
 readme.txt

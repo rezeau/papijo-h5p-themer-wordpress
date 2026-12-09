@@ -19,6 +19,50 @@ final class Schema {
 			) ) );
 	}
 
+
+    /** Revision-zero seed for explicit absent-library initialization only; never activation or updates. */
+    public static function initial_with_bundled_theme() {
+        $state = self::initial();
+        $state['definitions']['colorblind_friendly'] = array(
+            'id' => 'colorblind_friendly',
+            'label' => 'Colorblind Friendly',
+            'description' => '',
+            'base_preset' => array( 'id' => 'daylight', 'version' => 'moodle-478fed30d2a4' ),
+            'colors' => array(
+                '--h5p-theme-main-cta-base' => '#164A83',
+                '--h5p-theme-main-cta-light' => '#1B5797',
+                '--h5p-theme-main-cta-dark' => '#10385F',
+                '--h5p-theme-contrast-cta' => '#FFFFFF',
+                '--h5p-theme-contrast-cta-white' => '#164A83',
+                '--h5p-theme-contrast-cta-light' => '#F3F7FC',
+                '--h5p-theme-background' => '#F3F7FC',
+                '--h5p-theme-alternative-base' => '#F3F7FC',
+                '--h5p-theme-alternative-light' => '#F3F7FC',
+                '--h5p-theme-alternative-dark' => '#DFEAF6',
+                '--h5p-theme-alternative-darker' => '#D0E2F5',
+                '--h5p-theme-text-primary' => '#172B4D',
+                '--h5p-theme-text-third' => '#354054',
+                '--h5p-theme-stroke-1' => '#64758B',
+                '--h5p-theme-stroke-2' => '#64758B',
+                '--h5p-theme-stroke-3' => '#64758B',
+                '--h5p-theme-feedback-correct-main' => '#001A33',
+                '--h5p-theme-feedback-correct-secondary' => '#F3F7FC',
+                '--h5p-theme-feedback-correct-third' => '#7088A0',
+                '--h5p-theme-feedback-incorrect-main' => '#331800',
+                '--h5p-theme-feedback-incorrect-secondary' => '#FFF4E5',
+                '--h5p-theme-feedback-incorrect-third' => '#B08055',
+                '--h5p-theme-feedback-neutral-main' => '#172B4D',
+                '--h5p-theme-feedback-neutral-secondary' => '#F3F7FC',
+                '--h5p-theme-feedback-neutral-third' => '#64758B',
+            ),
+            'schema_version' => 2,
+            // Existing definition metadata only; never a global or personal Density default.
+            'density' => 'large',
+        );
+        $state['publication']['themes']['custom:colorblind_friendly'] = false;
+        return $state;
+    }
+
 	public function validate( $state ) {
 		$invalid = array( 'data' => null, 'errors' => array( 'invalid_library_schema' ) );
 		if ( ! is_array( $state ) || count( $state ) !== 5 || ! isset( $state['schema_version'], $state['revision'], $state['settings'], $state['definitions'], $state['publication'] ) ||

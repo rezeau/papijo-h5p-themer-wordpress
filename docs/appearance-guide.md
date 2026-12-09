@@ -32,3 +32,13 @@ visible. The fieldset legend remains semantic and accessible but visually hidden
 Active SNORDIAN suspends Papi Jo playback and Profile controls. Saved preferences
 are retained; Theme administration and transfer remain available. Deactivate the
 standalone Anonymous companion before using integrated 0.3.0.
+
+## Bundled editable custom Theme
+
+Colorblind Friendly is an ordinary custom Theme seeded only when an administrator
+explicitly initializes an absent Theme library. It inherits pinned Daylight,
+starts unpublished and does not change the global default or Density preferences.
+Existing libraries are never seeded or changed; edits and deliberate deletion
+survive updates. Schema::initial() remains the empty-library primitive.
+The name is not a certification of accessibility, WCAG compliance or suitability
+for every color-vision deficiency or H5P activity.

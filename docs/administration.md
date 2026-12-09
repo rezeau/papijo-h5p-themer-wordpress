@@ -7,6 +7,18 @@ are not selectable. Administrator Core/default and Theme-management choices rema
 unchanged by end-user dropdown simplification. See [appearance guide](appearance-guide.md)
 and [installation](installation.md). Active SNORDIAN suspends playback, not Theme management.
 
+To create a custom Theme, duplicate an existing Theme, give it a new name, save it,
+and then edit its colours. Duplicate remains available for all built-in and custom
+Themes; H5P Core defaults remain distinct and cannot be duplicated. New copies
+start unpublished. The overview no longer links to **Add custom theme** and shows
+this guidance above the Theme list.
+
+Phase 2H-ter changes navigation only. The direct `create` route, its form/service
+branches and `Theme_Operations::create_from_default()` remain supported and tested;
+removing a link does not make reachable code dead. The editor, save handling,
+validation and storage paths are shared with Duplicate and are retained. Historical
+Add references below describe that retained path, not the current overview workflow.
+
 The following sections retain historical architecture/checkpoint evidence.
 
 

@@ -30,7 +30,7 @@ final class Admin_Controller {
 		global $menu;
 		$parent=false;
 		foreach((array)$menu as $entry) { if(isset($entry[1],$entry[2]) && 'h5p'===$entry[2] && current_user_can($entry[1])) { $parent=true; break; } }
-		$title=__('Papi Jo H5P Themes','papijo-h5p-themer-wordpress');
+		$title=__('Papi Jo H5P Themes','papijo-h5p-themer');
 		$this->hook=$parent ? add_submenu_page('h5p',$title,$title,'manage_options',self::SLUG,array($this,'render')) : add_options_page($title,$title,'manage_options',self::SLUG,array($this,'render'));
 		if($this->hook) { add_action('load-' . $this->hook,array($this,'load')); }
 	}
@@ -39,12 +39,14 @@ final class Admin_Controller {
 		if(!Admin_Service::allowed()) { wp_die(esc_html(Admin_Messages::text('forbidden')),'',array('response'=>403)); return; }
 		nocache_headers();
 		if(!isset($_SERVER['REQUEST_METHOD']) || 'POST'!==$_SERVER['REQUEST_METHOD']) { return; }
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Admin_Service::allowed gates access; the dispatched Admin/Role/Permission/Transfer service verifies its operation nonce and schema before writes. POST is unslashed once.
 		$this->posted=is_array($_POST)?wp_unslash($_POST):array();
 		// A truncated/oversized PHP POST must not fall through to another operation.
 		if(!$this->posted) { $this->errors=array('upload_or_post_limit'); return; }
 		$op=$this->posted['pjh5pwp_op']??null;
 		if(is_string($op) && in_array($op,array('export','import_preview','import_commit'),true)) {
 			$this->transfer_view='export'===$op?'overview':'import';
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Transfer_Admin::submit verifies capability, operation nonce and snapshot context before export/import; Transfer_Upload validates PHP upload metadata and bounded file bytes.
 			$this->transfer_result=$this->transfers ? call_user_func($this->transfers)->submit($this->posted,is_array($_FILES??null)?$_FILES:array()) : array('errors'=>array('review_unavailable'));
 			$this->posted=array();
 			if(isset($this->transfer_result['download'])) {
@@ -75,7 +77,9 @@ final class Admin_Controller {
 	}
 	public function render() {
 		if(!Admin_Service::allowed()) { wp_die(esc_html(Admin_Messages::text('forbidden')),'',array('response'=>403)); return; }
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only navigation: string is unslashed, then checked against the exact view allowlist below; never authorizes writes.
 		$view=isset($_GET['pjh5pwp_view']) && is_string($_GET['pjh5pwp_view'])?wp_unslash($_GET['pjh5pwp_view']):'overview';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only selection: string is unslashed and length-bounded; Admin_Service::reference and the renderer resolve it strictly and escape output.
 		$source=isset($_GET['pjh5pwp_source']) && is_string($_GET['pjh5pwp_source'])?wp_unslash($_GET['pjh5pwp_source']):'';
 		if(!in_array($view,array('overview','view','create','edit','duplicate','delete','import'),true)) { $view='invalid'; }
 		if($this->transfer_view) { $view=$this->transfer_view; }
@@ -85,24 +89,46 @@ final class Admin_Controller {
 			$view=in_array($op,array('create','edit','duplicate','delete'),true)?$op:'overview'; $source=$this->posted['source'];
 		}
 		$status=call_user_func($this->factory)->status();
-		if('import'===$view) { $this->transfer_result['errors']=$this->errors; echo (new Transfer_View($this->url()))->import_page($status,$this->transfer_result); return; }
-		if('overview'===$view && isset($_GET['pjh5pwp_imported']) && is_string($_GET['pjh5pwp_imported']) && preg_match('/\A(?:[1-9][0-9]?|100)\z/',$_GET['pjh5pwp_imported'])) { echo (new Transfer_View($this->url()))->imported((int)$_GET['pjh5pwp_imported']); }
-		$renderer=new Admin_View($this->url());
-		echo $renderer->render($status,$view,$source,$this->posted,$this->errors,isset($_GET['pjh5pwp_saved']) && '1'===$_GET['pjh5pwp_saved']); // All output escaped by the renderer.
-		if($view==='overview'){echo (new \Papijo\H5PThemerWordPress\Role\Role_View())->render($this->roles(),$this->url(),$this->role_result);}
-		if ($view==='overview') { echo (new \Papijo\H5PThemerWordPress\Anonymous\Permission())->render($this->url(),$this->anonymous_result); }
+		if('import'===$view) {
+            $this->transfer_result['errors']=$this->errors;
+            $html=(new Transfer_View($this->url()))->import_page($status,$this->transfer_result);
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Transfer_View escapes text, URLs and form/data attributes while composing trusted HTML.
+            echo $html;
+            return;
+        }
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Informational count only: the unchanged full-string 1-100 grammar below precedes the integer cast; accepted digits are slash-invariant and cannot authorize an import.
+		$imported=$_GET['pjh5pwp_imported']??null;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Informational exact saved indicator only; never authorizes writes or proves persisted state.
+		$saved=isset($_GET['pjh5pwp_saved']) && '1'===$_GET['pjh5pwp_saved'];
+        if('overview'===$view && is_string($imported) && preg_match('/\A(?:[1-9][0-9]?|100)\z/',$imported)) {
+            $html=(new Transfer_View($this->url()))->imported((int)$imported);
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Transfer_View::imported escapes the formatted count and translated message inside fixed notice markup.
+            echo $html;
+        }
+        $renderer=new Admin_View($this->url());
+        $html=$renderer->render($status,$view,$source,$this->posted,$this->errors,$saved);
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Admin_View contextually escapes dynamic values; preserve its forms, data attributes and sandboxed preview HTML.
+        echo $html;
+        if($view==='overview') {
+            $html=(new \Papijo\H5PThemerWordPress\Role\Role_View())->render($this->roles(),$this->url(),$this->role_result);
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Role_View escapes role labels, result codes, form URLs and attribute values within its fixed form markup.
+            echo $html;
+            $html=(new \Papijo\H5PThemerWordPress\Anonymous\Permission())->render($this->url(),$this->anonymous_result);
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Permission::render escapes translated text, the action URL and nonce; remaining form markup is fixed.
+            echo $html;
+        }
 	}
 	public function assets( $hook ) {
 		if(!$this->hook || $hook!==$this->hook || !Admin_Service::allowed()) { return; }
 		wp_enqueue_style('pjh5pwp-admin',plugins_url('assets/css/admin.css',PJH5PWP_FILE),array(),PJH5PWP_VERSION);
 		wp_enqueue_script('pjh5pwp-admin',plugins_url('assets/js/admin.js',PJH5PWP_FILE),array(),PJH5PWP_VERSION,true);
 		$messages=array(
-			'invalid'=>__('Invalid hexadecimal color. The preview keeps the last valid value.','papijo-h5p-themer-wordpress'),
-			'inherited'=>__('Inherited / starting value. Choose a color to create an explicit override.','papijo-h5p-themer-wordpress'),
-			'expression'=>__('Inherited CSS expression. Enter a hexadecimal color to enable its color picker.','papijo-h5p-themer-wordpress'),
-			'saved'=>__('Saved colors. Changes are not saved until Save is clicked.','papijo-h5p-themer-wordpress'),
-			'unsaved'=>__('Unsaved color changes. Save is required to persist them.','papijo-h5p-themer-wordpress'),
-			'unavailable'=>__('Live preview unavailable; the saved preview and color fields remain available.','papijo-h5p-themer-wordpress'),
+			'invalid'=>__('Invalid hexadecimal color. The preview keeps the last valid value.','papijo-h5p-themer'),
+			'inherited'=>__('Inherited / starting value. Choose a color to create an explicit override.','papijo-h5p-themer'),
+			'expression'=>__('Inherited CSS expression. Enter a hexadecimal color to enable its color picker.','papijo-h5p-themer'),
+			'saved'=>__('Saved colors. Changes are not saved until Save is clicked.','papijo-h5p-themer'),
+			'unsaved'=>__('Unsaved color changes. Save is required to persist them.','papijo-h5p-themer'),
+			'unavailable'=>__('Live preview unavailable; the saved preview and color fields remain available.','papijo-h5p-themer'),
 		);
 		// wp_localize_script emits a variable declaration; a hyphenated key needs bracket notation.
 		wp_add_inline_script('pjh5pwp-admin',"window['pjh5pwp-admin'] = " . wp_json_encode($messages,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) . ';','before');

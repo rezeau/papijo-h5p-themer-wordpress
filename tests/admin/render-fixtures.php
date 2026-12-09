@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** CLI-only static pages for optional disposable-browser tests. Never bootstraps a CMS. */
 if('cli'!==PHP_SAPI){exit;}
 require dirname(__DIR__,2) . '/includes/theme-domain.php';
@@ -14,7 +17,7 @@ use Papijo\H5PThemerWordPress\Admin\Admin_View;
 use Papijo\H5PThemerWordPress\Admin\Admin_Controller;
 $core=isset($argv[1])?Theme_Preview::read_css($argv[1]):null;
 if(null===$core){fwrite(STDERR,"Supply the fixed official H5P variables CSS path.\n");exit(1);}
-define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-h5p-themer-wordpress.php');define('PJH5PWP_VERSION','0.1.1-beta.1');
+define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-h5p-themer.php');define('PJH5PWP_VERSION','0.1.1-beta.1');
 $state=Schema::initial();
 $ref=array('kind'=>'builtin','id'=>'mint','version'=>Preset_Catalog::VERSION);
 $def=(new Theme_Operations())->duplicate($ref,'example','Mint example')['data'];

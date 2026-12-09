@@ -71,7 +71,7 @@ final class Admin_Service {
 		if ( $input['revision'] !== $revision || ! hash_equals( self::context( $state ), $input['pjh5pwp_context'] ) ) { return $this->error( 'storage_conflict' ); }
 		if ( 'initialize' === $op ) {
 			if ( null !== $state || '' !== $source ) { return $this->error( 'malformed_submission' ); }
-			$plan = array( 'data' => Schema::initial(), 'errors' => array() ); $expected = null;
+			$plan = array( 'data' => Schema::initial_with_bundled_theme(), 'errors' => array() ); $expected = null;
 		} else {
 			if ( null === $state ) { return $this->error( 'storage_absent' ); }
 			$expected = $state['revision']; $changes = new Library_Changes();

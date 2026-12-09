@@ -71,6 +71,17 @@ async function run() {
   const sizing = setup([frame]); sizing.items[0].frame.style.height = '1px'; await sizing.start(); await sizing.reply(); await sizing.advance(32); eq(sizing.pending(), true, '1px iframe cannot count as ready');
   sizing.items[0].frame.style.height = '240px'; await sizing.mutate(); await sizing.advance(32); eq(sizing.pending(), true, 'Stale frame height cannot reveal a different body layout');
   sizing.items[0].doc.body.scrollHeight = 240; await sizing.mutate(); await sizing.advance(32); eq(sizing.pending(), false, 'H5P-sized iframe reveals without assigning its height'); sizing.clean();
+  for (const difference of [0, -1, 1, -2, 2]) {
+    const tolerance = setup([frame]);
+    tolerance.items[0].doc.body.scrollHeight = 200 + difference;
+    await tolerance.start(); await tolerance.reply(); await tolerance.advance(32);
+    eq(tolerance.pending(), Math.abs(difference) > 1, 'Stable iframe/body difference ' + difference + ' respects one-pixel tolerance');
+    tolerance.clean();
+  }
+  const unstable = setup([frame]); await unstable.start(); await unstable.reply(); await unstable.advance(16);
+  unstable.items[0].frame.style.height = '201px';
+  await unstable.advance(16);
+  eq(unstable.pending(), true, 'Height changing between reveal frames remains rejected within tolerance'); unstable.clean();
   const timeout = setup(); timeout.items[0].root.stylesReady = false; await timeout.start(); await timeout.reply(); await timeout.advance(14999);
   eq(timeout.pending(), true, '15s window never shortened by initialization scans'); await timeout.advance(1);
   eq(timeout.pending(), false, '15s bound releases native fallback'); eq(timeout.boundaries[0].status.textContent, 'Native fallback', 'Fallback explicitly distinguished');

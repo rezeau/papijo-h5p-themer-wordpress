@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Phase 2A: real appearance/publication services, in-memory WP seams; no database. */
 ob_start(); require __DIR__.'/run.php'; ob_end_clean();
 require dirname(__DIR__,2).'/includes/runtime-wordpress.php';

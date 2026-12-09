@@ -1,0 +1,39 @@
+{
+  "archive_validation": "PASS: exact allowlist, root, entry, metadata, licensing, CRC and canonical ZIP verification",
+  "database_changes": false,
+  "deployment_performed": false,
+  "deterministic_packaging": "PASS: independent builds byte-identical; both verified by release tooling",
+  "development_source_comparison": "100/100 byte-identical",
+  "distribution_files": 100,
+  "format": 1,
+  "installed_distribution_comparison": {
+    "WordPress 7.2 acceptance installation": "100/100 byte-identical; exact inventory",
+    "prior acceptance installation": "100/100 byte-identical; exact inventory"
+  },
+  "installer_bytes": 179212,
+  "installer_filename": "papijo-h5p-themer-0.3.1.zip",
+  "installer_sha256": "027f9457be1f88a4a739a0cacf3ffa09d0169dfcdad916a86fde7223b5e38d1f",
+  "metadata_validation": "PASS: all requested fields",
+  "outstanding_release_blockers": [],
+  "plugin_check": {
+    "evidence": "maintainer-reported",
+    "independently_rerun": false,
+    "result": "Checks complete. No errors found."
+  },
+  "publication_approved": true,
+  "publication_status": "GitHub publication authorized in Phase 4A",
+  "regression_tests_rerun": false,
+  "source_inputs_sha256": "a2f78019fab59f2e9beb31b9943d984634032ccb6f5a7991b3ac34141512c83e",
+  "source_manifest": "docs/release-0.3.1-wp72-inputs.json",
+  "stage": "phase3-definitive-release",
+  "supersedes": {
+    "bytes": 179210,
+    "changed_distribution_files": [
+      "readme.txt"
+    ],
+    "retained_unchanged": true,
+    "sha256": "b6ec63592facafdc1a39d26ca2ee3732bde2bc0306beed04ebe78db7ca35a80e",
+    "stage": "Phase 2I-1 WordPress 7.2 acceptance candidate"
+  },
+  "version": "0.3.1"
+}

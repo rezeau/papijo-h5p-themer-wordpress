@@ -26,7 +26,7 @@ final class Storage_Installation {
 	public function initialize() {
 		$status = $this->status();
 		if ( 'absent' !== $status['state'] ) { return $status; }
-		return $this->commit( null, Schema::initial(), 'initialized' );
+		return $this->commit( null, Schema::initial_with_bundled_theme(), 'initialized' );
 	}
 	public function upgrade() {
 		$status = $this->status();

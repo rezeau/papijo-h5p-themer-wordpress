@@ -1,7 +1,5 @@
 # Slow-network readiness investigation — 11 November 2026
 
-> Public documentation projection: machine paths, private evidence references, local host/profile identifiers and verification fingerprints are replaced with placeholders. Technical findings and original checkpoint claims are retained; historical operator commands are records, not current deployment instructions. The private development original is preserved. Use CONTRIBUTING.md for current commands.
-
 Investigation only. No production or installed files changed; no deployment, database access, WordPress bootstrap, commit, release or version change. The new JavaScript file is a characterization test of existing behavior, not a fix.
 
 ## Finding and remaining uncertainty
@@ -119,3 +117,10 @@ Retain these new characterization cases, updating expected recovery only for exp
 Risks of a future fix include a native-to-personal appearance transition, longer concealment if budgets move, extra requests/resize work, repeated gate arming, focus disruption and stale authority if recovery is not freshly validated. Normal-network successful behavior currently passes unchanged; this investigation introduces none of those production risks.
 
 STOP: investigation complete; exact Chrome trigger awaits evidence. No production fix is implemented or deployed. Await approval before implementation.
+
+## Phase 2H-bis — one-pixel readiness tolerance
+
+For version 0.3.1, the shared authenticated/default readiness gate accepts an absolute iframe/body height difference of at most one CSS pixel. Height must still exceed 1px and remain unchanged across both animation frames. Appearance, qualification, ownership and freshness guards, the 15-second deadline and visibility restoration remain unchanged. This supersedes exact-height-equality descriptions above; historical investigation results remain historical. No content-type or admin exception is introduced.
+
+
+> Public documentation projection: machine paths, private evidence references, local host/profile identifiers and verification fingerprints are replaced with placeholders. Technical findings and original checkpoint claims are retained; historical operator commands are records, not current deployment instructions. The private development original is preserved. Use CONTRIBUTING.md for current commands.

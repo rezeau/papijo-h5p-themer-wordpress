@@ -2,16 +2,18 @@
 (function (factory) {
   'use strict';
   if (typeof module === 'object' && module.exports) { module.exports = factory(); return; }
-  var script = document.currentScript, api = factory();
+  var script = document.currentScript, api;
   if (!script || window['pjh5pwp-theme-controller'] || window.pjh5pwpAnonymousAppearance) { return; }
   try {
+    api = factory(JSON.parse(script.getAttribute('data-pjh5pwp-strings') || '{}'));
     if (script.getAttribute('data-pjh5pwp-bootstrap') === '1') {
       window['pjh5pwp-theme-controller'] = api.bootstrap(window); return;
     }
     var controller = api.create(window, JSON.parse(script.getAttribute('data-pjh5pwp-theme')));
     if (controller) { window['pjh5pwp-theme-controller'] = controller; controller.start(); }
   } catch (error) { /* Missing/altered public attachment metadata stays inert. */ }
-}(function () {
+}(function (messages) {
+  function tr(text) { return messages && typeof messages[text] === 'string' ? messages[text] : text; }
   'use strict';
   var properties = [
     'main-cta-base', 'secondary-cta-base', 'alternative-base', 'background', 'focus',
@@ -152,7 +154,7 @@
       }
       if (e.status) {
         if (success) { e.status.hidden = true; }
-        else { e.status.hidden = false; e.status.setAttribute('data-pjh5pwp-fallback', '1'); e.status.textContent = e.status.getAttribute('data-pjh5pwp-fallback-text') || 'Activity appearance unavailable; showing original styling.'; }
+        else { e.status.hidden = false; e.status.setAttribute('data-pjh5pwp-fallback', '1'); e.status.textContent = e.status.getAttribute('data-pjh5pwp-fallback-text') || tr('Activity appearance unavailable; showing original styling.'); }
       }
       if (success && e.focus && e.focus.isConnected && interaction === e.interaction &&
           (doc.activeElement === doc.body || doc.activeElement === e.focus) && e.node.contains(e.focus)) {
@@ -180,7 +182,7 @@
         if (ids.indexOf(id) === -1 || nodes.filter(function (n) { return n.getAttribute('data-pjh5pwp-pending') === id; }).length !== 1) {
           node.removeAttribute('data-pjh5pwp-pending');
           if (status.length === 1) {
-            if (!valid) { status[0].hidden = false; status[0].setAttribute('data-pjh5pwp-fallback', '1'); status[0].textContent = status[0].getAttribute('data-pjh5pwp-fallback-text') || 'Activity appearance unavailable; showing original styling.'; }
+            if (!valid) { status[0].hidden = false; status[0].setAttribute('data-pjh5pwp-fallback', '1'); status[0].textContent = status[0].getAttribute('data-pjh5pwp-fallback-text') || tr('Activity appearance unavailable; showing original styling.'); }
             else { status[0].hidden = true; }
           } return;
         }
@@ -243,7 +245,7 @@
           jobs.set(id, win.requestAnimationFrame(function () {
             jobs.delete(id);
             if (win.performance.now() >= deadline) { timeout(); return; }
-            if (guard() && (!q.frame || (height > 1 && height === parseFloat(q.frame.style.height) && height === q.doc.body.scrollHeight))) { finish(id, true); }
+            if (guard() && (!q.frame || (height > 1 && height === parseFloat(q.frame.style.height) && Math.abs(height - q.doc.body.scrollHeight) <= 1))) { finish(id, true); }
           }));
         }));
       }
@@ -601,7 +603,7 @@
           stop();
           if (!doc.querySelectorAll('[data-pjh5pwp-auth-reload]').length) {
             var message = doc.createElement('p'); message.setAttribute('data-pjh5pwp-auth-reload', '1'); message.setAttribute('role', 'status');
-            message.textContent = 'Sign-in state changed. Reload this page to use the appropriate H5P appearance.'; doc.body.appendChild(message);
+            message.textContent = tr('Sign-in state changed. Reload this page to use the appropriate H5P appearance.'); doc.body.appendChild(message);
           }
           return;
         }

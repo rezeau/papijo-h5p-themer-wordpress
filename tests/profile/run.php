@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Isolated profile lifecycle/API doubles; no CMS/database bootstrap. */
 if(PHP_SAPI!=='cli'){exit;}
 error_reporting(E_ALL);set_error_handler(static function($n,$m,$f,$l){throw new ErrorException($m,0,$n,$f,$l);});

@@ -1,8 +1,11 @@
-# Papi Jo H5P Themer for WordPress
+# Papijo's H5P Themer
 
-Version **0.3.0** integrates anonymous visitor Theme and Density selection into
-one WordPress plugin. Release preparation is complete only after package and public
-source checks; publication and deployment require separate approval.
+Version **0.3.1** is prepared in development source as the initial WordPress.org
+release. It retains the accepted Theme/Density functionality and adds identity,
+internationalization and compliance refinements. See [release notes](docs/release-notes-0.3.1.md).
+WordPress 7.2 / H5P 1.17.10 / Firefox manual acceptance passed on the WordPress 7.2 acceptance site,
+per maintainer confirmation. Phase 2I-3 updates compatibility metadata only;
+final packaging and publication remain pending final WordPress Plugin Check.
 
 ## Appearance for visitors and signed-in users
 
@@ -30,7 +33,7 @@ Routine success status is visually hidden while the disclosure is closed; warnin
 errors and reload instructions remain visible, and live announcements remain accessible.
 
 The standalone **Papi Jo H5P Themer Anonymous** companion is no longer required.
-Deactivate it before using 0.3.0; do not run it alongside the integrated plugin.
+Deactivate it before using this plugin; do not run it alongside the integrated plugin.
 Standalone browser preferences are not migrated. No elaborate legacy migration is provided.
 
 ## Theme administration and compatibility
@@ -63,16 +66,16 @@ and brief initial anonymous styling delay remain; no unrelated readiness fix is 
 ## Installation, acceptance and license
 
 See [installation](docs/installation.md), [appearance guide](docs/appearance-guide.md),
-[administration](docs/administration.md) and [0.3.0 release notes](docs/release-notes-0.3.0.md).
+[administration](docs/administration.md) and [0.3.1 release notes](docs/release-notes-0.3.1.md).
 Use the dedicated installer ZIP rather than a GitHub-generated source archive.
 Deactivation and deletion preserve plugin-owned data; no automatic uninstall erasure.
 
-The maintainer reports all **13 Firefox acceptance tests and both interface refinement
+Historical 0.3.0 acceptance: the maintainer reports all **13 Firefox acceptance tests and both interface refinement
 tests passed** on accepted 0.3.0-dev.1. These were user-performed tests; Codex did not
 independently reproduce browser acceptance. Final 0.3.0 changes are release metadata
 and documentation only relative to that accepted candidate. Historical evidence remains
 in the repository; the pre-existing administrator preview test failure reproduced on
 v0.2.1 was not addressed or counted as a pass.
 
-GPL-3.0-or-later. See [LICENSE](LICENSE), [third-party notices](THIRD-PARTY-NOTICES.md)
+GPL-3.0-or-later. See [LICENSE](LICENSE), [third-party notices](THIRD-PARTY-NOTICES.txt)
 and the bundled full license texts for preserved attribution and provenance.

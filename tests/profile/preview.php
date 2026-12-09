@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Source-only Profile preview regression/HTML fixtures. No CMS bootstrap or live database. */
 if ( 'cli' !== PHP_SAPI ) { exit; }
 ob_start(); require __DIR__ . '/run.php'; ob_end_clean();
@@ -19,7 +22,7 @@ function plugins_url($path,$file){return '/assets/' . basename($path);}
 $previewAssets=array();
 function wp_enqueue_style(...$args){$GLOBALS['previewAssets'][]=array('style',$args);}
 function wp_enqueue_script(...$args){$GLOBALS['previewAssets'][]=array('script',$args);}
-define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-h5p-themer-wordpress.php');
+define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-h5p-themer.php');
 define('PJH5PWP_VERSION','0.1.1-beta.1');
 function preview_data($html){
     check(1===preg_match('/data-pjh5pwp-profile-preview="([^"]+)"/',$html,$match),'Preview payload exists');

@@ -16,7 +16,7 @@ final class Profile_Preview {
 			return ( new \Papijo\H5PThemerWordPress\Compatibility\Snordian_Compatibility( new \Papijo\H5PThemerWordPress\Compatibility\WordPress_Environment() ) )->inspect()['active'];
 		};
 	}
-	private function t( $text ) { return __( $text, 'papijo-h5p-themer-wordpress' ); }
+	private function t( $text ) { return $text; }
 	/** Call only after the controller's own-user/role/storage guards. Never send definitions to JS. */
 	public function render( $state, array $choices, $selected ) {
 		$resolver = new Palette_Resolver();
@@ -28,32 +28,32 @@ final class Profile_Preview {
 			if ( $resolved['errors'] && 'site_default' === $token ) { $resolved = $resolver->resolve( null ); }
 			if ( $resolved['errors'] ) { continue; }
 			// Even an unpublished global contributes colors only, never its identity/definition.
-			$label = $this->t( 'site_default' === $token ? 'Site default' : $choice['label'] );
+			$label = ( 'site_default' === $token ? __( 'Site default', 'papijo-h5p-themer' ) : $choice['label'] );
 			$themes[$token] = array( 'label' => $label, 'colors' => (object) Theme_Preview::colors( $resolved['data']['colors'] ) );
 		}
 		if ( 'keep_saved' === $selected && isset( $themes['site_default'] ) ) {
-			$themes['keep_saved'] = array( 'label' => $this->t('Saved preference unavailable; previewing site default'), 'colors' => $themes['site_default']['colors'] );
+			$themes['keep_saved'] = array( 'label' => $this->t( __( 'Saved preference unavailable; previewing site default', 'papijo-h5p-themer' ) ), 'colors' => $themes['site_default']['colors'] );
 		}
-		$summary = '<details class="pjh5pwp-profile-preview"><summary>' . esc_html( $this->t('Preview selected Theme') ) . '</summary>';
-		$unavailable = $this->t('Theme preview unavailable. Your preference controls remain available.');
+		$summary = '<details class="pjh5pwp-profile-preview"><summary>' . esc_html( $this->t( __( 'Preview selected Theme', 'papijo-h5p-themer' ) ) ) . '</summary>';
+		$unavailable = $this->t( __( 'Theme preview unavailable. Your preference controls remain available.', 'papijo-h5p-themer' ) );
 		if ( ! isset( $themes[$selected] ) ) { return $summary . '<p>' . esc_html( $unavailable ) . '</p></details>'; }
 		$initial = $themes[$selected];
 		$document = $this->renderer->document( (array) $initial['colors'], $initial['label'], true );
 		if ( null === $document ) { return $summary . '<p>' . esc_html( $unavailable ) . '</p></details>'; }
 		$messages = array(
-			'current' => $this->t('Preview of the current selection. Update Profile is required to save changes.'),
-			'unsaved' => $this->t('Preview of an unsaved selection. Update Profile is required to save changes.'),
+			'current' => $this->t( __( 'Preview of the current selection. Update Profile is required to save changes.', 'papijo-h5p-themer' ) ),
+			'unsaved' => $this->t( __( 'Preview of an unsaved selection. Update Profile is required to save changes.', 'papijo-h5p-themer' ) ),
 			'unavailable' => $unavailable,
-			'title' => $this->t('Selected Theme preview'),
+			'title' => $this->t( __( 'Selected Theme preview', 'papijo-h5p-themer' ) ),
 		);
 		$data = array( 'properties' => Color_Properties::supported(), 'themes' => $themes, 'messages' => $messages );
 		$json = wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 		if ( ! is_string( $json ) ) { return $summary . '<p>' . esc_html( $unavailable ) . '</p></details>'; }
-		$html = $summary . '<p>' . esc_html( $this->t('Representative colors only; activities may look different. Density is not applied.') ) . '</p>';
+		$html = $summary . '<p>' . esc_html( $this->t( __( 'Representative colors only; activities may look different. Density is not applied.', 'papijo-h5p-themer' ) ) ) . '</p>';
 		try { $suspended = (bool) call_user_func( $this->snordian ); } catch ( \Throwable $error ) { $suspended = false; }
 		if ( $suspended ) { $html .= '<p>' . esc_html( $this->t("SNORDIAN controls activity appearance while active. This isolated sample shows Papi Jo colors only.") ) . '</p>'; }
 		$html .= '<div data-pjh5pwp-profile-preview="' . esc_attr( $json ) . '"><p class="pjh5pwp-profile-preview-status" role="status" aria-live="polite" aria-atomic="true">' . esc_html( $messages['current'] ) . '</p>';
 		$html .= '<iframe title="' . esc_attr( $messages['title'] . ': ' . $initial['label'] ) . '" sandbox="allow-same-origin" height="280" srcdoc="' . esc_attr( $document ) . '"></iframe></div>';
-		return $html . '<noscript><p>' . esc_html( $this->t('With JavaScript disabled, this preview shows the selection at page load.') ) . '</p></noscript></details>';
+		return $html . '<noscript><p>' . esc_html( $this->t( __( 'With JavaScript disabled, this preview shows the selection at page load.', 'papijo-h5p-themer' ) ) ) . '</p></noscript></details>';
 	}
 }

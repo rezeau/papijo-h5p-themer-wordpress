@@ -10,7 +10,7 @@ function current_user_can($cap) { if('view_h5p_contents'===$cap){return $GLOBALS
 function is_multisite() { return $GLOBALS['pjh5pwp_test_multisite']; }
 function wp_create_nonce($action) { return hash('sha256','test-user-session:' . $action); }
 function wp_verify_nonce($nonce,$action) { return hash_equals(wp_create_nonce($action),$nonce); }
-function __($text,$domain) { if('papijo-h5p-themer-wordpress'!==$domain){throw new RuntimeException('Wrong text domain');} return $text; }
+function __($text,$domain) { if('papijo-h5p-themer'!==$domain){throw new RuntimeException('Wrong text domain');} return $text; }
 function esc_html($text) { return htmlspecialchars($text,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8'); }
 function esc_attr($text) { return esc_html($text); }
 function esc_url($text) { return esc_html($text); }

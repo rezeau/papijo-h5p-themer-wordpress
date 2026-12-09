@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 ob_start();require __DIR__.'/run.php';ob_end_clean();
 require dirname(__DIR__,2).'/includes/Admin/class-admin-service.php';
 $checks=0;$actor=2;$administrator=false;set_roles(array('subscriber'));

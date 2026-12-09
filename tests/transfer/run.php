@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Isolated colors-only transfer checks. No CMS, filesystem writes or database. */
 if ( 'cli' !== PHP_SAPI ) { exit; }
 error_reporting( E_ALL );

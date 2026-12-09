@@ -3,7 +3,7 @@
 CONTRIBUTING.md
 LICENSE
 README.md
-THIRD-PARTY-NOTICES.md
+THIRD-PARTY-NOTICES.txt
 assets/css/admin.css
 assets/css/anonymous-selector.css
 assets/css/preview.css
@@ -32,6 +32,7 @@ docs/phase-1cc-https-investigation.md
 docs/phase-1cc-preflight.md
 docs/phase-1cd-verification.md
 docs/phase-2a-anonymous-php.md
+docs/phase-2a-identity-implementation.md
 docs/phase-2a-verification.md
 docs/phase-2ah-deployment.md
 docs/phase-2ah-verification.md
@@ -65,9 +66,13 @@ docs/public-source-preparation.md
 docs/release-0.3.0-dev-inputs.json
 docs/release-0.3.0-dev.1-inputs.json
 docs/release-0.3.0-inputs.json
+docs/release-0.3.1-final.json
+docs/release-0.3.1-inputs.json
+docs/release-0.3.1-wp72-inputs.json
 docs/release-candidate-0.1.1.json
 docs/release-candidate-0.2.0-beta.1.json
 docs/release-candidate-0.2.0.json
+docs/release-candidate-0.3.1.json
 docs/release-candidate-beta1.json
 docs/release-candidate-beta2.json
 docs/release-candidate-beta3.json
@@ -82,6 +87,7 @@ docs/release-notes-0.1.1.md
 docs/release-notes-0.2.0.md
 docs/release-notes-0.2.1.md
 docs/release-notes-0.3.0.md
+docs/release-notes-0.3.1.md
 docs/release-preparation.md
 docs/release-tooling.md
 docs/release-zip-allowlist.txt
@@ -198,7 +204,7 @@ includes/wordpress-storage.php
 languages/README.md
 licenses/GPL-2.0.txt
 licenses/MIT-H5P-THEME-PICKER.txt
-papijo-h5p-themer-wordpress.php
+papijo-h5p-themer.php
 presets/moodle-478fed30d2a4.php
 readme.txt
 tests/admin-transfer/http-dom.py
@@ -215,6 +221,7 @@ tests/admin/run.php
 tests/admin/ux-regressions.php
 tests/admin/wordpress-doubles.php
 tests/domain/backdrop-memory.php
+tests/domain/bundled-theme.php
 tests/domain/in-memory-store.php
 tests/domain/run.php
 tests/export/run.php
@@ -223,6 +230,11 @@ tests/fixtures/plugins/h5p/h5p-php-library/h5p.classes.php
 tests/fixtures/plugins/h5p/h5p.php
 tests/fixtures/plugins/h5p/public/class-h5p-plugin.php
 tests/fixtures/plugins/snordians-h5p-themer/snordians-h5p-themer.php
+tests/fixtures/releases/0.2.1-candidate.json
+tests/fixtures/releases/0.2.1-entry.php.txt
+tests/fixtures/releases/0.2.1-inputs.json
+tests/fixtures/releases/g4-README.md
+tests/fixtures/releases/g4-entry.php.txt
 tests/fixtures/snordian-marker.php
 tests/import/mysql.php
 tests/import/run.php
@@ -244,6 +256,7 @@ tests/profile/preview-browser.js
 tests/profile/preview.php
 tests/profile/run.php
 tests/profile/suspension.php
+tests/release/test_identity.py
 tests/release/test_tooling.py
 tests/roles/admin-regressions.php
 tests/roles/mysql.php

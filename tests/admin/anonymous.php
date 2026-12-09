@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Administrator page routing with isolated CMS doubles; no database. */
 require dirname(__DIR__,2).'/includes/theme-domain.php';
 require dirname(__DIR__,2).'/includes/wordpress-storage.php';

@@ -157,5 +157,9 @@ The fix needs no preference-storage, schema or resolution-semantic changes. It r
 
 At the original planning checkpoint, only this document had been created and implementation awaited authorization. The final local status above supersedes that historical gate. **Current stop: documentation finalized; await further instructions.**
 
+## Phase 2H-bis — one-pixel readiness tolerance
+
+For version 0.3.1, the shared authenticated/default readiness gate accepts an absolute iframe/body height difference of at most one CSS pixel. Height must still exceed 1px and remain unchanged across both animation frames. Appearance, qualification, ownership and freshness guards, the 15-second deadline and visibility restoration remain unchanged. This supersedes exact-height-equality descriptions above; historical investigation results remain historical. No content-type or admin exception is introduced.
+
 
 > Public documentation projection: machine paths, private evidence references, local host/profile identifiers and verification fingerprints are replaced with placeholders. Technical findings and original checkpoint claims are retained; historical operator commands are records, not current deployment instructions. The private development original is preserved. Use CONTRIBUTING.md for current commands.

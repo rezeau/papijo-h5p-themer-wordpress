@@ -1,5 +1,10 @@
 <?php
 /** Inert administration definitions. @license GPL-3.0-or-later */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 require_once __DIR__ . '/roles.php';
 require_once __DIR__ . '/Anonymous/class-permission.php';
 require_once __DIR__ . '/Admin/class-admin-service.php';

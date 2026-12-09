@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Import service + real adapter against isolated SQL doubles. No live CMS/DB. */
 if ( 'cli' !== PHP_SAPI ) { exit; }
 error_reporting( E_ALL );

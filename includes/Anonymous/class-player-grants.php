@@ -11,7 +11,7 @@ final class Player_Grants {
     }
     public static function page($url) {
         if (!is_string($url) || strlen($url)>2048 || preg_match('/[\x00-\x20\x7f\\\\]/',$url)) { return null; }
-        $p=parse_url($url);
+        $p=wp_parse_url($url);
         if (!is_array($p) || isset($p['fragment']) || isset($p['user']) || isset($p['pass'])) { return null; }
         return ($p['path']??'/').(isset($p['query'])?'?'.$p['query']:'');
     }

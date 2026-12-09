@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Isolated runtime contracts; real domain/profile/role services, disposable doubles only. */
 if ( 'cli' !== PHP_SAPI ) { exit; }
 error_reporting( E_ALL );

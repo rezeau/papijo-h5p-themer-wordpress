@@ -41,7 +41,7 @@ def project_document(data):
     text = EVIDENCE_PATH.sub('PRIVATE_EVIDENCE_OMITTED', text)
     text = FINGERPRINT.sub('PRIVATE_VERIFICATION_DIGEST_OMITTED', text)
     text = PROFILE.sub('BROWSER_PROFILE_OMITTED', text)
-    text = re.sub(r'\bwp-test\b', 'acceptance.example.test', text)
+    text = re.sub(r'\bwp-(?:72-)?test\b', 'acceptance.example.test', text)
     if text != original:
         banner = ('\n\n> Public documentation projection: machine paths, private evidence references, '
                   'local host/profile identifiers and verification fingerprints are replaced with '
@@ -80,14 +80,19 @@ def validate_links(files):
             if re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:', target) or target.startswith('#'):
                 continue
             # Resolve the link lexically against the in-memory projection, never the filesystem.
-            parts = name.split('/')[:-1]
+            # Frozen root README fixture retains its original link base.
+            parts = [] if name == 'tests/fixtures/releases/g4-README.md' else name.split('/')[:-1]
             for part in unquote(target.split('#')[0]).split('/'):
                 if part == '..':
                     require(bool(parts), 'Documentation link escapes repository: ' + name)
                     parts.pop()
                 elif part not in ('', '.'):
                     parts.append(part)
-            require('/'.join(parts) in files, 'Broken public documentation link: ' + name + ' -> ' + target)
+            resolved = '/'.join(parts)
+            # The frozen README predates the notices extension rename.
+            if name == 'tests/fixtures/releases/g4-README.md' and resolved == 'THIRD-PARTY-NOTICES.md':
+                resolved = 'THIRD-PARTY-NOTICES.txt'
+            require(resolved in files, 'Broken public documentation link: ' + name + ' -> ' + target)
 
 
 def prepare(root):

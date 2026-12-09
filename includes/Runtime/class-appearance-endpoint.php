@@ -19,14 +19,17 @@ final class Appearance_Endpoint {
 		add_action( 'init', array( $this, 'guard' ), 0 );
 	}
 	private function targeted() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Exact slash-invariant action routing only selects early protections; request_error enforces same-origin/custom-header and exact schema, plus administration nonce/content checks.
 		return wp_doing_ajax() && ( self::ACTION === ( $_GET['action'] ?? null ) ||
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Exact POST/REQUEST action match cannot authorize appearance; request_error and server-derived viewer identity control disclosure. Malformed action values cannot match.
 			self::ACTION === ( $_POST['action'] ?? null ) || self::ACTION === ( $_REQUEST['action'] ?? null ) );
 	}
 	public function cors_origins( $origins ) { return $this->targeted() ? array() : $origins; }
 	public function guard() {
 		if ( ! $this->targeted() ) { return; }
 		$this->send_headers();
-		$error = $this->request_error( $_SERVER, $_GET, $_POST, home_url( '/' ), admin_url() );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- Early read-only rejection through request_error: method, same-origin/header and schema checks; administration transport additionally requires session nonce and content ownership/access.
+		$error = $this->request_error( WordPress_Context::request_server(), $_GET, $_POST, home_url( '/' ), admin_url() );
 		if ( null !== $error ) { $this->send( $this->response( $error[0], $this->suspended( $error[1] ), null ) ); }
 	}
 
@@ -89,6 +92,7 @@ final class Appearance_Endpoint {
 		wp_send_json( $response['body'], $response['status'] );
 	}
 	public function handle() {
-		$this->send( $this->respond( $_SERVER, $_GET, $_POST, home_url( '/' ), admin_url() ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- respond applies request_error and server-derived identity; read-only frontend transport intentionally has no nonce, while administration requires session nonce and content authorization.
+		$this->send( $this->respond( WordPress_Context::request_server(), $_GET, $_POST, home_url( '/' ), admin_url() ) );
 	}
 }

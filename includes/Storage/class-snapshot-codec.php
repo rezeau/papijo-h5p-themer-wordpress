@@ -12,6 +12,7 @@ final class Snapshot_Codec {
 	}
 	public function decode( $bytes ) {
 		if ( ! is_string( $bytes ) || strlen( $bytes ) > self::MAX_BYTES ) { throw new Storage_Exception( 'malformed_storage' ); }
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- Production integrity boundary: convert unserialize warnings to a constant malformed_storage exception without leaking bytes/paths; finally restores the previous handler. Not debug output.
 		set_error_handler( static function () { throw new Storage_Exception( 'malformed_storage' ); } );
 		try {
 			$value = unserialize( $bytes, array( 'allowed_classes' => false ) );

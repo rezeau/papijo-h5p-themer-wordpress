@@ -66,6 +66,11 @@ foreach (array('ux_a','ux_b') as $defaultId) {
 	same($uxWrites, $uxStore->writes, 'Catalog rendering does not write');
 	check(false !== strpos($uxHtml, '<p>Manage H5P color themes, publication settings, and the global default theme. Learners can configure their Theme and Density preferences in their WordPress profiles when enabled.</p>'), 'Current administration description');
 	check(false === strpos($uxHtml, 'playback styling and Density application are not implemented'), 'Obsolete administration description removed');
+	check(false === strpos($uxHtml, '>Add custom theme</a>'), 'Add custom theme navigation removed');
+	check(false === strpos($uxHtml, esc_url($uxView->link('create'))), 'No create route linked from overview');
+	$uxHelp = '<p>To create a custom Theme, duplicate an existing Theme, give it a new name, save it, and then edit its colours.</p>';
+	same(1, substr_count($uxHtml, $uxHelp), 'Exact custom Theme creation guidance shown once');
+	check(strpos($uxHtml, $uxHelp) < strpos($uxHtml, '<table'), 'Creation guidance precedes Theme list');
 	foreach (array('ux_a','ux_b') as $id) {
 		$row = ux_catalog_row($uxHtml, 'custom:' . $id);
 		$labels = $id === $defaultId ? array('Edit / rename', 'Duplicate', 'Export colors') : array('Edit / rename', 'Duplicate', 'Delete', 'Export colors');

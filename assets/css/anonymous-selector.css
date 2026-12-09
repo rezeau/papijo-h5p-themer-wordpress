@@ -9,6 +9,7 @@
 
 /* Keep semantics/live announcements while removing redundant visual content. */
 .pjh5pwp-anonymous-selector legend,
+.pjh5pwp-anonymous-selector [role="status"][data-pjh5pwp-loading="1"],
 .pjh5pwp-anonymous-selector details:not([open]) ~ [role="status"][data-pjh5pwp-routine="1"] {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%);

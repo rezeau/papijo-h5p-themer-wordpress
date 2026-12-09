@@ -21,12 +21,14 @@ import prepare_public_source as public
 
 HEADER = """<?php
 /**
- * Plugin Name: Papi Jo H5P Themer for WordPress
+ * Plugin Name: Papijo's H5P Themer
  * Description: Synthetic test fixture, not a release.
+ * Author: Joseph Rézeau (papijo)
+ * Author URI: https://www.rezeau.org/
  * Version: 0.1.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
- * Text Domain: papijo-h5p-themer-wordpress
+ * Text Domain: papijo-h5p-themer
  * Domain Path: /languages
  * License: GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -41,12 +43,14 @@ def synthetic_files():
     files = {p: b'Synthetic resource; no production implementation.\n' for p in paths}
     for p in common.LICENSE_DIGESTS:
         files[p] = (ROOT / p).read_bytes()
-    files['THIRD-PARTY-NOTICES.md'] = (ROOT / 'THIRD-PARTY-NOTICES.md').read_bytes()
-    files[common.ENTRY] = HEADER.encode()
-    files['readme.txt'] = b'''=== Synthetic fixture ===
+    files['THIRD-PARTY-NOTICES.txt'] = (ROOT / 'THIRD-PARTY-NOTICES.txt').read_bytes()
+    files[common.ENTRY] = HEADER.encode('utf-8')
+    files['readme.txt'] = b'''=== Papijo's H5P Themer ===
+Contributors: papijo
 Requires at least: 6.5
 Requires PHP: 7.4
 Stable tag: 0.1.0
+Tested up to: 7.2
 License: GPL-3.0-or-later
 == Changelog ==
 = 0.1.0 =
@@ -98,18 +102,21 @@ class ReleaseTests(unittest.TestCase):
 
     def test_real_source_audit_does_not_create_archive(self):
         # Real source is only audited, never passed to archive_bytes/build.
-        files, manifest = packaging.audit(ROOT, '0.2.1')
-        self.assertEqual(93, len(files))
-        self.assertEqual('0.2.1', manifest['version'])
+        files, manifest = packaging.audit(ROOT, '0.3.1')
+        self.assertEqual(100, len(files))
+        self.assertEqual('0.3.1', manifest['version'])
         self.assertEqual(['6.5', '7.4'], [manifest['requires_wordpress'], manifest['requires_php']])
 
     def test_candidate_metadata_and_requested_acknowledgments(self):
         candidate = json.loads((ROOT / 'docs/release-candidate-0.2.0.json').read_text(encoding='utf-8'))
-        _files, current_manifest = packaging.audit(ROOT, '0.2.1')
+        # Frozen evidence is checked against frozen bytes, never today's source.
+        legacy_entry = 'papijo-h5p-themer-wordpress.php'
+        _files = {legacy_entry: (ROOT / 'tests/fixtures/releases/g4-entry.php.txt').read_bytes()}
+        current_manifest = json.loads((ROOT / 'docs/release-0.3.0-inputs.json').read_text())
         manifest = json.loads((ROOT / 'docs/release-g4-inputs.json').read_text(encoding='utf-8'))
         self.assertEqual(manifest['version'], candidate['version'])
         self.assertEqual('v' + manifest['version'], candidate['proposed_tag'])
-        self.assertEqual(common.SLUG + '-' + manifest['version'] + '.zip', candidate['installer_filename'])
+        self.assertEqual('papijo-h5p-themer-wordpress' + '-' + manifest['version'] + '.zip', candidate['installer_filename'])
         self.assertEqual(93, candidate['installer_files'])
         self.assertRegex(candidate['installer_sha256'], r'^[0-9a-f]{64}$')
         # Frozen E4/beta.1 checks remain mandatory alongside the current candidate.
@@ -119,7 +126,7 @@ class ReleaseTests(unittest.TestCase):
         previous = json.loads((ROOT / 'docs/release-candidate-beta1.json').read_text(encoding='utf-8'))
         self.assertEqual('0.1.1-beta.1', previous['version'])
         self.assertEqual('v0.1.1-beta.1', previous['proposed_tag'])
-        self.assertEqual(common.SLUG + '-0.1.1-beta.1.zip', previous['installer_filename'])
+        self.assertEqual('papijo-h5p-themer-wordpress' + '-0.1.1-beta.1.zip', previous['installer_filename'])
         self.assertEqual(84, previous['installer_files'])
         self.assertEqual('69e45c7ad8f82f839d597cb03a6c7b2cc793b61b2403118a7e3e017f8f2fe703', previous['installer_sha256'])
         self.assertEqual(frozen['inputs_sha256'], previous['source_inputs_sha256'])
@@ -130,7 +137,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(common.digest(common.canonical(f3_body)), f3_inputs['inputs_sha256'])
         self.assertEqual('0.1.1-beta.2', beta2['version'])
         self.assertEqual('v0.1.1-beta.2', beta2['proposed_tag'])
-        self.assertEqual(common.SLUG + '-0.1.1-beta.2.zip', beta2['installer_filename'])
+        self.assertEqual('papijo-h5p-themer-wordpress' + '-0.1.1-beta.2.zip', beta2['installer_filename'])
         self.assertEqual(93, beta2['installer_files'])
         self.assertEqual(153067, beta2['installer_bytes'])
         self.assertEqual('d34a219723acf687fa685de4c8b9555de879be065b06b2457d3669f039f76e7b', beta2['installer_sha256'])
@@ -151,7 +158,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual('F6', beta3['candidate_stage'])
         self.assertTrue(beta3['github_prerelease'])
         self.assertEqual('v0.1.1-beta.3', beta3['proposed_tag'])
-        self.assertEqual(common.SLUG + '-0.1.1-beta.3.zip', beta3['installer_filename'])
+        self.assertEqual('papijo-h5p-themer-wordpress' + '-0.1.1-beta.3.zip', beta3['installer_filename'])
         self.assertEqual('0.1.1-beta.3', f6_inputs['version'])
         self.assertEqual(93, beta3['installer_files'])
         self.assertEqual(153396, beta3['installer_bytes'])
@@ -190,8 +197,8 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(sorted(accepted_files), [f['path'] for f in manifest['files']])
         self.assertEqual(['papijo-h5p-themer-wordpress.php', 'readme.txt'],
                          [f['path'] for f in manifest['files'] if f != accepted_files[f['path']]])
-        beta_entry = _files[common.ENTRY].replace(b'0.2.1', b'0.2.0-beta.1')
-        self.assertEqual(accepted_files[common.ENTRY]['sha256'], common.digest(beta_entry))
+        beta_entry = _files[legacy_entry].replace(b'0.2.0', b'0.2.0-beta.1')
+        self.assertEqual(accepted_files[legacy_entry]['sha256'], common.digest(beta_entry))
         old_files = {f['path']: f for f in f6_inputs['files']}
         self.assertEqual(sorted(old_files), [f['path'] for f in manifest['files']])
         self.assertEqual(['papijo-h5p-themer-wordpress.php', 'readme.txt'],
@@ -247,7 +254,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual('unresolved', candidate['slow_network_readiness_limitation'])
         self.assertFalse(candidate['slow_network_readiness_fully_verified'])
         self.assertEqual([accepted['accepted_runtime_limitations'][-1]], candidate['accepted_runtime_limitations'])
-        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        readme = (ROOT / 'tests/fixtures/releases/g4-README.md').read_text(encoding='utf-8')
         acknowledgment = readme.split('## Acknowledgments\n', 1)[1].split('\n## ', 1)[0]
         expected = '''Papi Jo H5P Themer for WordPress was developed by Joseph Rézeau with assistance from ChatGPT and Codex (OpenAI) for technical discussions, implementation, testing, and code review.
 The author also wishes to acknowledge previous work on H5P theming by:
@@ -258,16 +265,18 @@ Papi Jo H5P Themer for WordPress is an independent project and is not affiliated
         self.assertEqual(' '.join(expected.split()), ' '.join(acknowledgment.split()))
 
     def test_maintenance_candidate_preserves_published_contracts(self):
-        files, manifest = packaging.audit(ROOT, '0.2.1')
+        legacy_entry = 'papijo-h5p-themer-wordpress.php'
+        files = {legacy_entry: (ROOT / 'tests/fixtures/releases/0.2.1-entry.php.txt').read_bytes()}
+        manifest = json.loads((ROOT / 'tests/fixtures/releases/0.2.1-inputs.json').read_text())
         baseline = json.loads((ROOT / 'docs/release-g4-inputs.json').read_text())
         stable = json.loads((ROOT / 'docs/release-candidate-0.2.0.json').read_text())
-        candidate = json.loads((ROOT / 'docs/release-candidate.json').read_text())
+        candidate = json.loads((ROOT / 'tests/fixtures/releases/0.2.1-candidate.json').read_text())
         self.assertEqual('3e04578111bdc34531bba139286ddc83145f09e6b0a1298bf42e43d36d59165f', stable['installer_sha256'])
         self.assertEqual(common.digest(common.canonical({k:v for k,v in baseline.items() if k != 'inputs_sha256'})), baseline['inputs_sha256'])
         old = {f['path']:f for f in baseline['files']}
-        self.assertEqual(['includes/Admin/class-diagnostic-notices.php', common.ENTRY, 'readme.txt'],
+        self.assertEqual(['includes/Admin/class-diagnostic-notices.php', legacy_entry, 'readme.txt'],
                          [f['path'] for f in manifest['files'] if f != old[f['path']]])
-        self.assertEqual(old[common.ENTRY]['sha256'], common.digest(files[common.ENTRY].replace(b'0.2.1', b'0.2.0')))
+        self.assertEqual(old[legacy_entry]['sha256'], common.digest(files[legacy_entry].replace(b'0.2.1', b'0.2.0')))
         self.assertEqual(stable, candidate['previous_candidate'])
         self.assertEqual('0.2.1', candidate['version'])
         self.assertEqual('v0.2.1', candidate['proposed_tag'])
@@ -374,6 +383,9 @@ Papi Jo H5P Themer for WordPress is an independent project and is not affiliated
     def test_header_and_version_attacks(self):
         originals = dict(self.files)
         mutations = [(common.ENTRY, b'<?php // no WordPress header'),
+                     (common.ENTRY, HEADER.replace('Joseph Rézeau (papijo)', 'Papi Jo').encode('utf-8')),
+                     (common.ENTRY, HEADER.replace('https://www.rezeau.org/', 'https://example.invalid/').encode('utf-8')),
+                     ('readme.txt', self.files['readme.txt'].replace(b'Contributors: papijo', b'Contributors: rezeau')),
                      (common.ENTRY, HEADER.replace('Requires PHP: 7.4', 'Requires PHP: 8.4').encode()),
                      (common.ENTRY, HEADER.replace('Requires at least: 6.5', 'Requires at least: 6.6').encode()),
                      (common.ENTRY, HEADER.replace("'0.1.0'", "'0.1.1-beta.1'").encode()),
@@ -391,7 +403,7 @@ Papi Jo H5P Themer for WordPress is an independent project and is not affiliated
             common.validate_payload(self.files, '0.1.1-beta.1')
 
     def test_required_attribution_and_full_license_bytes(self):
-        for name in [*common.LICENSE_DIGESTS, 'THIRD-PARTY-NOTICES.md']:
+        for name in [*common.LICENSE_DIGESTS, 'THIRD-PARTY-NOTICES.txt']:
             with self.subTest(path=name):
                 changed = dict(self.files, **{name: b'Truncated notice'})
                 with self.assertRaises(common.PolicyError):
@@ -408,7 +420,7 @@ Papi Jo H5P Themer for WordPress is an independent project and is not affiliated
         second = packaging.archive_bytes(dict(reversed(list(self.files.items()))))
         self.assertEqual(first, second)
         report = packaging.verify_archive(first, self.files, self.manifest())
-        self.assertEqual(93, report['members'])
+        self.assertEqual(100, report['members'])
         self.assertEqual(common.digest(first), report['sha256'])
         with zipfile.ZipFile(BytesIO(first)) as archive:
             self.assertIsNone(archive.testzip())
@@ -556,7 +568,7 @@ Papi Jo H5P Themer for WordPress is an independent project and is not affiliated
 
     def test_complete_real_public_projection_and_production_identity(self):
         files, report = public.prepare(ROOT)
-        self.assertEqual(93, report['production_files_unchanged'])
+        self.assertEqual(100, report['production_files_unchanged'])
         self.assertTrue(any(p.startswith('tests/fixtures/') for p in files))
         self.assertTrue(any(p.startswith('docs/phase-') for p in files))
         self.assertIn('tools/package_release.py', files)

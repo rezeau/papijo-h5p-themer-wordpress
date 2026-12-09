@@ -15,12 +15,14 @@ final class Appearance_Endpoint {
         add_filter('allowed_http_origins',array($this,'cors_origins'),PHP_INT_MAX);
     }
     private function targeted() {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Exact slash-invariant action routing only selects early protections; respond verifies same-origin/schema, anonymous identity, permission and page/player nonce before disclosure.
         return wp_doing_ajax() && (($_GET['action']??null)===self::ACTION || ($_POST['action']??null)===self::ACTION || ($_REQUEST['action']??null)===self::ACTION);
     }
     public function cors_origins($origins) { return $this->targeted()?array():$origins; }
     public function guard() {
         if (!$this->targeted()) { return; }
         $this->headers();
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Exact POST comparison rejects other methods; accepted literal is slash-invariant. respond applies full admission and grant verification.
         if (($_SERVER['REQUEST_METHOD']??null)!=='POST') { $this->send($this->response(405,null,'method_not_allowed')); }
     }
     public function respond(array $server,array $get,array $post,$home,$admin) {
@@ -60,5 +62,6 @@ final class Appearance_Endpoint {
         foreach (\Papijo\H5PThemerWordPress\Runtime\Appearance_Endpoint::headers() as $h=>$v) { header($h.': '.$v); }
     }
     private function send(array $r) { $this->headers(); if ($r['status']===405) { header('Allow: POST'); } wp_send_json($r['body'],$r['status']); }
-    public function handle() { $this->send($this->respond($_SERVER,wp_unslash($_GET),wp_unslash($_POST),home_url('/'),admin_url())); }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- GET/POST are unslashed exactly once here; respond validates exact schema, player JSON and tokens, then identity, permission and page/player grant. No preference writes.
+    public function handle() { $this->send($this->respond(WordPress_Context::request_server(),wp_unslash($_GET),wp_unslash($_POST),home_url('/'),admin_url())); }
 }

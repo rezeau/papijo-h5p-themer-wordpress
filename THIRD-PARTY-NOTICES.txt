@@ -54,3 +54,11 @@ No SNORDIAN implementation is the source of these forms, scripts or styles.
 The preview reads the installed official H5P Core variables CSS at a fixed local
 path and embeds those bytes in a scriptless administration iframe. That CSS is
 not bundled or modified. It is not enqueued into H5P content or the editor.
+
+## Bundled Colorblind Friendly custom Theme
+
+The custom color overrides were created by Joseph Rézeau with ChatGPT assistance
+and subsequently revised by him. They are included under GPL-3.0-or-later, the
+plugin's license. The Theme inherits the pinned Daylight palette; the existing
+Daylight/Moodle provenance and license notices above continue to apply.
+The Theme name is descriptive, not an accessibility or WCAG certification.

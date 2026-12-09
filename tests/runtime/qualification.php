@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Sequential cache/identity/policy qualification with real services and memory fixtures. */
 if ( 'cli' !== PHP_SAPI ) { exit; }
 ob_start(); require __DIR__ . '/run.php'; ob_end_clean();

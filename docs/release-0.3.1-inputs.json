@@ -1,0 +1,510 @@
+{
+  "files": [
+    {
+      "bytes": 35179,
+      "path": "LICENSE",
+      "sha256": "4052be61f35ad6a156dcee919b8f99058b24b0417a152ecef746f702c7f34c5c"
+    },
+    {
+      "bytes": 3782,
+      "path": "THIRD-PARTY-NOTICES.txt",
+      "sha256": "76ab2d3a4b03100a61dc30fb0cf44d8962682258fdb4c347a9515d6ab4333149"
+    },
+    {
+      "bytes": 1422,
+      "path": "assets/css/admin.css",
+      "sha256": "5050cc4e4dcbce1ace6fbbc7de2e179f40772bd4ea4f193cb2cb4157230f075a"
+    },
+    {
+      "bytes": 1058,
+      "path": "assets/css/anonymous-selector.css",
+      "sha256": "f5c765c915cb8571f6bd91fab6b5a224497a5cd87ace81c9e9206d873c284801"
+    },
+    {
+      "bytes": 4923,
+      "path": "assets/css/preview.css",
+      "sha256": "55902cf877676a1be95c0450805e3f3171f4484d00b3d0b3484c2b836846a5fa"
+    },
+    {
+      "bytes": 627,
+      "path": "assets/css/profile-preview.css",
+      "sha256": "4403c6f55119a66d9b5d65e1be4d89097cc74b2307efaaa27885367b372903dc"
+    },
+    {
+      "bytes": 932,
+      "path": "assets/css/runtime-readiness.css",
+      "sha256": "47fa39edf9a86633d575da3ca01c5bd7452aa97f9b503d92b61d7a5fda8eb971"
+    },
+    {
+      "bytes": 5110,
+      "path": "assets/js/admin.js",
+      "sha256": "65a127c23cc0e5cf694fd58335694cd5774c6106440cd68a766063c945b64b73"
+    },
+    {
+      "bytes": 41904,
+      "path": "assets/js/anonymous-controller.js",
+      "sha256": "6d664dd98a24b77049ab0c0d7a28aebc2eebe7fec3851e26f942c295a8e04996"
+    },
+    {
+      "bytes": 4047,
+      "path": "assets/js/profile-preview.js",
+      "sha256": "c73220fe74f550709b1c62e3c9bcd0540e2eba8a89410b7fcdd84501da5ddead"
+    },
+    {
+      "bytes": 43178,
+      "path": "assets/js/theme-controller.js",
+      "sha256": "94d50b0eaec497e2e6c16e1a95056c8359e01bca4ede612d81eccd589cee9fa8"
+    },
+    {
+      "bytes": 9853,
+      "path": "includes/Admin/class-admin-controller.php",
+      "sha256": "771b0f02798db3057533c2ca8852422d6376bbba2fbbbd6d54904ebd7a540ea2"
+    },
+    {
+      "bytes": 11312,
+      "path": "includes/Admin/class-admin-messages.php",
+      "sha256": "38a34737bfa3a4afb775ae78ee5b381329bcc458e6b57e833091c135ee51e817"
+    },
+    {
+      "bytes": 9509,
+      "path": "includes/Admin/class-admin-service.php",
+      "sha256": "adddf2112e4e1720c22c07579280a160b7d85768d79bbad676139b38889f0234"
+    },
+    {
+      "bytes": 23284,
+      "path": "includes/Admin/class-admin-view.php",
+      "sha256": "133826ef0dee8c2dfc52b148b11efb3144b7717d77a90626a13be4d20833d77a"
+    },
+    {
+      "bytes": 7012,
+      "path": "includes/Admin/class-diagnostic-notices.php",
+      "sha256": "a7fe2488cdff2add7ed98f0fd5b5f210b5248b9ec990cd0b37e3055dcf47ba3f"
+    },
+    {
+      "bytes": 3758,
+      "path": "includes/Admin/class-import-review.php",
+      "sha256": "c4a4feaa1813504c5e52284ccdce682b15a756366306ea25c537952e02e75d59"
+    },
+    {
+      "bytes": 9157,
+      "path": "includes/Admin/class-theme-preview.php",
+      "sha256": "810adfca54a500d78eb01cb9509dd0f0a987931e0af8deeb44ed58aa7e295955"
+    },
+    {
+      "bytes": 6042,
+      "path": "includes/Admin/class-transfer-admin.php",
+      "sha256": "175ea5a438c01f54c2ba04c550bb6ad40dd7d22c38bebaa8597d592957807040"
+    },
+    {
+      "bytes": 1831,
+      "path": "includes/Admin/class-transfer-download.php",
+      "sha256": "84e65cc080fcaeb92af2abb5878cf66c04f67b8a732f07e7b117387592afeebf"
+    },
+    {
+      "bytes": 1974,
+      "path": "includes/Admin/class-transfer-upload.php",
+      "sha256": "533d57358e4c33c45a983d1c83f5ea68fbb5f4ab4022ec9ec729f9b9106ba79b"
+    },
+    {
+      "bytes": 7205,
+      "path": "includes/Admin/class-transfer-view.php",
+      "sha256": "a619fa7691f85fec7f1ee36adfcf67f67ff2863bdaa46b826c57f6564db7c5f8"
+    },
+    {
+      "bytes": 6398,
+      "path": "includes/Anonymous/class-appearance-endpoint.php",
+      "sha256": "54e772dd5ca1231e92a5348828c54f63d6c8adbb36067e11b109f7c03824b385"
+    },
+    {
+      "bytes": 2971,
+      "path": "includes/Anonymous/class-permission.php",
+      "sha256": "7586b8f0be1420a0a0119f7ba2c404ff0751b0c9f667e50d96a8fa32020b41e9"
+    },
+    {
+      "bytes": 1962,
+      "path": "includes/Anonymous/class-player-grants.php",
+      "sha256": "37af03bdf3552b12cae882e455fcbe8127ffa4e427fd743692455c59bf949abc"
+    },
+    {
+      "bytes": 2985,
+      "path": "includes/Anonymous/class-public-appearance.php",
+      "sha256": "816d90548c7cb7c22e3d295dd0325b19a408e53d9189386b2c9a3b1c74b32b70"
+    },
+    {
+      "bytes": 3973,
+      "path": "includes/Compatibility/class-h5p-dependency.php",
+      "sha256": "fcba2feb36f09a1b593bb740858c2c0331ed7c9704b35f1f628b93e80232ffaf"
+    },
+    {
+      "bytes": 2024,
+      "path": "includes/Compatibility/class-hook-inspector.php",
+      "sha256": "5c1f85f043f05771c4c66c78558f20062323d7d6323d3731d0d113f2bf49518d"
+    },
+    {
+      "bytes": 1646,
+      "path": "includes/Compatibility/class-runtime-policy.php",
+      "sha256": "9c7fce9dfe2ab4859874d99d08f77d213191d715e68510c525db4983b6ccd679"
+    },
+    {
+      "bytes": 1427,
+      "path": "includes/Compatibility/class-snordian-compatibility.php",
+      "sha256": "11009e08913956fd790722615b082bd09f40159e2920187d93a0752a7c7eee2a"
+    },
+    {
+      "bytes": 1477,
+      "path": "includes/Compatibility/class-wordpress-environment.php",
+      "sha256": "46fda7e119361f58bb7545246b8a829631d6b68628221235aa7218ab1edade64"
+    },
+    {
+      "bytes": 8151,
+      "path": "includes/Profile/class-profile-controller.php",
+      "sha256": "845a6c4c85ee4ae23a5b69513b9a5427aa8d08f7db6ccec76792a0f0e9cb9cd0"
+    },
+    {
+      "bytes": 2119,
+      "path": "includes/Profile/class-profile-installation.php",
+      "sha256": "f9493c42a3a18de761a74f1df51a90cc6e7e1437a7e49fe0f176a83b417e790f"
+    },
+    {
+      "bytes": 4667,
+      "path": "includes/Profile/class-profile-preview.php",
+      "sha256": "d664a4e2f9c9890b27231d3b4e5cb4308d0fdea9be379a6cee76da155d44116e"
+    },
+    {
+      "bytes": 4470,
+      "path": "includes/Profile/class-profile-service.php",
+      "sha256": "3bd800dd6f9fb1bf384a7eb680630ca47994cca5653d16528f200c5d682e7a1b"
+    },
+    {
+      "bytes": 1069,
+      "path": "includes/Profile/class-profile-state.php",
+      "sha256": "2ef37076c05eb76244a145cb5d120ec40aec48d6cf8ce2d5854d49699b519d97"
+    },
+    {
+      "bytes": 6259,
+      "path": "includes/Profile/class-profile-storage-admin.php",
+      "sha256": "07e43289d373386c2b6ce6062dbdda88ed6af4facdf67c7162a32e0bc1d3c925"
+    },
+    {
+      "bytes": 9192,
+      "path": "includes/Profile/class-profile-store.php",
+      "sha256": "06955f81ec2eff827bdcabfefdf311a1e1ff2a755a94aa084a0117cbfa6d68ed"
+    },
+    {
+      "bytes": 5253,
+      "path": "includes/Publication/class-publication-policy.php",
+      "sha256": "a27337fca885962570d7333e803028ced28c0afae72827010570a1238c55e511"
+    },
+    {
+      "bytes": 4644,
+      "path": "includes/Role/class-role-service.php",
+      "sha256": "b98d671703a942655c7339c6e00b27d9aba9329ecd24847e2edfbf02536ff059"
+    },
+    {
+      "bytes": 843,
+      "path": "includes/Role/class-role-state.php",
+      "sha256": "c6434271bd0b1470fcede4a5b111d098a3c1b249d2d0b3b34ccc39734d1dd1b4"
+    },
+    {
+      "bytes": 7803,
+      "path": "includes/Role/class-role-store.php",
+      "sha256": "2385a591ce07cb354695975cb26a8f1f8427e3ff7a185de3347147b939f15683"
+    },
+    {
+      "bytes": 2876,
+      "path": "includes/Role/class-role-view.php",
+      "sha256": "b5ec5ff3f4e09295b14af530e9d468499d79fd292028d23fd80b7f9447d86edb"
+    },
+    {
+      "bytes": 6827,
+      "path": "includes/Runtime/class-appearance-endpoint.php",
+      "sha256": "22ae47e338c7e0d34f08971f73a2f785c2b356adb34ec4f36a9a3cb89d9afc5c"
+    },
+    {
+      "bytes": 2819,
+      "path": "includes/Runtime/class-appearance-service.php",
+      "sha256": "d05373086cf130c9d3405c625ba7cc3036099198c7d5478ec5f07efa7a321b88"
+    },
+    {
+      "bytes": 2809,
+      "path": "includes/Runtime/class-css-serializer.php",
+      "sha256": "e43049bf10606a4d0ca7cca3c4ec7f578faa9bcba4d1ae9b20756049ffa9dd67"
+    },
+    {
+      "bytes": 411,
+      "path": "includes/Runtime/class-delivery-mode.php",
+      "sha256": "aca45c35a16b9a7dd5f02b221ee99677ad0105783d28bbc4cc1221bc2abf89d9"
+    },
+    {
+      "bytes": 4689,
+      "path": "includes/Runtime/class-playback-registry.php",
+      "sha256": "2df1411513adce093cdb75a1616de1d294e6909d27073d7d5e26fd8a6d6138ab"
+    },
+    {
+      "bytes": 924,
+      "path": "includes/Runtime/class-runtime-admission.php",
+      "sha256": "eaea51cadbbd6601d354cf699c54bc5df780602abbde82d6e6095eb5b9abd51a"
+    },
+    {
+      "bytes": 9974,
+      "path": "includes/Runtime/class-theme-attachment.php",
+      "sha256": "331d348de33fee298ba25e74b11ee54302f2183b10122a95860f2ad578649076"
+    },
+    {
+      "bytes": 11084,
+      "path": "includes/Runtime/class-wordpress-context.php",
+      "sha256": "992006b6b7dc22e969d8267c7bfeadc57ae4943544db6d316ae04b697cfb3d51"
+    },
+    {
+      "bytes": 816,
+      "path": "includes/Storage/Owned/class-legacy-guard.php",
+      "sha256": "407d3e4cdba4090949b620a58374053b2b7c8716cde9382e5cd1bc11bcef616e"
+    },
+    {
+      "bytes": 737,
+      "path": "includes/Storage/Owned/class-role-store.php",
+      "sha256": "e7b6e0e93590665b2b7888fff2eb8976d0dab8ed6a4bad239014d08ed3916571"
+    },
+    {
+      "bytes": 1006,
+      "path": "includes/Storage/Owned/class-state-connections.php",
+      "sha256": "3648fc86eadd886262045637b6969ed83b100eb987ea8f3a4985c6c7dcfff40b"
+    },
+    {
+      "bytes": 4982,
+      "path": "includes/Storage/Owned/class-state-installation.php",
+      "sha256": "83f31903a7629c446655a64111855bd023245afde76d64e49a1add1975958e69"
+    },
+    {
+      "bytes": 4284,
+      "path": "includes/Storage/Owned/class-state-schema.php",
+      "sha256": "c4ff839c4a26c6d1b045b1bc452885b68e612a0d21ab4b70107137fb982a4319"
+    },
+    {
+      "bytes": 6743,
+      "path": "includes/Storage/Owned/class-state-storage-admin.php",
+      "sha256": "ff6119f267095e61b9478907236d90045734ee30c8befc6a5fd595924e518fde"
+    },
+    {
+      "bytes": 7244,
+      "path": "includes/Storage/Owned/class-state-table.php",
+      "sha256": "6cdbc6b1c8a0018f5b2fffc79dfa355bc04d02ca1469a79f5abce208f1614453"
+    },
+    {
+      "bytes": 642,
+      "path": "includes/Storage/Owned/class-theme-store.php",
+      "sha256": "2d69a09fe8934ef2ba38b0c6b4d9ec8bc246935e155037afff6641f4699038d1"
+    },
+    {
+      "bytes": 2296,
+      "path": "includes/Storage/class-owned-wpdb.php",
+      "sha256": "6ed2a1ff8f6f94de21945b4bfe2b1b33e2a25cdc53410b580a4f151ecb961ac0"
+    },
+    {
+      "bytes": 2741,
+      "path": "includes/Storage/class-schema-migrations.php",
+      "sha256": "47cedf07819924950e0fa62baa4e9524807fab3acb4053ad6fbaec74355917e6"
+    },
+    {
+      "bytes": 5830,
+      "path": "includes/Storage/class-schema.php",
+      "sha256": "38a923e313134c00135e4c14f0b5071e0acf4887087a8ce087ef8684880bdb6d"
+    },
+    {
+      "bytes": 1410,
+      "path": "includes/Storage/class-snapshot-codec.php",
+      "sha256": "8394d415e076631f63b88cf47469f8514fe2e474737b647e26a957dc698c3315"
+    },
+    {
+      "bytes": 467,
+      "path": "includes/Storage/class-storage-exception.php",
+      "sha256": "6111b68a336535d89e51e3264fba8f1d0f9e91de04be31a468354d2b5f1db5f6"
+    },
+    {
+      "bytes": 2732,
+      "path": "includes/Storage/class-storage-installation.php",
+      "sha256": "660bbc418e7d266660733728d308d0437251f90a352a7acd085ce234d29e3afe"
+    },
+    {
+      "bytes": 1383,
+      "path": "includes/Storage/class-wordpress-connections.php",
+      "sha256": "469f60080fea855e2188e46d40eb24f69d7d217351108381faf14760737db71c"
+    },
+    {
+      "bytes": 6886,
+      "path": "includes/Storage/class-wordpress-snapshot-store.php",
+      "sha256": "d81b2a5bfd009bc497583bef4a5181c7dd10a27fb62b0215852ec379da63f20f"
+    },
+    {
+      "bytes": 539,
+      "path": "includes/Storage/interface-migration-step.php",
+      "sha256": "5d3a11ce5a4ba670fa99dba488db29ff5ed55e04e9ee5cec2be60e33c816a3e0"
+    },
+    {
+      "bytes": 1193,
+      "path": "includes/Storage/interface-snapshot-store.php",
+      "sha256": "8cc4223e9bb730043621ffd1608dc9bdcaae9be71e8ca0458e0abc77f4ecebb1"
+    },
+    {
+      "bytes": 4027,
+      "path": "includes/Theme/class-color-properties.php",
+      "sha256": "b8ce2d31ce8a2b0a294b70ba8a78fd8c782f5881d98a140aefb3360ceb84ce5c"
+    },
+    {
+      "bytes": 5221,
+      "path": "includes/Theme/class-library-changes.php",
+      "sha256": "2c2ef7597e31da8da51e67342a8ff32d91c870728898609764f316eb48e0a74d"
+    },
+    {
+      "bytes": 2063,
+      "path": "includes/Theme/class-palette-resolver.php",
+      "sha256": "6d4d1f9c12307753cbdaaeeb4f5d4b5091b4c02fd2e15f5578640685c0edf2e6"
+    },
+    {
+      "bytes": 1010,
+      "path": "includes/Theme/class-preset-catalog.php",
+      "sha256": "c036fbeb928c6513bdcd00bd8ac16315a482aa4cf10b1d8cb67916aa1e68dad8"
+    },
+    {
+      "bytes": 3038,
+      "path": "includes/Theme/class-theme-operations.php",
+      "sha256": "76bc6934dab426e14fdab9cacea6ba69c57707723cde5514165e6f7bd5daa72f"
+    },
+    {
+      "bytes": 5851,
+      "path": "includes/Theme/class-theme-validator.php",
+      "sha256": "fb1b4f72d9011964ba99730621158b5b6955f142fa7b1ec96fa1bf6d46d42742"
+    },
+    {
+      "bytes": 1529,
+      "path": "includes/Transfer/class-backdrop-adapter.php",
+      "sha256": "a148cc4c120b9416e44151c4666aa7f6812694a6681b86b3a178064fcb02ccde"
+    },
+    {
+      "bytes": 3894,
+      "path": "includes/Transfer/class-export-service.php",
+      "sha256": "947cce4ece3970dacf819bb004fbc07ab45bb6a0974fc901c2fd61c3eb8ed863"
+    },
+    {
+      "bytes": 1456,
+      "path": "includes/Transfer/class-import-planner.php",
+      "sha256": "5d3087bd4b1755455d9d1f892f191b1972a1a6a3be22f003dd61b9e4ccbc5c89"
+    },
+    {
+      "bytes": 4182,
+      "path": "includes/Transfer/class-import-service.php",
+      "sha256": "b01b64d97b34860b0528b618d480627d3daa4b36d0b930ef7fc81724f11c29ea"
+    },
+    {
+      "bytes": 962,
+      "path": "includes/Transfer/class-import-storage-compatibility.php",
+      "sha256": "3008ee3e993433afd8ba180f8843f4fdccd5f8c6195e78f089aca59b831198ac"
+    },
+    {
+      "bytes": 2384,
+      "path": "includes/Transfer/class-json-decoder.php",
+      "sha256": "6e990621185ebacb0f1b46881430381016a2be8241c8498210b64159bab7ea59"
+    },
+    {
+      "bytes": 5149,
+      "path": "includes/Transfer/class-theme-json.php",
+      "sha256": "8aa3f7d83eb7e92887ef579a7b144d43e47023e8cb5eccbbb14f6fcb64e95aa6"
+    },
+    {
+      "bytes": 901,
+      "path": "includes/administration.php",
+      "sha256": "6cc4dbedce17931e35677e934178cf3cf8eb1df9c036663d92d14731b5bbf481"
+    },
+    {
+      "bytes": 7245,
+      "path": "includes/class-plugin.php",
+      "sha256": "c4dbc88a717bcfe92e59f4c7d8d36e3e63853d0b41b195c2aa85be522dd48c50"
+    },
+    {
+      "bytes": 724,
+      "path": "includes/owned-storage.php",
+      "sha256": "e67a39fcb8c956c5e1b5926594ce258c8345f2b2c84586085d6389df76444deb"
+    },
+    {
+      "bytes": 659,
+      "path": "includes/profiles.php",
+      "sha256": "0b2e0804fa48bb0ef7121f6f3edb98849a5a98e8fede314e7ce2eb97c11c7e6d"
+    },
+    {
+      "bytes": 347,
+      "path": "includes/roles.php",
+      "sha256": "664d54a6736eae8a19dd713e52debda2a19b5f4e6f63c9f28d6b3f6791b39b57"
+    },
+    {
+      "bytes": 782,
+      "path": "includes/runtime-wordpress.php",
+      "sha256": "41cbb50db8f471cfb29857e213c5d6933eedc1573bdafe0d9c2b657d874775ea"
+    },
+    {
+      "bytes": 319,
+      "path": "includes/runtime.php",
+      "sha256": "9a04216e1c807f9e127fb9a3930ba8627b156844d93d7c0931037445977a3b83"
+    },
+    {
+      "bytes": 694,
+      "path": "includes/theme-domain.php",
+      "sha256": "3aa916678c69ace35963f87119c5d7150effc5a6fe968c40a745e52b11eed48a"
+    },
+    {
+      "bytes": 246,
+      "path": "includes/theme-export.php",
+      "sha256": "1e80c39cc8ebe538130ea24d7f74014c2d2a50b8bdc08c5e8daebe3d07442519"
+    },
+    {
+      "bytes": 375,
+      "path": "includes/theme-import.php",
+      "sha256": "ad282447c6e11b740b786b664aea3d0c2a4caec2432f95f143e4a8a7f7756ee0"
+    },
+    {
+      "bytes": 431,
+      "path": "includes/theme-transfer.php",
+      "sha256": "646991af18afd8c3e2ada6e24675608501b8b740f5a2b8cd7e56d2910b469731"
+    },
+    {
+      "bytes": 647,
+      "path": "includes/wordpress-storage.php",
+      "sha256": "742b4faed4b081d49a0bfa4ac5c887b98a10336d8b0f1af86e9da4c88a33c1cf"
+    },
+    {
+      "bytes": 874,
+      "path": "languages/README.md",
+      "sha256": "dfd592f137a3dd2be6df8a90e73afac08c17a9b46a4f3dc04a4afd47793b640c"
+    },
+    {
+      "bytes": 18092,
+      "path": "licenses/GPL-2.0.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "bytes": 1073,
+      "path": "licenses/MIT-H5P-THEME-PICKER.txt",
+      "sha256": "6934d3015453129c55f5da0d4c65aabdd7373394b7d02697d96dd7557f1c3489"
+    },
+    {
+      "bytes": 3444,
+      "path": "papijo-h5p-themer.php",
+      "sha256": "1f46f827e175225fd7fb70fef757afd7ca0e0e1cb484c46a080fef9ff306b3eb"
+    },
+    {
+      "bytes": 14381,
+      "path": "presets/moodle-478fed30d2a4.php",
+      "sha256": "16195cd52281a34d2d59132fc2ddc69158ac5edcbf52f139b4c44fc951ead65a"
+    },
+    {
+      "bytes": 3278,
+      "path": "readme.txt",
+      "sha256": "4de124ebb90067849065543cae64e5d332a237ad31d9fd7addf0ac3574cec8cc"
+    }
+  ],
+  "format": 1,
+  "inputs_sha256": "277543764cf3c49b7bbcb97dfaf2c7dba33b960e6cd2556b930edd081d4636c4",
+  "requires_php": "7.4",
+  "requires_wordpress": "6.5",
+  "slug": "papijo-h5p-themer",
+  "version": "0.3.1"
+}

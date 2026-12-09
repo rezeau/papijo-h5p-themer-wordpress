@@ -1,5 +1,10 @@
 # Proposed release and GitHub preparation
 
+Phase 2A: current display name is Papijo's H5P Themer; distribution slug/text
+domain is `papijo-h5p-themer`, entry `papijo-h5p-themer.php`. Repository remains
+`rezeau/papijo-h5p-themer-wordpress`. Earlier examples below retain historical
+context. Current development version is 0.3.1; see release-0.3.1-wp72-inputs.json and release-candidate-0.3.1.json. No final package or release is authorized.
+
 > G4 addendum: stable **0.2.0** is prepared locally from accepted 0.2.0-beta.1,
 > with metadata/documentation changes only. See [G4](stage-g4-release.md) and
 > [release notes](release-notes-0.2.0.md). All 17 G3B Firefox passes are owner-reported.

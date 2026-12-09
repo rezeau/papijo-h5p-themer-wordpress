@@ -6,7 +6,7 @@ use Papijo\H5PThemerWordPress\Compatibility\Runtime_Policy;
 final class Theme_Attachment {
 
 	const HANDLE = 'pjh5pwp-theme-controller';
-	const ASSET_VERSION = '0.3.0';
+	const ASSET_VERSION = '0.3.1';
 	const ANONYMOUS_HANDLE = 'pjh5pwp-anonymous-controller';
 	private $playback;
 	private $enabled;
@@ -61,8 +61,8 @@ final class Theme_Attachment {
 		if ( ! $this->eligible() || $this->selected_mode!==null ) { return; }
 		$this->selected_mode=$this->delivery_mode();
 		if ($this->selected_mode==='anonymous') {
-			wp_enqueue_style('pjh5pwp-anonymous-selector',plugins_url('assets/css/anonymous-selector.css',PJH5PWP_FILE),array(),self::ASSET_VERSION);
-			wp_enqueue_script(self::ANONYMOUS_HANDLE,plugins_url('assets/js/anonymous-controller.js',PJH5PWP_FILE),array(),self::ASSET_VERSION,false);
+			wp_enqueue_style('pjh5pwp-anonymous-selector',plugins_url('assets/css/anonymous-selector.css',PJH5PWP_FILE),array(),'0.3.1');
+			wp_enqueue_script(self::ANONYMOUS_HANDLE,plugins_url('assets/js/anonymous-controller.js',PJH5PWP_FILE),array(),'0.3.1',false);
 			return;
 		}
 		wp_enqueue_style( 'pjh5pwp-runtime-readiness', plugins_url( 'assets/css/runtime-readiness.css', PJH5PWP_FILE ), array(), self::ASSET_VERSION );
@@ -87,7 +87,7 @@ final class Theme_Attachment {
 			$id = esc_attr($p['content_id']);
 			$prefix = 'div' === $p['embed'] ? '<div class="h5p-content" data-content-id="'.$id.'"' : '<div class="h5p-iframe-wrapper"';
 			if ( 0 !== strpos($html, $prefix . '>') ) { return $html; }
-			return '<span hidden class="pjh5pwp-readiness-status" data-pjh5pwp-status="'.$id.'" data-pjh5pwp-fallback-text="'.esc_attr__('Activity appearance unavailable; showing original styling.', 'papijo-h5p-themer-wordpress').'" role="status">'.esc_html__('Loading activity appearance…', 'papijo-h5p-themer-wordpress').'</span>'.
+			return '<span hidden class="pjh5pwp-readiness-status" data-pjh5pwp-status="'.$id.'" data-pjh5pwp-fallback-text="'.esc_attr__('Activity appearance unavailable; showing original styling.', 'papijo-h5p-themer').'" role="status">'.esc_html__('Loading activity appearance…', 'papijo-h5p-themer').'</span>'.
 				substr_replace($html, ' data-pjh5pwp-pending="'.$id.'"', strlen($prefix), 0);
 		}
 		return $html;
@@ -95,7 +95,8 @@ final class Theme_Attachment {
 	public function footer() {
 		$manifest = $this->manifest();
 		if (null!==$manifest && $this->delivery_mode()==='anonymous') {
-			$page=\Papijo\H5PThemerWordPress\Anonymous\Player_Grants::page($_SERVER['REQUEST_URI']??null);
+			// Strict page parsing consumes the same WordPress-unslashed URL representation used by endpoint verification.
+			$page=\Papijo\H5PThemerWordPress\Anonymous\Player_Grants::page(WordPress_Context::request_server()['REQUEST_URI']??null);
 			$grants=$page ? \Papijo\H5PThemerWordPress\Anonymous\Player_Grants::issue($page,$manifest['players']):null;
 			if (!$grants) { return; }
 			echo '<span hidden data-pjh5pwp-anonymous-grants="'.esc_attr(wp_json_encode($grants)).'"></span>';
@@ -109,8 +110,33 @@ final class Theme_Attachment {
 		if (($handle===self::ANONYMOUS_HANDLE)!==($mode==='anonymous')) { return ''; }
 		if ( ! $this->eligible() || 1 !== substr_count($tag, '<script ') ||
 			preg_match('/\s(?:async|defer)(?:\s|=|>)/i', $tag) || preg_match('/\stype\s*=\s*[\x22\x27]?module/i', $tag) || strpos($tag, 'data-pjh5pwp-') !== false ) { return ''; }
+
+		$strings = array(
+			'Applying appearance…' => __( 'Applying appearance…', 'papijo-h5p-themer' ),
+			'Restoring defaults…' => __( 'Restoring defaults…', 'papijo-h5p-themer' ),
+			'Original' => __( 'Original', 'papijo-h5p-themer' ),
+			'Small' => __( 'Small', 'papijo-h5p-themer' ),
+			'Medium' => __( 'Medium', 'papijo-h5p-themer' ),
+			'Large' => __( 'Large', 'papijo-h5p-themer' ),
+			' Preferences are available for this page only; browser storage is unavailable.' => __( ' Preferences are available for this page only; browser storage is unavailable.', 'papijo-h5p-themer' ),
+			'Appearance applied.' => __( 'Appearance applied.', 'papijo-h5p-themer' ),
+			'Appearance unavailable. Reload this page to try again.' => __( 'Appearance unavailable. Reload this page to try again.', 'papijo-h5p-themer' ),
+			'Density' => __( 'Density', 'papijo-h5p-themer' ),
+			'H5P Core defaults (saved preference)' => __( 'H5P Core defaults (saved preference)', 'papijo-h5p-themer' ),
+			'H5P appearance' => __( 'H5P appearance', 'papijo-h5p-themer' ),
+			'Loading appearance choices…' => __( 'Loading appearance choices…', 'papijo-h5p-themer' ),
+			'Restore defaults' => __( 'Restore defaults', 'papijo-h5p-themer' ),
+			'Selected Theme is unavailable; using Site default.' => __( 'Selected Theme is unavailable; using Site default.', 'papijo-h5p-themer' ),
+			'Sign-in state changed. Reload this page to use your WordPress appearance.' => __( 'Sign-in state changed. Reload this page to use your WordPress appearance.', 'papijo-h5p-themer' ),
+			'Site default' => __( 'Site default', 'papijo-h5p-themer' ),
+			'Theme' => __( 'Theme', 'papijo-h5p-themer' ),
+			'Activity appearance unavailable; showing original styling.' => __( 'Activity appearance unavailable; showing original styling.', 'papijo-h5p-themer' ),
+			'Sign-in state changed. Reload this page to use the appropriate H5P appearance.' => __( 'Sign-in state changed. Reload this page to use the appropriate H5P appearance.', 'papijo-h5p-themer' ),
+		);
+		$tag = str_replace( '<script ', '<script data-pjh5pwp-strings="' . esc_attr( wp_json_encode( $strings ) ) . '" ', $tag );
 		if ($mode==='anonymous') {
-			$page=\Papijo\H5PThemerWordPress\Anonymous\Player_Grants::page($_SERVER['REQUEST_URI']??null);
+			// Strict page parsing consumes the same WordPress-unslashed URL representation used by endpoint verification.
+			$page=\Papijo\H5PThemerWordPress\Anonymous\Player_Grants::page(WordPress_Context::request_server()['REQUEST_URI']??null);
 			if (!$page || !WordPress_Context::frontend()) { return ''; }
 			$config=array('version'=>1,'page'=>$page,'endpoint'=>admin_url('admin-ajax.php'),'home'=>home_url('/'));
 			return str_replace('<script ','<script data-pjh5pwp-anonymous="1" data-pjh5pwp-anonymous-config="'.esc_attr(wp_json_encode($config)).'" ',$tag);

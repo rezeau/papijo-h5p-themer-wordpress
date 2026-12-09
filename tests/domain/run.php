@@ -1,4 +1,7 @@
 <?php
+// Standalone test context for guarded WordPress definition loaders.
+if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', dirname( __DIR__ ) . '/' ); }
+
 /** Pure-domain tests and live-source parity oracle. CLI only, no WordPress. */
 if ( 'cli' !== PHP_SAPI ) { exit; }
 error_reporting( E_ALL );

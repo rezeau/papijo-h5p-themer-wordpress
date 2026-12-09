@@ -42,7 +42,7 @@ function get_file_data( $path, $headers, $context = '' ) {
 	return $result;
 }
 function plugin_dir_path( $file ) { return dirname( $file ) . '/'; }
-function plugin_basename( $file ) { return 'papijo-h5p-themer-wordpress/' . basename( $file ); }
+function plugin_basename( $file ) { return 'papijo-h5p-themer/' . basename( $file ); }
 function add_action( $hook, $callback, $priority = 10, $arguments = 1 ) { $GLOBALS['pjh5pwp_hooks'][ $hook ][] = array( $callback, $priority, $arguments ); }
 function add_filter( $hook, $callback, $priority = 10, $arguments = 1 ) { add_action( $hook, $callback, $priority, $arguments ); }
 function has_action( $hook, $callback ) {
@@ -56,7 +56,7 @@ function current_user_can( $capability ) { return $GLOBALS['pjh5pwp_can_manage']
 function get_current_screen() { return $GLOBALS['pjh5pwp_screen'] ? (object) array( 'base' => $GLOBALS['pjh5pwp_screen'] ) : null; }
 function __( $text, $domain ) {
 	if ( ! $GLOBALS['pjh5pwp_i18n_ready'] ) { throw new RuntimeException( 'Translation called before init' ); }
-	pjh5pwp_check( 'papijo-h5p-themer-wordpress' === $domain, 'Translation domain' );
+	pjh5pwp_check( 'papijo-h5p-themer' === $domain, 'Translation domain' );
 	return $text;
 }
 function esc_html( $text ) { return htmlspecialchars( $text, ENT_QUOTES, 'UTF-8' ); }
@@ -75,7 +75,7 @@ function menu_page_url( $slug, $echo = true ) {
 }
 function load_plugin_textdomain( $domain, $deprecated, $path ) {
 	pjh5pwp_check( $GLOBALS['pjh5pwp_i18n_ready'], 'Translation loader runs at init' );
-	pjh5pwp_check( 'papijo-h5p-themer-wordpress/languages' === $path, 'Translation path' );
+	pjh5pwp_check( 'papijo-h5p-themer/languages' === $path, 'Translation path' );
 	$GLOBALS['pjh5pwp_i18n_loaded'] = true;
 }
 function update_option() { throw new RuntimeException( 'Database mutation' ); }
@@ -123,7 +123,7 @@ if ( 'multisite' === $scenario ) {
 $before_options = $GLOBALS['pjh5pwp_options'];
 $before_network = $GLOBALS['pjh5pwp_network'];
 $before_hooks = $GLOBALS['pjh5pwp_hooks'];
-require dirname( __DIR__ ) . '/papijo-h5p-themer-wordpress.php';
+require dirname( __DIR__ ) . '/papijo-h5p-themer.php';
 use Papijo\H5PThemerWordPress\Plugin;
 Plugin::boot();
 Plugin::boot();
@@ -158,11 +158,14 @@ if ( 'late-conflict' === $scenario ) {
 	pjh5pwp_check( $policy->evaluate()['future_runtime_permitted'], 'Later removal is reflected' );
 }
 foreach ( array_diff( array_keys( $GLOBALS['pjh5pwp_hooks'] ), array_keys( $before_hooks ) ) as $hook ) {
-	pjh5pwp_check( in_array( $hook, array( 'plugins_loaded', 'init', 'admin_notices', 'network_admin_notices', 'admin_menu', 'admin_enqueue_scripts', 'show_user_profile', 'edit_user_profile', 'user_profile_update_errors', 'profile_update', 'print_h5p_content', 'wp_ajax_pjh5pwp_appearance', 'wp_ajax_nopriv_pjh5pwp_appearance', 'allowed_http_origins', 'wp_enqueue_scripts', 'wp_footer', 'admin_footer', 'script_loader_tag', 'admin_post_pjh5pwp_profile_storage_retry', 'admin_post_pjh5pwp_state_storage_retry' ), true ), 'Only foundation/admin/profile, authorized setup retry and read-only runtime transport/observation hooks' );
+	pjh5pwp_check( in_array( $hook, array( 'plugins_loaded', 'init', 'admin_notices', 'network_admin_notices', 'admin_menu', 'admin_enqueue_scripts', 'show_user_profile', 'edit_user_profile', 'user_profile_update_errors', 'profile_update', 'print_h5p_content', 'wp_ajax_pjh5pwp_appearance', 'wp_ajax_nopriv_pjh5pwp_appearance', 'wp_ajax_pjh5pwp_anonymous_appearance', 'wp_ajax_nopriv_pjh5pwp_anonymous_appearance', 'validate_plugin_requirements', 'allowed_http_origins', 'wp_enqueue_scripts', 'wp_footer', 'admin_footer', 'script_loader_tag', 'admin_post_pjh5pwp_profile_storage_retry', 'admin_post_pjh5pwp_state_storage_retry' ), true ), 'Only foundation/admin/profile, authorized setup retry and read-only runtime transport/observation hooks' );
 }
 pjh5pwp_check( 2 === $GLOBALS['pjh5pwp_hooks']['print_h5p_content'][0][2], 'Playback filter receives wrapper and main content' );
 pjh5pwp_check( $GLOBALS['pjh5pwp_hooks']['wp_ajax_pjh5pwp_appearance'][0][0] === $GLOBALS['pjh5pwp_hooks']['wp_ajax_nopriv_pjh5pwp_appearance'][0][0], 'One identity-derived handler for logged-in and anonymous dispatch' );
 foreach ( $before_hooks as $hook => $entries ) { pjh5pwp_check( $entries === $GLOBALS['pjh5pwp_hooks'][ $hook ], 'Foreign callbacks preserved' ); }
+$anonymous_callback = $GLOBALS['pjh5pwp_hooks']['wp_ajax_pjh5pwp_anonymous_appearance'][0][0];
+pjh5pwp_check( $anonymous_callback === $GLOBALS['pjh5pwp_hooks']['wp_ajax_nopriv_pjh5pwp_anonymous_appearance'][0][0], 'Both anonymous routes use the same callback' );
+pjh5pwp_check( $anonymous_callback[0] instanceof \Papijo\H5PThemerWordPress\Anonymous\Appearance_Endpoint && 'handle' === $anonymous_callback[1], 'Anonymous routes use the dedicated endpoint handler' );
 $GLOBALS['pjh5pwp_i18n_ready'] = true;
 Plugin::instance()->load_translations();
 pjh5pwp_check( $GLOBALS['pjh5pwp_i18n_loaded'], 'Translations loaded' );
@@ -212,7 +215,7 @@ if ( 'compatible' === $scenario ) {
 		$html = $render_notice();
 		pjh5pwp_check( strpos( $html, 'href="' . esc_url( $url . '&probe="<test>' ) . '">Papi Jo H5P Themes</a>' ) !== false, 'Registered URL is escaped in setup link' );
 		pjh5pwp_check( strpos( $html, '&amp;probe=&quot;&lt;test&gt;' ) !== false, 'URL cannot inject HTML attributes' );
-		foreach ( array( 'Papi Jo H5P Themer — Setup required', 'Theme storage has not been initialized. No data has been changed.', 'To complete setup, go to H5P Content → ', 'and click Initialize theme storage.', 'Initialization requires an explicit administrator action to protect existing data.' ) as $text ) {
+		foreach ( array( 'Papijo\'s H5P Themer — Setup required', 'Theme storage has not been initialized. No data has been changed.', 'To complete setup, go to H5P Content → ', 'and click Initialize theme storage.', 'Initialization requires an explicit administrator action to protect existing data.' ) as $text ) {
 			pjh5pwp_check( strpos( $html, $text ) !== false, 'Absent-library setup instruction: ' . $text );
 		}
 	}
@@ -242,6 +245,6 @@ if ( 'compatible' === $scenario ) {
 	unset( $GLOBALS['wpdb'] );
 	$property->setValue( Plugin::instance(), null );
 }
-pjh5pwp_check( 'Papi Jo H5P Themer for WordPress' === $header['name'] && PJH5PWP_VERSION === $header['version'], 'Plugin header identity/version' );
-pjh5pwp_check( 'papijo-h5p-themer-wordpress' === $header['domain'] && '7.4' === $header['php'] && 'GPL-3.0-or-later' === $header['license'], 'Plugin header requirements' );
+pjh5pwp_check( 'Papijo\'s H5P Themer' === $header['name'] && PJH5PWP_VERSION === $header['version'], 'Plugin header identity/version' );
+pjh5pwp_check( 'papijo-h5p-themer' === $header['domain'] && '7.4' === $header['php'] && 'GPL-3.0-or-later' === $header['license'], 'Plugin header requirements' );
 echo json_encode( array( 'scenario' => $scenario, 'checks' => $GLOBALS['pjh5pwp_checks'], 'status' => $status ) ) . PHP_EOL;

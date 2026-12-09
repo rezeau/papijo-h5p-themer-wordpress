@@ -1,5 +1,10 @@
 <?php
 /** WordPress transport and default-disabled Theme attachment definitions. @license GPL-3.0-or-later */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 require_once __DIR__ . '/runtime.php';
 require_once __DIR__ . '/Runtime/class-runtime-admission.php';
 require_once __DIR__ . '/Runtime/class-wordpress-context.php';

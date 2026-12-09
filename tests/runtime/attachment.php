@@ -9,17 +9,20 @@ require dirname( __DIR__, 2 ) . '/includes/runtime-wordpress.php';
 use Papijo\H5PThemerWordPress\Runtime\Theme_Attachment;
 use Papijo\H5PThemerWordPress\Runtime\Playback_Registry;
 use Papijo\H5PThemerWordPress\Runtime\Runtime_Admission;
-define( 'PJH5PWP_FILE', dirname( __DIR__, 2 ) . '/papijo-h5p-themer-wordpress.php' );
+define( 'PJH5PWP_FILE', dirname( __DIR__, 2 ) . '/papijo-h5p-themer.php' );
 define( 'PJH5PWP_VERSION', 'fixture' );
 $hooks = array(); $assets = array(); $checks = 0; $admin_origin = 'https://fixture.test';
+function __( $text, $domain ) { if ( 'papijo-h5p-themer' !== $domain ) { throw new RuntimeException( 'Wrong text domain' ); } return 'Translated: ' . $text; }
 function same( $expected, $actual, $message ) { global $checks; ++$checks; if ( $expected !== $actual ) { throw new RuntimeException( $message ); } }
 function add_action( $hook, $callback, $priority = 10, $args = 1 ) { global $hooks; $hooks[ $hook ][] = array( $callback, $priority, $args ); }
 function add_filter( $hook, $callback, $priority = 10, $args = 1 ) { add_action( $hook, $callback, $priority, $args ); }
 function admin_url( $path ) { global $admin_origin; return $admin_origin . '/wp-admin/' . $path; }
 function home_url( $path ) { return 'https://fixture.test' . $path; }
-function plugins_url( $path, $file ) { return 'https://fixture.test/wp-content/plugins/papijo-h5p-themer-wordpress/' . $path; }
+function plugins_url( $path, $file ) { return 'https://fixture.test/wp-content/plugins/papijo-h5p-themer/' . $path; }
 function wp_enqueue_script( ...$args ) { global $assets; $assets[] = $args; }
 function wp_enqueue_style( ...$args ) { $GLOBALS['readiness_styles'][] = $args; }
+// WordPress ingress seam; production wp_unslash removes its added layer once.
+function wp_unslash($text) { return stripslashes($text); }
 function esc_html__($text, $domain) { return htmlspecialchars($text, ENT_QUOTES, 'UTF-8'); }
 function esc_attr__($text, $domain) { return esc_attr($text); }
 function wp_json_encode( $value ) { return json_encode( $value ); }
@@ -47,6 +50,9 @@ same( array( 'version', 'endpoint', 'players' ), array_keys( $manifest ), 'Exact
 same( $registry->candidates(), $manifest['players'], 'Reuse qualified registry' );
 $tag = '<script src="https://fixture.test/controller.js"></script>';
 $output = $attachment->tag( $tag, Theme_Attachment::HANDLE );
+preg_match('/data-pjh5pwp-strings="([^"]*)"/', $output, $strings_match);
+$translated_strings = json_decode(html_entity_decode($strings_match[1], ENT_QUOTES, 'UTF-8'), true);
+same('Translated: Loading appearance choices…', $translated_strings['Loading appearance choices…'], 'Translated runtime strings reach script attributes intact');
 same( true, strpos($output, 'data-pjh5pwp-bootstrap="1"') !== false, 'Head bootstrap contains no premature player manifest' );
 ob_start(); $attachment->footer(); $metadata = ob_get_clean();
 preg_match('/data-pjh5pwp-manifest="([^"]*)"/', $metadata, $match);

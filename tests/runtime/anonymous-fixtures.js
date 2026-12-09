@@ -4,7 +4,11 @@ const assert = require('node:assert/strict');
 const cp = require('node:child_process');
 const path = require('node:path');
 const {fixture,flush} = require('./theme-controller.js');
-const examples = JSON.parse(cp.execFileSync('php',['-n',path.join(__dirname,'anonymous-examples.php')],{encoding:'utf8'}));
+const phpArgs = ['-n'];
+// Use real WordPress URL functions when the standalone PHP fixture needs them.
+if (process.env.PJH5PWP_TEST_WORDPRESS_HTTP_API) { phpArgs.push('-d', 'auto_prepend_file=' + process.env.PJH5PWP_TEST_WORDPRESS_HTTP_API); }
+phpArgs.push(path.join(__dirname, 'anonymous-examples.php'));
+const examples = JSON.parse(cp.execFileSync('php',phpArgs,{encoding:'utf8'}));
 function dom(f) {
   const E = f.items[0].root.constructor;
   E.prototype.appendChild = function (node) { return this.append(node); };

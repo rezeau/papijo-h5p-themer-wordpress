@@ -22,14 +22,14 @@ final class Permission {
     }
     public function render($url,$result='') {
         if (is_multisite() || !current_user_can('manage_options')) { return ''; }
-        $t=static function($s){return esc_html(__($s,'papijo-h5p-themer-wordpress'));};
-        $html='<section class="pjh5pwp-admin"><h2>'.$t('Anonymous visitors').'</h2>';
-        if ($result!=='') { $html.='<p role="status">'.$t($result==='saved'?'Anonymous permission saved.':'Anonymous permission was not confirmed saved. Reload and review.').'</p>'; }
+        $t=static function($s){return esc_html($s);};
+        $html='<section class="pjh5pwp-admin"><h2>'.$t( __( 'Anonymous visitors', 'papijo-h5p-themer' ) ).'</h2>';
+        if ($result!=='') { $html.='<p role="status">'.$t($result==='saved'?__('Anonymous permission saved.', 'papijo-h5p-themer'):__('Anonymous permission was not confirmed saved. Reload and review.', 'papijo-h5p-themer')).'</p>'; }
         return $html.'<form method="post" action="'.esc_url($url).'">'.
             '<input type="hidden" name="pjh5pwp_op" value="anonymous_permission">'.
             '<input type="hidden" name="anonymous_nonce" value="'.esc_attr(wp_create_nonce('pjh5pwp_anonymous_permission')).'">'.
-            '<input type="hidden" name="allow_anonymous" value="0"><label><input type="checkbox" name="allow_anonymous" value="1"'.($this->enabled()?' checked':'').'> '.$t(self::LABEL).'</label>'.
-            '<p>'.$t('Choices stay in the browser and apply to eligible H5P activities. The selector starts collapsed on each page.').'</p>'.
-            '<input type="hidden" name="anonymous_complete" value="1"><p><button class="button button-primary">'.$t('Save anonymous permission').'</button></p></form></section>';
+            '<input type="hidden" name="allow_anonymous" value="0"><label><input type="checkbox" name="allow_anonymous" value="1"'.($this->enabled()?' checked':'').'> '.$t(__('Allow anonymous visitors to select their H5P appearance', 'papijo-h5p-themer')).'</label>'.
+            '<p>'.$t( __( 'Choices stay in the browser and apply to eligible H5P activities. The selector starts collapsed on each page.', 'papijo-h5p-themer' ) ).'</p>'.
+            '<input type="hidden" name="anonymous_complete" value="1"><p><button class="button button-primary">'.$t( __( 'Save anonymous permission', 'papijo-h5p-themer' ) ).'</button></p></form></section>';
     }
 }

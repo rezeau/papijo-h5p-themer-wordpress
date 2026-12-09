@@ -4,8 +4,9 @@
   if (typeof module === 'object' && module.exports) { module.exports = factory(); return; }
   var script = document.currentScript;
   if (!script || script.getAttribute('data-pjh5pwp-anonymous') !== '1' || window.pjh5pwpAnonymousAppearance) { return; }
-  try { window.pjh5pwpAnonymousAppearance = factory().bootstrap(window, script); } catch (error) { /* Stay visible and native. */ }
-}(function () {
+  try { window.pjh5pwpAnonymousAppearance = factory(JSON.parse(script.getAttribute('data-pjh5pwp-strings') || '{}')).bootstrap(window, script); } catch (error) { /* Stay visible and native. */ }
+}(function (messages) {
+  function tr(text) { return messages && typeof messages[text] === 'string' ? messages[text] : text; }
   'use strict';
   var properties = ('main-cta-base secondary-cta-base alternative-base background focus main-cta-light main-cta-dark contrast-cta contrast-cta-white contrast-cta-light secondary-cta-light secondary-cta-dark secondary-contrast-cta secondary-contrast-cta-hover alternative-light alternative-dark alternative-darker text-primary text-secondary text-third ui-base stroke-1 stroke-2 stroke-3 feedback-correct-main feedback-correct-secondary feedback-correct-third feedback-incorrect-main feedback-incorrect-secondary feedback-incorrect-third feedback-neutral-main feedback-neutral-secondary feedback-neutral-third').split(' ').map(function (p) { return '--h5p-theme-' + p; });
   var densities = ['h5p-small', 'h5p-medium', 'h5p-large'];
@@ -84,25 +85,26 @@
   function selectionClient(win, home, changed) {
     var doc = win.document, prefix = 'pjh5pwp:anonymous:v1:' + encodeURIComponent(home) + ':', fields = ['theme', 'density'];
     var defaults = { theme: 'site_default', density: 'original' }, desired = { theme: defaults.theme, density: defaults.density }, dirty = {}, unavailable = false;
-    var panel, disclosure, fieldset, theme, densitySelect, reset, status, catalog = null, rendered = '', announce = true, awaiting = true, stopped = false, message = 'Appearance applied.';
+    var panel, disclosure, fieldset, theme, densitySelect, reset, status, catalog = null, rendered = '', announce = true, awaiting = true, stopped = false, message = tr('Appearance applied.');
     function valid(field, value) { return field === 'theme' ? themeToken(value) : ['original', 'small', 'medium', 'large'].indexOf(value) >= 0; }
     function stored(field, raw) { try { if (raw !== null && (typeof raw !== 'string' || raw.length > 192)) { return defaults[field]; } var value = raw === null ? defaults[field] : JSON.parse(raw); return valid(field, value) ? value : defaults[field]; } catch (error) { return defaults[field]; } }
     function storage(op, field, value) { try { var store = win.localStorage; return op === 'getItem' ? store.getItem(prefix + field) : store[op](prefix + field, value); } catch (error) { unavailable = true; return null; } }
     fields.forEach(function (field) { desired[field] = stored(field, storage('getItem', field)); });
     function text(value) { if (status) {
-      if (value === 'Appearance applied.' && !unavailable) { status.setAttribute('data-pjh5pwp-routine', '1'); } else { status.removeAttribute('data-pjh5pwp-routine'); }
-      status.textContent = value + (unavailable ? ' Preferences are available for this page only; browser storage is unavailable.' : ''); } }
+      if (value === tr('Loading appearance choices…')) { status.setAttribute('data-pjh5pwp-loading', '1'); } else { status.removeAttribute('data-pjh5pwp-loading'); }
+      if (value === tr('Appearance applied.') && !unavailable) { status.setAttribute('data-pjh5pwp-routine', '1'); } else { status.removeAttribute('data-pjh5pwp-routine'); }
+      status.textContent = value + (unavailable ? tr(' Preferences are available for this page only; browser storage is unavailable.') : ''); } }
     function choose(field, value, save) {
       if (stopped || !valid(field, value)) { return; }
       desired[field] = value; if (save) { dirty[field] = true; }
-      announce = true; awaiting = true; text('Applying appearance…'); changed();
+      announce = true; awaiting = true; text(tr('Applying appearance…')); changed();
     }
     function onTheme() { choose('theme', theme.value, true); }
     function onDensity() { choose('density', densitySelect.value, true); }
     function onReset() {
       if (stopped) { return; }
       fields.forEach(function (field) { storage('removeItem', field); desired[field] = defaults[field]; }); dirty = {};
-      announce = true; awaiting = true; text('Restoring defaults…'); changed();
+      announce = true; awaiting = true; text(tr('Restoring defaults…')); changed();
     }
     function onStorage(event) {
       if (stopped) { return; }
@@ -125,26 +127,26 @@
       if (!panel) {
         panel = element('div', { 'class': 'pjh5pwp-anonymous-selector', 'data-pjh5pwp-anonymous-selector': '1' });
         disclosure = element('details');
-        disclosure.appendChild(element('summary', {}, 'H5P appearance'));
+        disclosure.appendChild(element('summary', {}, tr('H5P appearance')));
         panel.appendChild(disclosure);
         fieldset = element('fieldset'); disclosure.appendChild(fieldset);
-        fieldset.appendChild(element('legend', {}, 'H5P appearance'));
-        var label = element('label', { 'for': 'pjh5pwp-anonymous-theme' }, 'Theme');
+        fieldset.appendChild(element('legend', {}, tr('H5P appearance')));
+        var label = element('label', { 'for': 'pjh5pwp-anonymous-theme' }, tr('Theme'));
         theme = element('select', { id: 'pjh5pwp-anonymous-theme' }); label.appendChild(theme); fieldset.appendChild(label);
-        label = element('label', { 'for': 'pjh5pwp-anonymous-density' }, 'Density');
+        label = element('label', { 'for': 'pjh5pwp-anonymous-density' }, tr('Density'));
         densitySelect = element('select', { id: 'pjh5pwp-anonymous-density' }); label.appendChild(densitySelect); fieldset.appendChild(label);
-        reset = element('button', { type: 'button' }, 'Restore defaults'); fieldset.appendChild(reset);
+        reset = element('button', { type: 'button' }, tr('Restore defaults')); fieldset.appendChild(reset);
         status = element('p', { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' }); panel.appendChild(status);
         theme.addEventListener('change', onTheme); densitySelect.addEventListener('change', onDensity); reset.addEventListener('click', onReset);
-        text('Loading appearance choices…');
+        text(tr('Loading appearance choices…'));
       }
       if (panel.parentNode !== anchor.parentNode || panel.nextSibling !== anchor) { anchor.parentNode.insertBefore(panel, anchor); }
       var next = JSON.stringify([catalog, desired.theme === 'core']);
       if (next !== rendered) {
-        var choices = catalog ? catalog.themes.filter(function (c) { return c.value !== 'core'; }) : [{ value: 'site_default', label: 'Site default' }];
-        if (desired.theme === 'core') { choices = [{ value: 'core', label: 'H5P Core defaults (saved preference)', disabled: true }].concat(choices); }
-        options(theme, choices);
-        options(densitySelect, ['original', 'small', 'medium', 'large'].map(function (d) { return { value: d, label: d.charAt(0).toUpperCase() + d.slice(1) }; })); rendered = next;
+        var choices = catalog ? catalog.themes.filter(function (c) { return c.value !== 'core'; }) : [{ value: 'site_default', label: tr('Site default') }];
+        if (desired.theme === 'core') { choices = [{ value: 'core', label: tr('H5P Core defaults (saved preference)'), disabled: true }].concat(choices); }
+        options(theme, choices.map(function (choice) { return choice.value === 'site_default' ? { value: choice.value, label: tr('Site default') } : choice; }));
+        options(densitySelect, ['original', 'small', 'medium', 'large'].map(function (d) { return { value: d, label: { original: tr('Original'), small: tr('Small'), medium: tr('Medium'), large: tr('Large') }[d] }; })); rendered = next;
       }
       if (theme.value !== desired.theme) { theme.value = desired.theme; }
       if (densitySelect.value !== desired.density) { densitySelect.value = desired.density; }
@@ -163,14 +165,14 @@
           desired[field] = body.selection[field];
           if (dirty[field] || (field === 'theme' && body.selection.theme_fallback)) { storage('setItem', field, JSON.stringify(desired[field])); }
         }); dirty = {};
-        message = body.selection.theme_fallback ? 'Selected Theme is unavailable; using Site default.' : 'Appearance applied.';
+        message = body.selection.theme_fallback ? tr('Selected Theme is unavailable; using Site default.') : tr('Appearance applied.');
         awaiting = false; if (body.selection.theme_fallback) { announce = true; }
       },
       applied: function () { if (announce && !awaiting) { text(message); announce = false; } },
       fail: function (reason) {
         stopped = true; win.removeEventListener('storage', onStorage);
         if (theme) { theme.disabled = densitySelect.disabled = reset.disabled = true; }
-        text(reason === 'reload_required' ? 'Sign-in state changed. Reload this page to use your WordPress appearance.' : 'Appearance unavailable. Reload this page to try again.');
+        text(reason === 'reload_required' ? tr('Sign-in state changed. Reload this page to use your WordPress appearance.') : tr('Appearance unavailable. Reload this page to try again.'));
       },
       stop: function () {
         stopped = true; win.removeEventListener('storage', onStorage);

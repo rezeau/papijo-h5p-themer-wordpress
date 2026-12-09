@@ -107,7 +107,10 @@ final class State_Table {
 		return $key === State_Schema::THEME ? !(new Schema())->validate($state)['errors'] : Role_State::valid($state);
 	}
 	private function same_session($db, $thread, $code, $outcome = 'not_committed') {
-		if (!$thread || $db->thread_id() !== $thread) { throw new Storage_Exception($code, $outcome); }
+		if (!$thread || $db->thread_id() !== $thread) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Private callers supply fixed diagnostic/outcome codes, not HTML; consumers classify them and escape displayed diagnostics. Preserve exact codes for uncertain-write handling.
+            throw new Storage_Exception($code, $outcome);
+        }
 	}
 	private function close($db) { try { $db->close(); } catch (\Throwable $ignored) {} }
 }

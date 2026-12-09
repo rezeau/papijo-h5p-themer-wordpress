@@ -1,9 +1,9 @@
 # Development and maintenance
 
-This is the complete development source for Papi Jo H5P Themer for WordPress.
+This is the complete development source for Papijo's H5P Themer.
 Production code, independent test fixtures, architecture/technical records and
 offline release tooling are maintained together. The installable plugin has its
-own smaller, independent 93-file policy.
+own smaller, independent 100-file policy.
 
 ## Prerequisites and tests
 
@@ -62,7 +62,7 @@ the maintainer's authorization for that stage.
 - `docs/public-source-allowlist.txt` covers the complete useful development tree:
   production, all reviewed tests/fixtures, all technical/historical docs, tools,
   maintenance guidance, license resources and Git configuration rules.
-- `docs/release-zip-allowlist.txt` covers only the 93 installable plugin files.
+- `docs/release-zip-allowlist.txt` covers only the 100 installable plugin files.
   Tests, tools, repository docs and private data cannot enter the plugin ZIP.
 
 Add new useful public development files to the public policy after review. New
