@@ -50,6 +50,12 @@ $input=post_for($store,'initialize');$reads=$store->reads;
 $GLOBALS['pjh5pwp_test_cap']=false;rejects($service,$input,'forbidden');same('forbidden',$service->status()['state'],'Unauthorized status');same($reads,$store->reads,'Unauthorized cannot read storage');
 $GLOBALS['pjh5pwp_test_cap']=true;$GLOBALS['pjh5pwp_test_multisite']=true;rejects($service,$input,'forbidden');$GLOBALS['pjh5pwp_test_multisite']=false;
 $bad=$input;$bad['pjh5pwp_nonce']='forged';rejects($service,$bad,'invalid_nonce');same($reads,$store->reads,'Nonce failure before storage read');
+// Nonce normalization must reject decoration, not repair it into an accepted token.
+foreach(array(null,array(),17,'','expired',wp_create_nonce('wrong-action'),' '.$input['pjh5pwp_nonce'],$input['pjh5pwp_nonce']."\n",'<b>'.$input['pjh5pwp_nonce'].'</b>','%41'.$input['pjh5pwp_nonce'],$input['pjh5pwp_nonce'].'\\') as $token){
+    $bad=$input;$bad['pjh5pwp_nonce']=$token;$result=$service->submit($bad);
+    check(!!$result['errors'],'Malformed/invalid nonce rejected');same(0,$store->writes,'Nonce rejection never writes');same($reads,$store->reads,'Nonce rejection before read');
+}
+$bad=$input;unset($bad['pjh5pwp_nonce']);check(!!$service->submit($bad)['errors'],'Missing nonce rejected');
 ok($service,$input);same(Schema::initial_with_bundled_theme(),$store->state,'Explicit initial state includes the unpublished editable bundle');rejects($service,$input,'storage_conflict');
 $p='--h5p-theme-background';$colors=fields();$colors[$p]='#aBc';$input=post_for($store,'create','',array_merge(extra(),array('colors'=>$colors)));
 ok($service,$input);same(array($p=>'#aBc'),$store->state['definitions']['example']['colors'],'Sparse override stored');same('daylight',$store->state['definitions']['example']['base_preset']['id'],'Core Add fallback pinned Daylight');same(false,$store->state['publication']['themes']['custom:example'],'New theme unpublished');
@@ -90,6 +96,7 @@ foreach(array(array('storage_write_failed','not_committed'),array('storage_write
 $valid=$store->state;$input=post_for($store,'default','',array('default_theme'=>'core'));$store->state=array('schema_version'=>1);check(!empty($service->status()['errors']),'Malformed storage diagnostic');$writes=$store->writes;check(!empty($service->submit($input)['errors']),'Malformed storage not overwritten');same($writes,$store->writes,'Malformed storage never repaired by form');$store->state=$valid;
 // Round-trip legacy metadata without exposing/using it for preview.
 $store->state['definitions']['seeded']['density']='small';$input=post_for($store,'edit','custom:seeded',extra('seeded'));ok($service,$input);same('small',$store->state['definitions']['seeded']['density'],'Legacy density round-trips independently');
+if('--nonce-only'===($argv[1]??null)){echo 'PASS focused admin requests: '.$checks." assertions; no rendering/browser/database.\n";exit;}
 $preview=new Theme_Preview(static function(){return ':root{--h5p-theme-background:#F9FBFF;}';});
 $view=new Admin_View('http://isolated.invalid/wp-admin/admin.php?page=pjh5pwp-themes',$preview);
 $writes=$store->writes;$html=$view->render($service->status());same($writes,$store->writes,'Rendering catalog is read-only');check(false!==strpos($html,'Save learner visibility'),'Visibility explicit submit');check(false!==strpos($html,'builtin:daylight'),'Stable builtin identifiers');
@@ -107,7 +114,7 @@ check(false!==strpos($preview->render(null,array()),'H5P Core defaults'),'Explic
 $malicious=new Theme_Preview(static function(){return '</STYLE><script>evil()</script>';});check(false===strpos($malicious->render(null,array()),'<iframe'),'Unsafe local CSS fails closed');
 $GLOBALS['pjh5pwp_test_cap']=false;same('',$preview->render(null,array()),'Preview access guarded');$html=$view->render($service->status());check(false===strpos($html,'<form'),'Unauthorized rendering has no forms');$GLOBALS['pjh5pwp_test_cap']=true;
 // Menu fallback, precise page-only assets, page-load POST and PRG.
-define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-h5p-themer.php');define('PJH5PWP_VERSION','0.1.1-beta.1');
+define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-appearance-manager-for-h5p.php');define('PJH5PWP_VERSION','0.3.2');
 $controller=new Admin_Controller(static function()use($service){return $service;});$controller->register();same(array('admin_menu','admin_enqueue_scripts'),array_keys($GLOBALS['pjh5pwp_test_hooks']),'No runtime/profile/activity hooks');
 $menu=array(array('H5P','view_h5p_contents','h5p'));$controller->menu();same('h5p',$GLOBALS['pjh5pwp_test_menus'][0][0],'Verified H5P menu parent');same('pjh5pwp-themes',$GLOBALS['pjh5pwp_test_menus'][0][4],'Unique page slug');
 $controller->assets('foreign-page');same(array(),$GLOBALS['pjh5pwp_test_assets'],'No assets on foreign admin pages');$controller->assets('h5p_page_pjh5pwp-themes');same(2,count($GLOBALS['pjh5pwp_test_assets']),'Only our admin CSS and JS');check(0===strpos($GLOBALS['pjh5pwp_test_inline'][1],"window['pjh5pwp-admin'] = "),'Hyphenated JS identifier uses bracket notation');same('before',$GLOBALS['pjh5pwp_test_inline'][2],'Messages provided before behavior script');

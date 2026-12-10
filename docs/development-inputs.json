@@ -56,29 +56,29 @@
       "sha256": "db442a00311b9a18ffb1bdf8bbd34d61e160c9790970d57f869b5801fa2ee0d2"
     },
     {
-      "bytes": 9853,
+      "bytes": 9980,
       "path": "includes/Admin/class-admin-controller.php",
-      "sha256": "771b0f02798db3057533c2ca8852422d6376bbba2fbbbd6d54904ebd7a540ea2"
+      "sha256": "1abb9bbe2098d66066c62e16be06c9769fa8524cb79a086c15327e2ec01d927b"
     },
     {
-      "bytes": 11312,
+      "bytes": 12558,
       "path": "includes/Admin/class-admin-messages.php",
-      "sha256": "38a34737bfa3a4afb775ae78ee5b381329bcc458e6b57e833091c135ee51e817"
+      "sha256": "87f26c8eb38ddbb0f623de3d55903a4cd8da4abdd6f82f136ac262169837860d"
     },
     {
-      "bytes": 9509,
+      "bytes": 9589,
       "path": "includes/Admin/class-admin-service.php",
-      "sha256": "adddf2112e4e1720c22c07579280a160b7d85768d79bbad676139b38889f0234"
+      "sha256": "8af80914a368f06d855ce57f9a08da547a8be7f822ead25a968dcfde1b79c0a8"
     },
     {
-      "bytes": 23344,
+      "bytes": 24974,
       "path": "includes/Admin/class-admin-view.php",
-      "sha256": "a883c1a83c33444b6763b927b64be8b4ffb33977825306fbdd618df65e5734ce"
+      "sha256": "fc22a94ea7eebad0ba6112818eb9643d0c2748da5089fae0b015c0b53f98d6e5"
     },
     {
-      "bytes": 7012,
+      "bytes": 8274,
       "path": "includes/Admin/class-diagnostic-notices.php",
-      "sha256": "a7fe2488cdff2add7ed98f0fd5b5f210b5248b9ec990cd0b37e3055dcf47ba3f"
+      "sha256": "1c279b9614df2c5b1ac52417e07f2ee18983bb10bf523c08a80dc185af6d4083"
     },
     {
       "bytes": 3758,
@@ -86,14 +86,14 @@
       "sha256": "c4a4feaa1813504c5e52284ccdce682b15a756366306ea25c537952e02e75d59"
     },
     {
-      "bytes": 9157,
+      "bytes": 9669,
       "path": "includes/Admin/class-theme-preview.php",
-      "sha256": "810adfca54a500d78eb01cb9509dd0f0a987931e0af8deeb44ed58aa7e295955"
+      "sha256": "50ed5db2e696a7d2d98f9826676ec5799120a8eb26120c572affbef0a104ccdc"
     },
     {
-      "bytes": 6042,
+      "bytes": 6186,
       "path": "includes/Admin/class-transfer-admin.php",
-      "sha256": "175ea5a438c01f54c2ba04c550bb6ad40dd7d22c38bebaa8597d592957807040"
+      "sha256": "6247669dc7b713d9460d876ccd808343044288c026d11557fa9c622fb54f9d8a"
     },
     {
       "bytes": 1831,
@@ -106,19 +106,19 @@
       "sha256": "533d57358e4c33c45a983d1c83f5ea68fbb5f4ab4022ec9ec729f9b9106ba79b"
     },
     {
-      "bytes": 7205,
+      "bytes": 7636,
       "path": "includes/Admin/class-transfer-view.php",
-      "sha256": "a619fa7691f85fec7f1ee36adfcf67f67ff2863bdaa46b826c57f6564db7c5f8"
+      "sha256": "a156f67b5750109a94a7c27bcfee91bec2a03b3cd18dc7374eaa6d1f96abafb8"
     },
     {
-      "bytes": 6398,
+      "bytes": 6472,
       "path": "includes/Anonymous/class-appearance-endpoint.php",
-      "sha256": "54e772dd5ca1231e92a5348828c54f63d6c8adbb36067e11b109f7c03824b385"
+      "sha256": "eefacc869b944a20883a5397e0ff60d2b9e6e1720ed169b4322aea7462397118"
     },
     {
-      "bytes": 2971,
+      "bytes": 3263,
       "path": "includes/Anonymous/class-permission.php",
-      "sha256": "7586b8f0be1420a0a0119f7ba2c404ff0751b0c9f667e50d96a8fa32020b41e9"
+      "sha256": "10fda46fb60acf1e0e7789b95984cab829b121f328b653b7abc16644addd217d"
     },
     {
       "bytes": 1962,
@@ -156,9 +156,9 @@
       "sha256": "46fda7e119361f58bb7545246b8a829631d6b68628221235aa7218ab1edade64"
     },
     {
-      "bytes": 8151,
+      "bytes": 8544,
       "path": "includes/Profile/class-profile-controller.php",
-      "sha256": "845a6c4c85ee4ae23a5b69513b9a5427aa8d08f7db6ccec76792a0f0e9cb9cd0"
+      "sha256": "6b5eb1d70246ed2bd38284e2804a29bee27d2b70644c1ab35dbd19c8ac8ae876"
     },
     {
       "bytes": 2119,
@@ -166,14 +166,14 @@
       "sha256": "f9493c42a3a18de761a74f1df51a90cc6e7e1437a7e49fe0f176a83b417e790f"
     },
     {
-      "bytes": 4667,
+      "bytes": 4837,
       "path": "includes/Profile/class-profile-preview.php",
-      "sha256": "d664a4e2f9c9890b27231d3b4e5cb4308d0fdea9be379a6cee76da155d44116e"
+      "sha256": "ab91240a17bd3c7890cf6b68add75a5ef230ff2f05681ed856bacc084688be4d"
     },
     {
-      "bytes": 4470,
+      "bytes": 4614,
       "path": "includes/Profile/class-profile-service.php",
-      "sha256": "3bd800dd6f9fb1bf384a7eb680630ca47994cca5653d16528f200c5d682e7a1b"
+      "sha256": "23b7b42ab060680c010ecfff9f3507e19340f21edec97ec39d7fa7a7a4421982"
     },
     {
       "bytes": 1069,
@@ -181,9 +181,9 @@
       "sha256": "2ef37076c05eb76244a145cb5d120ec40aec48d6cf8ce2d5854d49699b519d97"
     },
     {
-      "bytes": 6259,
+      "bytes": 6499,
       "path": "includes/Profile/class-profile-storage-admin.php",
-      "sha256": "07e43289d373386c2b6ce6062dbdda88ed6af4facdf67c7162a32e0bc1d3c925"
+      "sha256": "196d610889e3351ae6f1de933c07b849f8499f3dc31fbc6b37e923e08b183542"
     },
     {
       "bytes": 9192,
@@ -196,9 +196,9 @@
       "sha256": "a27337fca885962570d7333e803028ced28c0afae72827010570a1238c55e511"
     },
     {
-      "bytes": 4644,
+      "bytes": 4761,
       "path": "includes/Role/class-role-service.php",
-      "sha256": "b98d671703a942655c7339c6e00b27d9aba9329ecd24847e2edfbf02536ff059"
+      "sha256": "8517c17fa3e0dcd707c0b3964e9b16868b23d1e079d6896ad23449e194eb2d72"
     },
     {
       "bytes": 843,
@@ -211,14 +211,14 @@
       "sha256": "2385a591ce07cb354695975cb26a8f1f8427e3ff7a185de3347147b939f15683"
     },
     {
-      "bytes": 2876,
+      "bytes": 3019,
       "path": "includes/Role/class-role-view.php",
-      "sha256": "b5ec5ff3f4e09295b14af530e9d468499d79fd292028d23fd80b7f9447d86edb"
+      "sha256": "d231a6b4a9ba9f7247bde968edfb491f577a3b540efd12d6917dc17d40be0858"
     },
     {
-      "bytes": 6827,
+      "bytes": 6881,
       "path": "includes/Runtime/class-appearance-endpoint.php",
-      "sha256": "22ae47e338c7e0d34f08971f73a2f785c2b356adb34ec4f36a9a3cb89d9afc5c"
+      "sha256": "cd873f735579a133627d70413a748ad48e27082d9cf73ba48d3a2e5337a455ab"
     },
     {
       "bytes": 2819,
@@ -246,14 +246,14 @@
       "sha256": "eaea51cadbbd6601d354cf699c54bc5df780602abbde82d6e6095eb5b9abd51a"
     },
     {
-      "bytes": 9974,
+      "bytes": 10326,
       "path": "includes/Runtime/class-theme-attachment.php",
-      "sha256": "331d348de33fee298ba25e74b11ee54302f2183b10122a95860f2ad578649076"
+      "sha256": "985a995d432f3eaedeeec553fc4c725124dc983e85e6c003b2bd9fc362760568"
     },
     {
-      "bytes": 11084,
+      "bytes": 11908,
       "path": "includes/Runtime/class-wordpress-context.php",
-      "sha256": "992006b6b7dc22e969d8267c7bfeadc57ae4943544db6d316ae04b697cfb3d51"
+      "sha256": "7a5819a6adef74e85796a7442b477a06ee1f2358d84b7fb6d6368cb39c54c7bb"
     },
     {
       "bytes": 816,
@@ -281,9 +281,9 @@
       "sha256": "c4ff839c4a26c6d1b045b1bc452885b68e612a0d21ab4b70107137fb982a4319"
     },
     {
-      "bytes": 6743,
+      "bytes": 6983,
       "path": "includes/Storage/Owned/class-state-storage-admin.php",
-      "sha256": "ff6119f267095e61b9478907236d90045734ee30c8befc6a5fd595924e518fde"
+      "sha256": "72a3a8d62be9fe9e10af37e8933c7663ac2eadcdb36ded140cfb5eb29839141d"
     },
     {
       "bytes": 7244,
@@ -416,9 +416,9 @@
       "sha256": "6cc4dbedce17931e35677e934178cf3cf8eb1df9c036663d92d14731b5bbf481"
     },
     {
-      "bytes": 7245,
+      "bytes": 7261,
       "path": "includes/class-plugin.php",
-      "sha256": "c4dbc88a717bcfe92e59f4c7d8d36e3e63853d0b41b195c2aa85be522dd48c50"
+      "sha256": "dcf7da5387ee57e78b4f47e278f2923322ccb5110fbfc8d525d704fd70d87028"
     },
     {
       "bytes": 724,
@@ -471,9 +471,9 @@
       "sha256": "742b4faed4b081d49a0bfa4ac5c887b98a10336d8b0f1af86e9da4c88a33c1cf"
     },
     {
-      "bytes": 874,
+      "bytes": 890,
       "path": "languages/README.md",
-      "sha256": "dfd592f137a3dd2be6df8a90e73afac08c17a9b46a4f3dc04a4afd47793b640c"
+      "sha256": "bf98d77839bf9199107138c39cde73569e0acd29565b2b7a8190adb73e8bb53a"
     },
     {
       "bytes": 18092,
@@ -486,9 +486,9 @@
       "sha256": "6934d3015453129c55f5da0d4c65aabdd7373394b7d02697d96dd7557f1c3489"
     },
     {
-      "bytes": 3444,
-      "path": "papijo-h5p-themer.php",
-      "sha256": "1f46f827e175225fd7fb70fef757afd7ca0e0e1cb484c46a080fef9ff306b3eb"
+      "bytes": 4274,
+      "path": "papijo-appearance-manager-for-h5p.php",
+      "sha256": "c83c0fbff624f7362dbca3bc31085127dcadbec531ac04bde5e5f2124da3d7e3"
     },
     {
       "bytes": 14381,
@@ -496,15 +496,15 @@
       "sha256": "16195cd52281a34d2d59132fc2ddc69158ac5edcbf52f139b4c44fc951ead65a"
     },
     {
-      "bytes": 3276,
+      "bytes": 3455,
       "path": "readme.txt",
-      "sha256": "04bfbe8113fbc788bd9b4067e772bb13ded778d9a2df458bc8eeea315287335c"
+      "sha256": "3e11e7aa31d1ee177e25ea9faa27853e205138b2b4cbd1b25daecad0b54986c5"
     }
   ],
   "format": 1,
-  "inputs_sha256": "a2f78019fab59f2e9beb31b9943d984634032ccb6f5a7991b3ac34141512c83e",
+  "inputs_sha256": "ea0c1c7a0cea2b205f5a4d3e9d27b37dc17b0df56f4a081afe0fd0f8f24cda65",
   "requires_php": "7.4",
   "requires_wordpress": "6.5",
-  "slug": "papijo-h5p-themer",
-  "version": "0.3.1"
+  "slug": "papijo-appearance-manager-for-h5p",
+  "version": "0.3.2"
 }

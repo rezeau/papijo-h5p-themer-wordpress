@@ -2,6 +2,8 @@
 /** Included only inside the validated disposable import DB harness (--admin-ui). */
 require dirname( __DIR__, 2 ) . '/includes/administration.php';
 function current_user_can( $cap ) { return 'manage_options' === $cap; }
+// ASCII nonce fixture seam: core trims whitespace, strips tags and encoded octets.
+function sanitize_text_field($value) { return trim(preg_replace('/[\r\n\t ]+/', ' ', preg_replace('/%[a-f0-9]{2}/i', '', strip_tags($value)))); }
 function wp_create_nonce( $action ) { return hash( 'sha256', 'disposable-user-session:' . $action ); }
 function wp_verify_nonce( $nonce, $action ) { return hash_equals( wp_create_nonce( $action ), $nonce ); }
 function wp_salt( $scheme ) { return str_repeat( 'disposable-test-secret-', 3 ); }

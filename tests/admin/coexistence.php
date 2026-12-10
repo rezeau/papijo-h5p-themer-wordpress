@@ -15,6 +15,8 @@ if(!isset($argv[1]) || '--worker'!==$argv[1]){
 // Reuse the independent compatibility fixtures, never the SNORDIAN implementation.
 $argv=array(__FILE__,$argv[2]);ob_start();require dirname(__DIR__) . '/worker.php';ob_end_clean();
 require dirname(__DIR__) . '/domain/in-memory-store.php';
+// ASCII nonce fixture seam: core trims whitespace, strips tags and encoded octets.
+function sanitize_text_field($value) { return trim(preg_replace('/[\r\n\t ]+/', ' ', preg_replace('/%[a-f0-9]{2}/i', '', strip_tags($value)))); }
 function wp_create_nonce($action){return hash('sha256','coexistence-session:' . $action);}
 function wp_verify_nonce($nonce,$action){return hash_equals(wp_create_nonce($action),$nonce);}
 function esc_attr($value){return esc_html($value);}

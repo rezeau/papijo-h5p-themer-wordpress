@@ -1,6 +1,6 @@
 # Development and maintenance
 
-This is the complete development source for Papijo's H5P Themer.
+This is the complete development source for Papijo Appearance Manager for H5P.
 Production code, independent test fixtures, architecture/technical records and
 offline release tooling are maintained together. The installable plugin has its
 own smaller, independent 100-file policy.

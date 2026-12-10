@@ -1,6 +1,6 @@
 # Theme and Density preferences
 
-Anonymous selection is an administrator opt-in on Papi Jo H5P Themes, disabled by
+Anonymous selection is an administrator opt-in on Papijo Appearance Manager for H5P, disabled by
 default. When enabled, H5P appearance appears above the first eligible activity.
 The disclosure starts collapsed on each page; saved preferences apply immediately.
 Theme, Density and Restore defaults control all admitted activities on the page.
@@ -29,9 +29,9 @@ Routine success status is visually hidden while collapsed, with accessible statu
 announcements retained. Important warnings/errors and reload instructions remain
 visible. The fieldset legend remains semantic and accessible but visually hidden.
 
-Active SNORDIAN suspends Papi Jo playback and Profile controls. Saved preferences
+Active SNORDIAN suspends Papijo Appearance Manager for H5P playback and Profile controls. Saved preferences
 are retained; Theme administration and transfer remain available. Deactivate the
-standalone Anonymous companion before using integrated 0.3.0.
+standalone Anonymous companion before using the integrated plugin.
 
 ## Bundled editable custom Theme
 

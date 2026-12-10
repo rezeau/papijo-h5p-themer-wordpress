@@ -1,10 +1,10 @@
-=== Papijo's H5P Themer ===
+=== Papijo Appearance Manager for H5P ===
 Contributors: papijo
 Tags: h5p, accessibility, themes, customization
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,7 +12,7 @@ Customize H5P appearance with Themes and independent Density settings for admini
 
 == Description ==
 
-Papijo's H5P Themer lets you customize the colors and spacing of supported H5P activities on your WordPress site.
+Papijo Appearance Manager for H5P lets you customize the colors and spacing of supported H5P activities on your WordPress site.
 
 **Features**
 
@@ -43,8 +43,8 @@ When SNORDIAN's H5P Themer is active, Papijo's runtime appearance and Profile co
 == Installation ==
 
 1. Install and activate the official H5P plugin.
-2. Install and activate Papijo's H5P Themer.
-3. Open H5P Content > Papi Jo H5P Themes (or Settings > Papi Jo H5P Themes when the fallback menu is used).
+2. Install and activate Papijo Appearance Manager for H5P.
+3. Open H5P Content > Papijo Appearance Manager for H5P (or Settings > Papijo Appearance Manager for H5P when the fallback menu is used).
 4. Initialize Theme storage if requested.
 5. Configure Themes, defaults and user permissions.
 
@@ -75,6 +75,9 @@ No external appearance service is used. Appearance requests are sent to the same
 No. Database settings and browser-local preferences are retained.
 
 == Changelog ==
+
+= 0.3.2 =
+- Rename the plugin to Papijo Appearance Manager for H5P; preserve settings and preferences.
 
 = 0.3.1 =
 - Initial WordPress.org release.

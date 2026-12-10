@@ -21,14 +21,14 @@ import prepare_public_source as public
 
 HEADER = """<?php
 /**
- * Plugin Name: Papijo's H5P Themer
+ * Plugin Name: Papijo Appearance Manager for H5P
  * Description: Synthetic test fixture, not a release.
  * Author: Joseph Rézeau (papijo)
  * Author URI: https://www.rezeau.org/
  * Version: 0.1.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
- * Text Domain: papijo-h5p-themer
+ * Text Domain: papijo-appearance-manager-for-h5p
  * Domain Path: /languages
  * License: GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -45,7 +45,7 @@ def synthetic_files():
         files[p] = (ROOT / p).read_bytes()
     files['THIRD-PARTY-NOTICES.txt'] = (ROOT / 'THIRD-PARTY-NOTICES.txt').read_bytes()
     files[common.ENTRY] = HEADER.encode('utf-8')
-    files['readme.txt'] = b'''=== Papijo's H5P Themer ===
+    files['readme.txt'] = b'''=== Papijo Appearance Manager for H5P ===
 Contributors: papijo
 Requires at least: 6.5
 Requires PHP: 7.4
@@ -102,9 +102,9 @@ class ReleaseTests(unittest.TestCase):
 
     def test_real_source_audit_does_not_create_archive(self):
         # Real source is only audited, never passed to archive_bytes/build.
-        files, manifest = packaging.audit(ROOT, '0.3.1')
+        files, manifest = packaging.audit(ROOT, '0.3.2')
         self.assertEqual(100, len(files))
-        self.assertEqual('0.3.1', manifest['version'])
+        self.assertEqual('0.3.2', manifest['version'])
         self.assertEqual(['6.5', '7.4'], [manifest['requires_wordpress'], manifest['requires_php']])
 
     def test_candidate_metadata_and_requested_acknowledgments(self):
@@ -247,7 +247,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual('fe3ad9c83d66eef9b9f517b33e0ec52ab0ceee44f023bd70dff32c414394e2a7',
                          common.digest(('\n'.join(f['path'] for f in frozen['files']) + '\n').encode()))
         working = json.loads((ROOT / 'docs/development-inputs.json').read_text(encoding='utf-8'))
-        self.assertEqual(current_manifest, working)
+        self.assertEqual(packaging.audit(ROOT, '0.3.2')[1], working)
         self.assertNotEqual(working['inputs_sha256'], frozen['inputs_sha256'])
         self.assertFalse(candidate['github_prerelease'])
         self.assertFalse(candidate['runtime_behavior_changed'])

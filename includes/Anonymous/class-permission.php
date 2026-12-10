@@ -13,7 +13,8 @@ final class Permission {
         if (!is_array($post) || count($post)!==4 || array_diff(array('pjh5pwp_op','anonymous_nonce','allow_anonymous','anonymous_complete'),array_keys($post)) ||
             ($post['pjh5pwp_op']??null)!=='anonymous_permission' || ($post['anonymous_complete']??null)!=='1' ||
             !is_string($post['anonymous_nonce']??null) || !in_array($post['allow_anonymous']??null,array('0','1'),true)) { return 'invalid_submission'; }
-        if (!wp_verify_nonce($post['anonymous_nonce'],'pjh5pwp_anonymous_permission')) { return 'invalid_nonce'; }
+        $nonce=sanitize_text_field($post['anonymous_nonce']);
+        if ($nonce!==$post['anonymous_nonce']||!wp_verify_nonce($nonce,'pjh5pwp_anonymous_permission')) { return 'invalid_nonce'; }
         $next=$post['allow_anonymous']==='1';
         try {
             if ($this->enabled()===$next) { return 'saved'; }
@@ -23,13 +24,14 @@ final class Permission {
     public function render($url,$result='') {
         if (is_multisite() || !current_user_can('manage_options')) { return ''; }
         $t=static function($s){return esc_html($s);};
-        $html='<section class="pjh5pwp-admin"><h2>'.$t( __( 'Anonymous visitors', 'papijo-h5p-themer' ) ).'</h2>';
-        if ($result!=='') { $html.='<p role="status">'.$t($result==='saved'?__('Anonymous permission saved.', 'papijo-h5p-themer'):__('Anonymous permission was not confirmed saved. Reload and review.', 'papijo-h5p-themer')).'</p>'; }
+        $html='<section class="pjh5pwp-admin"><h2>'.$t( __( 'Anonymous visitors', 'papijo-appearance-manager-for-h5p' ) ).'</h2>';
+        if ($result==='saved') { $html.='<div class="notice notice-success is-dismissible" role="status"><p>'.$t(__('Anonymous permission saved.', 'papijo-appearance-manager-for-h5p')).'</p></div>'; }
+        elseif ($result!=='') { $html.='<p role="status">'.$t(__('Anonymous permission was not confirmed saved. Reload and review.', 'papijo-appearance-manager-for-h5p')).'</p>'; }
         return $html.'<form method="post" action="'.esc_url($url).'">'.
             '<input type="hidden" name="pjh5pwp_op" value="anonymous_permission">'.
             '<input type="hidden" name="anonymous_nonce" value="'.esc_attr(wp_create_nonce('pjh5pwp_anonymous_permission')).'">'.
-            '<input type="hidden" name="allow_anonymous" value="0"><label><input type="checkbox" name="allow_anonymous" value="1"'.($this->enabled()?' checked':'').'> '.$t(__('Allow anonymous visitors to select their H5P appearance', 'papijo-h5p-themer')).'</label>'.
-            '<p>'.$t( __( 'Choices stay in the browser and apply to eligible H5P activities. The selector starts collapsed on each page.', 'papijo-h5p-themer' ) ).'</p>'.
-            '<input type="hidden" name="anonymous_complete" value="1"><p><button class="button button-primary">'.$t( __( 'Save anonymous permission', 'papijo-h5p-themer' ) ).'</button></p></form></section>';
+            '<input type="hidden" name="allow_anonymous" value="0"><label><input type="checkbox" name="allow_anonymous" value="1"'.($this->enabled()?' checked':'').'> '.$t(__('Allow anonymous visitors to select their H5P appearance', 'papijo-appearance-manager-for-h5p')).'</label>'.
+            '<p>'.$t( __( 'Choices stay in the browser and apply to eligible H5P activities. The selector starts collapsed on each page.', 'papijo-appearance-manager-for-h5p' ) ).'</p>'.
+            '<input type="hidden" name="anonymous_complete" value="1"><p><button class="button button-primary">'.$t( __( 'Save anonymous permission', 'papijo-appearance-manager-for-h5p' ) ).'</button></p></form></section>';
     }
 }

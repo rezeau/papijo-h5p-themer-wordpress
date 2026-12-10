@@ -9,16 +9,16 @@ require dirname( __DIR__, 2 ) . '/includes/runtime-wordpress.php';
 use Papijo\H5PThemerWordPress\Runtime\Theme_Attachment;
 use Papijo\H5PThemerWordPress\Runtime\Playback_Registry;
 use Papijo\H5PThemerWordPress\Runtime\Runtime_Admission;
-define( 'PJH5PWP_FILE', dirname( __DIR__, 2 ) . '/papijo-h5p-themer.php' );
+define( 'PJH5PWP_FILE', dirname( __DIR__, 2 ) . '/papijo-appearance-manager-for-h5p.php' );
 define( 'PJH5PWP_VERSION', 'fixture' );
 $hooks = array(); $assets = array(); $checks = 0; $admin_origin = 'https://fixture.test';
-function __( $text, $domain ) { if ( 'papijo-h5p-themer' !== $domain ) { throw new RuntimeException( 'Wrong text domain' ); } return 'Translated: ' . $text; }
+function __( $text, $domain ) { if ( 'papijo-appearance-manager-for-h5p' !== $domain ) { throw new RuntimeException( 'Wrong text domain' ); } return 'Translated: ' . $text; }
 function same( $expected, $actual, $message ) { global $checks; ++$checks; if ( $expected !== $actual ) { throw new RuntimeException( $message ); } }
 function add_action( $hook, $callback, $priority = 10, $args = 1 ) { global $hooks; $hooks[ $hook ][] = array( $callback, $priority, $args ); }
 function add_filter( $hook, $callback, $priority = 10, $args = 1 ) { add_action( $hook, $callback, $priority, $args ); }
 function admin_url( $path ) { global $admin_origin; return $admin_origin . '/wp-admin/' . $path; }
 function home_url( $path ) { return 'https://fixture.test' . $path; }
-function plugins_url( $path, $file ) { return 'https://fixture.test/wp-content/plugins/papijo-h5p-themer/' . $path; }
+function plugins_url( $path, $file ) { return 'https://fixture.test/wp-content/plugins/papijo-appearance-manager-for-h5p/' . $path; }
 function wp_enqueue_script( ...$args ) { global $assets; $assets[] = $args; }
 function wp_enqueue_style( ...$args ) { $GLOBALS['readiness_styles'][] = $args; }
 // WordPress ingress seam; production wp_unslash removes its added layer once.

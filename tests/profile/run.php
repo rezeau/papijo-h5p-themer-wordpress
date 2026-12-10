@@ -21,9 +21,11 @@ function get_current_user_id(){global $actor;return $actor;}
 function current_user_can($cap,$id=null){global $administrator,$edit,$actor,$canEditUsers;return $cap==='edit_user'?$edit&&($actor===$id||$administrator):($cap==='edit_users'?$administrator&&$canEditUsers:$administrator);}
 function get_user_meta($id,$key,$single){global $meta;return $meta[$id][$key]??'';}
 function update_user_meta(){throw new RuntimeException('No usermeta writes permitted');}
+// ASCII nonce fixture seam: core trims whitespace, strips tags and encoded octets.
+function sanitize_text_field($value) { return trim(preg_replace('/[\r\n\t ]+/', ' ', preg_replace('/%[a-f0-9]{2}/i', '', strip_tags($value)))); }
 function wp_create_nonce($action){return hash('sha256',get_current_user_id().':'.$action);}
 function wp_verify_nonce($nonce,$action){return hash_equals(wp_create_nonce($action),$nonce);}
-function wp_unslash($v){return is_array($v)?array_map('wp_unslash',$v):(is_string($v)?stripslashes($v):$v);}
+function wp_unslash($v){ if (is_string($v)) { $GLOBALS['nonce_unslash_seen'][]=$v; } return is_array($v)?array_map('wp_unslash',$v):(is_string($v)?stripslashes($v):$v);}
 function __($v,$domain){return $v;}
 function esc_html($v){return htmlspecialchars($v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function esc_attr($v){return esc_html($v);}
@@ -118,4 +120,20 @@ $good=$roleDB->rows;$roleDB->rows[Role_State::OPTION]['option_value']=serialize(
 function role_post_placeholder(){return array('pjh5pwp_op'=>'roles');}
 $roleDB->fault='read';check(!$roles->allowed(2),'Read failure denies learner');check($roles->allowed(1),'Read failure preserves inherent admin');$roleDB->fault=null;
 $html=(new Role_View())->render($roles,'https://isolated.invalid');check(strpos($html,'Save role permissions')!==false,'Explicit save');
+// Direct service arguments are already unslashed; malformed nonces cannot be repaired.
+$actor=1;$administrator=true;$nonce=$service->nonce_action(1);$valid=wp_create_nonce($nonce);$unchanged=$meta;$writeCount=$writes;
+foreach(array(null,array(),17,'','expired',wp_create_nonce('wrong-action'),' '.$valid,$valid."\n",'<b>'.$valid.'</b>','%41'.$valid,$valid.'\\') as $token){
+    $unslashBefore=count($GLOBALS['nonce_unslash_seen']??array());
+    check(!!$service->plan(1,array('density'=>'medium'),$token)['errors'],'Profile nonce rejected');
+    same($unslashBefore,count($GLOBALS['nonce_unslash_seen']??array()),'Service never unslashes normalized arguments');
+    $_POST=array('pjh5pwp_profile'=>array('density'=>'medium'),'pjh5pwp_profile_nonce'=>is_string($token)?addslashes($token):$token);
+    $e=new Profile_Test_Errors();$controller->validate($e,true,(object)array('ID'=>1));check($e->has_errors(),'Profile ingress nonce rejected');$controller->save(1);
+    if(is_string($token)){same(1,count(array_filter(array_slice($GLOBALS['nonce_unslash_seen'],$unslashBefore),static function($seen)use($token){return $seen===addslashes($token);})), 'Profile nonce unslashed exactly once');}
+    same($unchanged,$meta,'Rejected profile leaves state');same($writeCount,$writes,'Rejected profile cannot write');
+}
+$post=role_post();$unchangedRoles=$roleDB->rows;$roleNonce=$post['role_nonce'];
+foreach(array(null,array(),17,'','expired',wp_create_nonce('wrong-action'),' '.$roleNonce,$roleNonce."\n",'<b>'.$roleNonce.'</b>','%41'.$roleNonce,$roleNonce.'\\') as $token){
+    $bad=$post;$bad['role_nonce']=$token;same('role_conflict_or_invalid_nonce',$roles->submit($bad),'Role nonce rejected');same($unchangedRoles,$roleDB->rows,'Role rejection cannot write');
+}
+
 echo 'Phase 2A-R roles/profiles: '.$checks." assertions passed; no database or CMS bootstrap.\n";

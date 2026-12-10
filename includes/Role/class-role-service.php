@@ -47,7 +47,9 @@ final class Role_Service {
 		if(!self::administer()){return 'role_forbidden';}
 		try{
 			$before=$this->snapshot();$roles=$this->registered();
-			if(!is_array($post)||($post['pjh5pwp_op']??null)!=='roles'||!isset($post['role_nonce'])||!is_string($post['role_nonce'])||!wp_verify_nonce($post['role_nonce'],$this->nonce_action($before,$roles))){return 'role_conflict_or_invalid_nonce';}
+			if(!is_array($post)||($post['pjh5pwp_op']??null)!=='roles'||!isset($post['role_nonce'])||!is_string($post['role_nonce'])){return 'role_conflict_or_invalid_nonce';}
+			$nonce=sanitize_text_field($post['role_nonce']);
+			if($nonce!==$post['role_nonce']||!wp_verify_nonce($nonce,$this->nonce_action($before,$roles))){return 'role_conflict_or_invalid_nonce';}
 			$expected=array();foreach($roles as $slug=>$role){if(!$role['automatic']){$expected[]=$slug;}}
 			if(!$expected&&($post['role_empty']??null)==='1'&&!isset($post['roles'])){$post['roles']=array();}
 			if(($post['role_complete']??null)!=='1'||!isset($post['roles'])||!is_array($post['roles'])){return 'role_invalid_submission';}

@@ -45,7 +45,7 @@ try{
     $adminId=(int)$installed['user_id'];$subscriber=(int)wp_create_user('fixture_subscriber','Fixture-only-password-935!','subscriber@fixture.invalid');wp_set_current_user($adminId);sc_check(current_user_can('manage_options'),'Native administrator capabilities');
     require_once ABSPATH.'wp-admin/includes/plugin.php';require_once ABSPATH.'wp-admin/includes/class-wp-screen.php';require_once ABSPATH.'wp-admin/includes/screen.php';
     $db=$GLOBALS['wpdb'];sc_check(DB_NAME===$database&&preg_match('/\Apjh5pwp_lifecycle_test_[a-f0-9]{16}\z/',DB_NAME),'Only disposable database selected');
-    $plugin='papijo-h5p-themer/papijo-h5p-themer.php';$table=$db->prefix.'pjh5pwp_profiles';$ddl=array();add_filter('query',static function($sql)use(&$ddl){if(preg_match('/\A\s*(CREATE|ALTER|DROP|RENAME|TRUNCATE)\b/i',$sql)){$ddl[]=$sql;}return $sql;},PHP_INT_MAX);
+    $plugin='papijo-appearance-manager-for-h5p/papijo-appearance-manager-for-h5p.php';$table=$db->prefix.'pjh5pwp_profiles';$ddl=array();add_filter('query',static function($sql)use(&$ddl){if(preg_match('/\A\s*(CREATE|ALTER|DROP|RENAME|TRUNCATE)\b/i',$sql)){$ddl[]=$sql;}return $sql;},PHP_INT_MAX);
     sc_check(!is_wp_error(activate_plugin('snordians-h5p-themer/snordians-h5p-themer.php')),'Disposable SNORDIAN marker active');$ddl=array();
     $result=activate_plugin($plugin);sc_check(!is_wp_error($result)&&is_plugin_active($plugin),'Native fresh activation succeeds');
     $state_table=$db->prefix.'pjh5pwp_state';sc_check(count($ddl)===2&&strpos($ddl[0],$table)!==false&&strpos($ddl[1],$state_table)!==false,'Exactly Profile and owned-state CREATE');

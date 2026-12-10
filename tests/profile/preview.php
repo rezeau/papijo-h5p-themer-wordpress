@@ -22,8 +22,8 @@ function plugins_url($path,$file){return '/assets/' . basename($path);}
 $previewAssets=array();
 function wp_enqueue_style(...$args){$GLOBALS['previewAssets'][]=array('style',$args);}
 function wp_enqueue_script(...$args){$GLOBALS['previewAssets'][]=array('script',$args);}
-define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-h5p-themer.php');
-define('PJH5PWP_VERSION','0.1.1-beta.1');
+define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-appearance-manager-for-h5p.php');
+define('PJH5PWP_VERSION','0.3.2');
 function preview_data($html){
     check(1===preg_match('/data-pjh5pwp-profile-preview="([^"]+)"/',$html,$match),'Preview payload exists');
     return json_decode(html_entity_decode($match[1],ENT_QUOTES,'UTF-8'),true);

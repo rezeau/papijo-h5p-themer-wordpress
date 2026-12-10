@@ -1,9 +1,11 @@
 # Complete public development repository
 
-Phase 2A: current display name is Papijo's H5P Themer; distribution slug/text
-domain is `papijo-h5p-themer`, entry `papijo-h5p-themer.php`. Repository remains
-`rezeau/papijo-h5p-themer-wordpress`. Earlier examples below retain historical
-context. Current development version is 0.3.1; see release-0.3.1-inputs.json and release-candidate-0.3.1.json. No final package or release is authorized.
+Phase 5B current identity: **Papijo Appearance Manager for H5P**, version **0.3.2**;
+distribution slug/text domain `papijo-appearance-manager-for-h5p`, entry `papijo-appearance-manager-for-h5p.php`.
+The slug is provisional pending WordPress.org reservation. Repository remains
+`rezeau/papijo-h5p-themer-wordpress`. Current source metadata is recorded in
+`docs/development-inputs.json`. Historical procedures, manifests and examples
+below retain their original identity. No installer, deployment or publication is authorized.
 
 Current stable release candidate: **0.2.0**, under [G4](stage-g4-release.md).
 Its complete reviewed source and the unchanged 93-file installer membership use

@@ -10,7 +10,9 @@ use Papijo\H5PThemerWordPress\Profile\Profile_Storage_Admin;
 use Papijo\H5PThemerWordPress\Profile\Profile_State;
 function esc_attr($s){return esc_html($s);}function esc_url($s){return esc_html($s);}
 function admin_url($s){return 'https://fixture.invalid/wp-admin/'.$s;}
-$actor=1;function wp_create_nonce($s){global $actor;return hash('sha256',$actor.':'.$s);}function wp_verify_nonce($n,$s){return hash_equals(wp_create_nonce($s),$n);}
+$actor=1;// ASCII nonce fixture seam: core trims whitespace, strips tags and encoded octets.
+function sanitize_text_field($value) { return trim(preg_replace('/[\r\n\t ]+/', ' ', preg_replace('/%[a-f0-9]{2}/i', '', strip_tags($value)))); }
+function wp_create_nonce($s){global $actor;return hash('sha256',$actor.':'.$s);}function wp_verify_nonce($n,$s){return hash_equals(wp_create_nonce($s),$n);}
 function wp_unslash($s){return stripslashes($s);}function add_query_arg($a,$u){return $u.(strpos($u,'?')===false?'?':'&').http_build_query($a);}
 final class Setup_Denied extends RuntimeException {public $status;public function __construct($s){$this->status=$s;}}
 final class Setup_Redirect extends RuntimeException {public $url,$status;public function __construct($u,$s){$this->url=$u;$this->status=$s;}}

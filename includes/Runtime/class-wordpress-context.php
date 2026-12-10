@@ -19,6 +19,18 @@ final class WordPress_Context {
         return $server;
     }
 
+	/** Raw WordPress ingress only; never normalize respond()'s service arguments. */
+	public static function request_post() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Copy raw POST only; admin_transport_allowed verifies the normalized nonce and content authorization before disclosure. The frontend branch remains read-only.
+		$post = $_POST;
+		// The existing strict grammar is slash-invariant. Do not repair malformed
+		// tokens by stripping a backslash before their grammar check.
+		if ( is_string( $post['admin_nonce'] ?? null ) && preg_match( '/\A[a-f0-9]{10}\z/', $post['admin_nonce'] ) ) {
+			$post['admin_nonce'] = wp_unslash( $post['admin_nonce'] );
+		}
+		return $post;
+	}
+
 	/** Existing frontend admission stays independent of the opt-in admin viewer. */
 	public static function playback() { return self::frontend() || null !== self::admin_viewer_id(); }
 
@@ -104,7 +116,9 @@ final class WordPress_Context {
 			$id = self::admin_route_id( $server['HTTP_REFERER'] ?? '', $admin );
 			if ( null === $id || count( $post ) !== 5 || ( $post['admin_content_id'] ?? null ) !== $id ||
 				! is_string( $post['admin_nonce'] ?? null ) || ! preg_match( '/\\A[a-f0-9]{10}\\z/', $post['admin_nonce'] ) ||
-				! self::admin_content_allowed( $id ) || ! wp_verify_nonce( $post['admin_nonce'], self::admin_nonce_action( $id ) ) ||
+				! self::admin_content_allowed( $id ) ) { return false; }
+			$nonce = sanitize_text_field( $post['admin_nonce'] );
+			if ( $nonce !== $post['admin_nonce'] || ! wp_verify_nonce( $nonce, self::admin_nonce_action( $id ) ) ||
 				! is_string( $post['admin_players'] ?? null ) || strlen( $post['admin_players'] ) > 703 ) { return false; }
 			$ids = explode( ',', $post['admin_players'] );
 			if ( count( $ids ) > 64 || count( $ids ) !== count( array_unique( $ids ) ) || ! in_array( $id, $ids, true ) ) { return false; }

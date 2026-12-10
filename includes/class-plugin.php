@@ -141,6 +141,6 @@ final class Plugin {
 
 	public function load_translations() {
 		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Retain bundled language-path registration for independent GitHub installations on WordPress 6.5+; core language packs retain precedence. Called on init.
-		load_plugin_textdomain( 'papijo-h5p-themer', false, dirname( plugin_basename( PJH5PWP_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'papijo-appearance-manager-for-h5p', false, dirname( plugin_basename( PJH5PWP_FILE ) ) . '/languages' );
 	}
 }

@@ -26,7 +26,8 @@ final class Transfer_Admin {
 			$keys = array_merge( $keys, array( 'mode' ), 'single' === $input['mode'] ? array( 'id' ) : array( 'ids' ) );
 		}
 		if ( array_diff( array_keys( $input ), $keys ) ) { return $this->error( 'malformed_submission' ); }
-		if ( ! wp_verify_nonce( $input['nonce'], self::nonce_action( $op, $source, $input['revision'], $input['context'] ) ) ) { return $this->error( 'invalid_nonce' ); }
+		$nonce = sanitize_text_field( $input['nonce'] );
+		if ( $nonce !== $input['nonce'] || ! wp_verify_nonce( $nonce, self::nonce_action( $op, $source, $input['revision'], $input['context'] ) ) ) { return $this->error( 'invalid_nonce' ); }
 		try { $snapshot = $this->store->read(); }
 		catch ( \Throwable $error ) { return $this->error( 'storage_read_failed' ); }
 		if ( ! Admin_Service::allowed() ) { return $this->error( 'forbidden' ); }
@@ -60,7 +61,8 @@ final class Transfer_Admin {
 		$checked = $this->reviews->verify( $input['review'] );
 		if ( $checked['errors'] ) { return $this->error( $checked['errors'] ); }
 		$review = $input['review'];
-		if ( ! wp_verify_nonce( $input['nonce'], self::nonce_action( 'import_commit', $review['signature'], $review['revision'], $review['context'] ) ) ) { return $this->error( 'invalid_nonce' ); }
+		$nonce = sanitize_text_field( $input['nonce'] );
+		if ( $nonce !== $input['nonce'] || ! wp_verify_nonce( $nonce, self::nonce_action( 'import_commit', $review['signature'], $review['revision'], $review['context'] ) ) ) { return $this->error( 'invalid_nonce' ); }
 		$original = $checked['data'];
 		$service = new Import_Service( $this->store ); $prepared = $service->prepare( $original['json'] );
 		if ( $prepared['errors'] ) { return $this->error( $prepared['errors'] ); }

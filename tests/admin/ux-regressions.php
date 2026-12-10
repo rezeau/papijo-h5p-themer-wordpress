@@ -26,7 +26,7 @@ same('edit', $_GET['pjh5pwp_view'], 'Save remains on editing page');
 same('custom:ux_a', $_GET['pjh5pwp_source'], 'Save retains edited identity');
 same('1', $_GET['pjh5pwp_saved'], 'Save confirmation marker');
 $uxHtml = $uxView->render($uxService->status(), $_GET['pjh5pwp_view'], $_GET['pjh5pwp_source'], array(), array(), '1' === $_GET['pjh5pwp_saved']);
-check(false !== strpos($uxHtml, '<div class="notice notice-success"><p>Theme saved successfully.</p></div>'), 'Exact WordPress-style theme save confirmation');
+check(false !== strpos($uxHtml, '<div class="notice notice-success is-dismissible"><p>Theme saved successfully.</p></div>'), 'Exact dismissible WordPress-style theme save confirmation');
 same(33, substr_count($uxHtml, 'data-pjh5pwp-color='), 'Saved theme keeps editable colors');
 check(false !== strpos($uxHtml, 'name="label" value="UX A" required maxlength="255">'), 'Saved name remains editable');
 check(false !== strpos($uxHtml, 'name="pjh5pwp_op" value="edit"'), 'Saved form remains an edit operation');

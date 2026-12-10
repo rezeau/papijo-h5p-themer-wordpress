@@ -63,7 +63,8 @@ final class Admin_Service {
 			'edit' => array('id','label','description','colors'), 'duplicate' => array('id','label','description','colors'),
 			'delete' => array('confirm'), 'default' => array('default_theme'), 'visibility' => array('visible') );
 		if ( array_diff( array_keys( $input ), array_merge( $keys, $extra[$op] ) ) ) { return $this->error( 'malformed_submission' ); }
-		if ( ! wp_verify_nonce( $input['pjh5pwp_nonce'], self::nonce_action( $op, $source, $input['revision'], $input['pjh5pwp_context'] ) ) ) { return $this->error( 'invalid_nonce' ); }
+		$nonce = sanitize_text_field( $input['pjh5pwp_nonce'] );
+		if ( $nonce !== $input['pjh5pwp_nonce'] || ! wp_verify_nonce( $nonce, self::nonce_action( $op, $source, $input['revision'], $input['pjh5pwp_context'] ) ) ) { return $this->error( 'invalid_nonce' ); }
 		$status = $this->status();
 		if ( ! in_array( $status['state'], array('absent','ready'), true ) ) { return $this->error( $status['errors'] ?: array('storage_unavailable') ); }
 		$state = $status['data'];

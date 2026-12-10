@@ -15,6 +15,8 @@ $checks=0; $option=false; $writes=0; $cap=true;
 function get_option($key,$default=false){global $option; same(Permission::OPTION,$key,'Dedicated option only');return $option;}
 function update_option($key,$value,$autoload){global $option,$writes;same(Permission::OPTION,$key,'Dedicated write');same(false,$autoload,'Not autoloaded');$writes++;$option=$value;return true;}
 function current_user_can($capability){global $cap;same('manage_options',$capability,'Administrator boundary');return $cap;}
+// ASCII nonce fixture seam: core trims whitespace, strips tags and encoded octets.
+function sanitize_text_field($value) { return trim(preg_replace('/[\r\n\t ]+/', ' ', preg_replace('/%[a-f0-9]{2}/i', '', strip_tags($value)))); }
 function wp_create_nonce($action){return substr(hash('sha256',$action),0,10);}
 function wp_verify_nonce($nonce,$action){return $nonce===wp_create_nonce($action);}
 function wp_json_encode($value){return json_encode($value);}
@@ -29,6 +31,9 @@ $option=false;
 $post=array('pjh5pwp_op'=>'anonymous_permission','allow_anonymous'=>'1','anonymous_nonce'=>wp_create_nonce('pjh5pwp_anonymous_permission'),'anonymous_complete'=>'1');
 $cap=false;same('forbidden',$p->submit($post),'Unauthorized');$cap=true;
 $multisite=true;same('forbidden',$p->submit($post),'Multisite');$multisite=false;
+$permissionPost=$post;$valid=$post['anonymous_nonce'];$writesBefore=$writes;
+foreach(array(null,array(),17,'','expired',wp_create_nonce('wrong-action'),' '.$valid,$valid."\n",'<b>'.$valid.'</b>','%41'.$valid,$valid.'\\') as $token){$bad=$permissionPost;$bad['anonymous_nonce']=$token;check($p->submit($bad)!=='saved','Permission nonce rejected');same($writesBefore,$writes,'Rejected permission cannot write');}
+$bad=$permissionPost;unset($bad['anonymous_nonce']);same('invalid_submission',$p->submit($bad),'Missing permission nonce');
 same('invalid_nonce',$p->submit(array_replace($post,array('anonymous_nonce'=>'bad'))),'Nonce');
 foreach(array(true,false,1,0,array('1'),'yes',null) as $bad){same('invalid_submission',$p->submit(array_replace($post,array('allow_anonymous'=>$bad))),'Strict input');}
 $partial=$post;unset($partial['anonymous_complete']);same('invalid_submission',$p->submit($partial),'Truncated form');
@@ -61,6 +66,7 @@ $endpoint=new Appearance_Endpoint($public,static function()use(&$enabled){return
 function request_anon($server_patch=array(),$post_patch=array(),$get=array()){global $endpoint,$server,$post;return $endpoint->respond(array_replace($server,$server_patch),$get,array_replace($post,$post_patch),'https://example.test/','https://example.test/wp-admin/');}
 same('anonymous_disabled',request_anon()['body']['reason'],'Permission boundary');$enabled=true;
 same(200,request_anon()['status'],'Valid request');same(null,request_anon()['body']['appearance']['theme']['id'],'Transport redaction');
+foreach(array(null,array(),17,'','expired',wp_create_nonce('wrong-action'),' '.$token,$token."\n",'<b>'.$token.'</b>','%41'.$token,$token.'\\') as $badNonce){check(request_anon(array(),array('nonce'=>$badNonce))['status']!==200,'Strict player nonce rejected');}
 foreach(array(array('nonce'=>'aaaaaaaaaa'),array('player'=>json_encode(array_replace($player,array('content_id'=>'13'))))) as $patch){same(403,request_anon(array(),$patch)['status'],'Bound nonce');}
 foreach(array(array('theme'=>array('core')),array('density'=>'huge'),array('user_id'=>'2'),array('player'=>str_repeat('x',513)),array('request_id'=>'bad')) as $patch){same(400,request_anon(array(),$patch)['status'],'Strict bounded request');}
 foreach(array(array('HTTP_ORIGIN'=>'https://foreign.test'),array('HTTP_REFERER'=>'https://example.test/wp-admin/'),array('HTTP_X_PJH5PWP_REQUEST'=>'bad')) as $patch){same(403,request_anon($patch)['status'],'Origin/context');}

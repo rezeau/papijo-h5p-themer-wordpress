@@ -30,7 +30,7 @@ final class Admin_Controller {
 		global $menu;
 		$parent=false;
 		foreach((array)$menu as $entry) { if(isset($entry[1],$entry[2]) && 'h5p'===$entry[2] && current_user_can($entry[1])) { $parent=true; break; } }
-		$title=__('Papi Jo H5P Themes','papijo-h5p-themer');
+		$title=__('Papijo Appearance Manager for H5P','papijo-appearance-manager-for-h5p');
 		$this->hook=$parent ? add_submenu_page('h5p',$title,$title,'manage_options',self::SLUG,array($this,'render')) : add_options_page($title,$title,'manage_options',self::SLUG,array($this,'render'));
 		if($this->hook) { add_action('load-' . $this->hook,array($this,'load')); }
 	}
@@ -123,12 +123,12 @@ final class Admin_Controller {
 		wp_enqueue_style('pjh5pwp-admin',plugins_url('assets/css/admin.css',PJH5PWP_FILE),array(),PJH5PWP_VERSION);
 		wp_enqueue_script('pjh5pwp-admin',plugins_url('assets/js/admin.js',PJH5PWP_FILE),array(),PJH5PWP_VERSION,true);
 		$messages=array(
-			'invalid'=>__('Invalid hexadecimal color. The preview keeps the last valid value.','papijo-h5p-themer'),
-			'inherited'=>__('Inherited / starting value. Choose a color to create an explicit override.','papijo-h5p-themer'),
-			'expression'=>__('Inherited CSS expression. Enter a hexadecimal color to enable its color picker.','papijo-h5p-themer'),
-			'saved'=>__('Saved colors. Changes are not saved until Save is clicked.','papijo-h5p-themer'),
-			'unsaved'=>__('Unsaved color changes. Save is required to persist them.','papijo-h5p-themer'),
-			'unavailable'=>__('Live preview unavailable; the saved preview and color fields remain available.','papijo-h5p-themer'),
+			'invalid'=>__('Invalid hexadecimal color. The preview keeps the last valid value.','papijo-appearance-manager-for-h5p'),
+			'inherited'=>__('Inherited / starting value. Choose a color to create an explicit override.','papijo-appearance-manager-for-h5p'),
+			'expression'=>__('Inherited CSS expression. Enter a hexadecimal color to enable its color picker.','papijo-appearance-manager-for-h5p'),
+			'saved'=>__('Saved colors. Changes are not saved until Save is clicked.','papijo-appearance-manager-for-h5p'),
+			'unsaved'=>__('Unsaved color changes. Save is required to persist them.','papijo-appearance-manager-for-h5p'),
+			'unavailable'=>__('Live preview unavailable; the saved preview and color fields remain available.','papijo-appearance-manager-for-h5p'),
 		);
 		// wp_localize_script emits a variable declaration; a hyphenated key needs bracket notation.
 		wp_add_inline_script('pjh5pwp-admin',"window['pjh5pwp-admin'] = " . wp_json_encode($messages,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) . ';','before');

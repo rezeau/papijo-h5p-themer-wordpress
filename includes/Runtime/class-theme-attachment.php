@@ -87,7 +87,7 @@ final class Theme_Attachment {
 			$id = esc_attr($p['content_id']);
 			$prefix = 'div' === $p['embed'] ? '<div class="h5p-content" data-content-id="'.$id.'"' : '<div class="h5p-iframe-wrapper"';
 			if ( 0 !== strpos($html, $prefix . '>') ) { return $html; }
-			return '<span hidden class="pjh5pwp-readiness-status" data-pjh5pwp-status="'.$id.'" data-pjh5pwp-fallback-text="'.esc_attr__('Activity appearance unavailable; showing original styling.', 'papijo-h5p-themer').'" role="status">'.esc_html__('Loading activity appearance…', 'papijo-h5p-themer').'</span>'.
+			return '<span hidden class="pjh5pwp-readiness-status" data-pjh5pwp-status="'.$id.'" data-pjh5pwp-fallback-text="'.esc_attr__('Activity appearance unavailable; showing original styling.', 'papijo-appearance-manager-for-h5p').'" role="status">'.esc_html__('Loading activity appearance…', 'papijo-appearance-manager-for-h5p').'</span>'.
 				substr_replace($html, ' data-pjh5pwp-pending="'.$id.'"', strlen($prefix), 0);
 		}
 		return $html;
@@ -112,26 +112,26 @@ final class Theme_Attachment {
 			preg_match('/\s(?:async|defer)(?:\s|=|>)/i', $tag) || preg_match('/\stype\s*=\s*[\x22\x27]?module/i', $tag) || strpos($tag, 'data-pjh5pwp-') !== false ) { return ''; }
 
 		$strings = array(
-			'Applying appearance…' => __( 'Applying appearance…', 'papijo-h5p-themer' ),
-			'Restoring defaults…' => __( 'Restoring defaults…', 'papijo-h5p-themer' ),
-			'Original' => __( 'Original', 'papijo-h5p-themer' ),
-			'Small' => __( 'Small', 'papijo-h5p-themer' ),
-			'Medium' => __( 'Medium', 'papijo-h5p-themer' ),
-			'Large' => __( 'Large', 'papijo-h5p-themer' ),
-			' Preferences are available for this page only; browser storage is unavailable.' => __( ' Preferences are available for this page only; browser storage is unavailable.', 'papijo-h5p-themer' ),
-			'Appearance applied.' => __( 'Appearance applied.', 'papijo-h5p-themer' ),
-			'Appearance unavailable. Reload this page to try again.' => __( 'Appearance unavailable. Reload this page to try again.', 'papijo-h5p-themer' ),
-			'Density' => __( 'Density', 'papijo-h5p-themer' ),
-			'H5P Core defaults (saved preference)' => __( 'H5P Core defaults (saved preference)', 'papijo-h5p-themer' ),
-			'H5P appearance' => __( 'H5P appearance', 'papijo-h5p-themer' ),
-			'Loading appearance choices…' => __( 'Loading appearance choices…', 'papijo-h5p-themer' ),
-			'Restore defaults' => __( 'Restore defaults', 'papijo-h5p-themer' ),
-			'Selected Theme is unavailable; using Site default.' => __( 'Selected Theme is unavailable; using Site default.', 'papijo-h5p-themer' ),
-			'Sign-in state changed. Reload this page to use your WordPress appearance.' => __( 'Sign-in state changed. Reload this page to use your WordPress appearance.', 'papijo-h5p-themer' ),
-			'Site default' => __( 'Site default', 'papijo-h5p-themer' ),
-			'Theme' => __( 'Theme', 'papijo-h5p-themer' ),
-			'Activity appearance unavailable; showing original styling.' => __( 'Activity appearance unavailable; showing original styling.', 'papijo-h5p-themer' ),
-			'Sign-in state changed. Reload this page to use the appropriate H5P appearance.' => __( 'Sign-in state changed. Reload this page to use the appropriate H5P appearance.', 'papijo-h5p-themer' ),
+			'Applying appearance…' => __( 'Applying appearance…', 'papijo-appearance-manager-for-h5p' ),
+			'Restoring defaults…' => __( 'Restoring defaults…', 'papijo-appearance-manager-for-h5p' ),
+			'Original' => __( 'Original', 'papijo-appearance-manager-for-h5p' ),
+			'Small' => __( 'Small', 'papijo-appearance-manager-for-h5p' ),
+			'Medium' => __( 'Medium', 'papijo-appearance-manager-for-h5p' ),
+			'Large' => __( 'Large', 'papijo-appearance-manager-for-h5p' ),
+			' Preferences are available for this page only; browser storage is unavailable.' => __( ' Preferences are available for this page only; browser storage is unavailable.', 'papijo-appearance-manager-for-h5p' ),
+			'Appearance applied.' => __( 'Appearance applied.', 'papijo-appearance-manager-for-h5p' ),
+			'Appearance unavailable. Reload this page to try again.' => __( 'Appearance unavailable. Reload this page to try again.', 'papijo-appearance-manager-for-h5p' ),
+			'Density' => __( 'Density', 'papijo-appearance-manager-for-h5p' ),
+			'H5P Core defaults (saved preference)' => __( 'H5P Core defaults (saved preference)', 'papijo-appearance-manager-for-h5p' ),
+			'H5P appearance' => __( 'H5P appearance', 'papijo-appearance-manager-for-h5p' ),
+			'Loading appearance choices…' => __( 'Loading appearance choices…', 'papijo-appearance-manager-for-h5p' ),
+			'Restore defaults' => __( 'Restore defaults', 'papijo-appearance-manager-for-h5p' ),
+			'Selected Theme is unavailable; using Site default.' => __( 'Selected Theme is unavailable; using Site default.', 'papijo-appearance-manager-for-h5p' ),
+			'Sign-in state changed. Reload this page to use your WordPress appearance.' => __( 'Sign-in state changed. Reload this page to use your WordPress appearance.', 'papijo-appearance-manager-for-h5p' ),
+			'Site default' => __( 'Site default', 'papijo-appearance-manager-for-h5p' ),
+			'Theme' => __( 'Theme', 'papijo-appearance-manager-for-h5p' ),
+			'Activity appearance unavailable; showing original styling.' => __( 'Activity appearance unavailable; showing original styling.', 'papijo-appearance-manager-for-h5p' ),
+			'Sign-in state changed. Reload this page to use the appropriate H5P appearance.' => __( 'Sign-in state changed. Reload this page to use the appropriate H5P appearance.', 'papijo-appearance-manager-for-h5p' ),
 		);
 		$tag = str_replace( '<script ', '<script data-pjh5pwp-strings="' . esc_attr( wp_json_encode( $strings ) ) . '" ', $tag );
 		if ($mode==='anonymous') {

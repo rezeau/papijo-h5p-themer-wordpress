@@ -1,6 +1,6 @@
 # Translations
 
-Text domain: `papijo-h5p-themer`. Literal PHP gettext calls expose the current
+Text domain: `papijo-appearance-manager-for-h5p`. Literal PHP gettext calls expose the current
 administration, Profile and runtime interface strings to WordPress extraction.
 Custom Theme names, identifiers and protocol values are not translated.
 

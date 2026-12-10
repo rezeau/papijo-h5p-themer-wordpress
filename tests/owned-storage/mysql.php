@@ -31,6 +31,8 @@ function current_user_can($cap,$id=0){return $cap==='edit_user'&&$id===123;}
 function get_current_user_id(){return 123;}
 function wp_roles(){return (object)array('roles'=>array('subscriber'=>array('name'=>'Subscriber','capabilities'=>array()),'teacher'=>array('name'=>'Teacher','capabilities'=>array())));}
 function translate_user_role($name){return $name;}
+// ASCII nonce fixture seam: core trims whitespace, strips tags and encoded octets.
+function sanitize_text_field($value) { return trim(preg_replace('/[\r\n\t ]+/', ' ', preg_replace('/%[a-f0-9]{2}/i', '', strip_tags($value)))); }
 function wp_create_nonce($action){return hash('sha256','f1-disposable-session:'.$action);}
 function wp_verify_nonce($nonce,$action){return hash_equals(wp_create_nonce($action),$nonce);}
 function f1_roles($revision,$roles=array('subscriber'=>true)){ksort($roles,SORT_STRING);return array('schema_version'=>1,'revision'=>$revision,'roles'=>$roles);}

@@ -35,7 +35,9 @@ final class Profile_Service {
 		$fail=static function($code){return array('patch'=>array(),'errors'=>array($code));};
 		if(!$this->admitted($id)){return $fail('forbidden');}
 		try{$record=$this->snapshot($id);}catch(\Throwable $e){return $fail('profile_storage_unavailable');}
-		if(!is_array($payload)||!is_string($nonce)||!wp_verify_nonce($nonce,$this->nonce_for($id,$record))){return $fail('profile_conflict_or_invalid_nonce');}
+		if(!is_array($payload)||!is_string($nonce)){return $fail('profile_conflict_or_invalid_nonce');}
+		$sanitized_nonce=sanitize_text_field($nonce);
+		if($sanitized_nonce!==$nonce||!wp_verify_nonce($sanitized_nonce,$this->nonce_for($id,$record))){return $fail('profile_conflict_or_invalid_nonce');}
 		if(get_current_user_id()!==$id||!$this->personalized($id)){return $fail('forbidden_preference');}
 		$v=$record['values']??Profile_State::defaults();$patch=array();
 		foreach($payload as $field=>$value){

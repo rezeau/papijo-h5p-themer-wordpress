@@ -28,29 +28,29 @@ final class Profile_Controller {
 		$automatic=$this->service->automatic($id);
 		if(!$automatic&&!$this->service->personalized($id)){return;}
 		if($this->suspended()){
-			echo '<h2>'.esc_html( __( 'Personal H5P preferences', 'papijo-h5p-themer' ) ).'</h2><p>'.esc_html( __( 'Personal H5P appearance settings are currently unavailable because another H5P theme plugin is controlling activity appearance. Your previously saved Theme and Density preferences are preserved.', 'papijo-h5p-themer' ) ).'</p>';
+			echo '<h2>'.esc_html( __( 'Personal H5P preferences', 'papijo-appearance-manager-for-h5p' ) ).'</h2><p>'.esc_html( __( 'Personal H5P appearance settings are currently unavailable because another H5P theme plugin is controlling activity appearance. Your previously saved Theme and Density preferences are preserved.', 'papijo-appearance-manager-for-h5p' ) ).'</p>';
 			return;
 		}
 		if($automatic&&!$this->service->personalized($id)){return;}
-		try{$record=$this->service->snapshot($id);$v=$record['values']??Profile_State::defaults();}catch(\Throwable $e){echo '<p role="alert">'.esc_html( __( 'H5P profile storage is unavailable or requires installation/review. No H5P fields can be saved.', 'papijo-h5p-themer' ) ).'</p>';return;}
-		echo '<h2>'.esc_html( __( 'Personal H5P preferences', 'papijo-h5p-themer' ) ).'</h2><p>'.esc_html( __( 'Your personal Theme and Density preferences apply to supported H5P content embedded in WordPress pages. Styling is not currently applied in the WordPress H5P administration viewer or in Subscriber Profile > View H5P content.', 'papijo-h5p-themer' ) ).'</p>';
+		try{$record=$this->service->snapshot($id);$v=$record['values']??Profile_State::defaults();}catch(\Throwable $e){echo '<p role="alert">'.esc_html( __( 'H5P profile storage is unavailable or requires installation/review. No H5P fields can be saved.', 'papijo-appearance-manager-for-h5p' ) ).'</p>';return;}
+		echo '<h2>'.esc_html( __( 'Personal H5P preferences', 'papijo-appearance-manager-for-h5p' ) ).'</h2><p>'.esc_html( __( 'Your personal Theme and Density preferences apply to supported H5P content embedded in WordPress pages. Styling is not currently applied in the WordPress H5P administration viewer or in Subscriber Profile > View H5P content.', 'papijo-appearance-manager-for-h5p' ) ).'</p>';
 		$nonce=wp_create_nonce($this->service->nonce_for($id,$record));
 		if(isset($this->attempt[$id])){$nonce=$this->attempt[$id]['nonce'];$posted=$this->attempt[$id]['payload'];if(is_array($posted)){foreach(array('theme','density') as $field){if(isset($posted[$field])&&is_string($posted[$field])){$v[$field]=$posted[$field];}}}}
 		echo '<input type="hidden" name="pjh5pwp_profile_nonce" value="'.esc_attr(is_string($nonce)?$nonce:'').'"><table class="form-table" role="presentation">';
-		$state=$this->service->state();$choices=$this->service->catalog($state);$labels=array();foreach($choices as $token=>$entry){$labels[$token]=$entry['label'];}$labels['site_default']=__('Use site default', 'papijo-h5p-themer');unset($labels['core']);
-		if ($v['theme']==='core') { $labels=array('core'=>__('H5P Core defaults (saved preference)', 'papijo-h5p-themer'))+$labels; }
+		$state=$this->service->state();$choices=$this->service->catalog($state);$labels=array();foreach($choices as $token=>$entry){$labels[$token]=$entry['label'];}$labels['site_default']=__('Use site default', 'papijo-appearance-manager-for-h5p');unset($labels['core']);
+		if ($v['theme']==='core') { $labels=array('core'=>__('H5P Core defaults (saved preference)', 'papijo-appearance-manager-for-h5p'))+$labels; }
 		$selected=is_string($v['theme'])&&isset($labels[$v['theme']])?$v['theme']:'site_default';
 		if(is_string($v['theme'])&&''!==$v['theme']&&!isset($labels[$v['theme']])){
-			echo '<tr><td colspan="2"><p>'.esc_html( __( 'The saved theme is unavailable. The global default is used. Keep the saved preference or explicitly choose a replacement.', 'papijo-h5p-themer' ) ).'</p></td></tr>';
-			$labels=array('keep_saved'=>__('Keep saved preference (currently uses global default)', 'papijo-h5p-themer'))+$labels;
+			echo '<tr><td colspan="2"><p>'.esc_html( __( 'The saved theme is unavailable. The global default is used. Keep the saved preference or explicitly choose a replacement.', 'papijo-appearance-manager-for-h5p' ) ).'</p></td></tr>';
+			$labels=array('keep_saved'=>__('Keep saved preference (currently uses global default)', 'papijo-appearance-manager-for-h5p'))+$labels;
 			$selected='keep_saved';
 		}
 		$this->selector('theme',$labels,$selected,false,$this->preview->render($state,$choices,$selected));
-		$this->selector('density',array('original'=>__('Original', 'papijo-h5p-themer'),'small'=>__('Small', 'papijo-h5p-themer'),'medium'=>__('Medium', 'papijo-h5p-themer'),'large'=>__('Large', 'papijo-h5p-themer')),in_array($v['density'],array('original','small','medium','large'),true)?$v['density']:'original');
+		$this->selector('density',array('original'=>__('Original', 'papijo-appearance-manager-for-h5p'),'small'=>__('Small', 'papijo-appearance-manager-for-h5p'),'medium'=>__('Medium', 'papijo-appearance-manager-for-h5p'),'large'=>__('Large', 'papijo-appearance-manager-for-h5p')),in_array($v['density'],array('original','small','medium','large'),true)?$v['density']:'original');
 		echo '</table>';
 	}
 	private function selector($field,array $choices,$selected,$disabled=false,$after=''){
-        $label='theme'===$field?__('Personal H5P theme', 'papijo-h5p-themer'):__('Native Density', 'papijo-h5p-themer');
+        $label='theme'===$field?__('Personal H5P theme', 'papijo-appearance-manager-for-h5p'):__('Native Density', 'papijo-appearance-manager-for-h5p');
         echo '<tr><th scope="row"><label for="pjh5pwp-'.esc_attr($field).'">'.esc_html($label).'</label></th><td><select id="pjh5pwp-'.esc_attr($field).'"'.($disabled?' disabled':' name="pjh5pwp_profile['.esc_attr($field).']"').'>';
 		foreach($choices as $value=>$label){echo '<option value="'.esc_attr($value).'"'.($value===$selected?' selected':'').($field==='theme'&&$value==='core'?' disabled':'').'>'.esc_html($label).'</option>';}
 		echo '</select>';
@@ -65,17 +65,19 @@ final class Profile_Controller {
 		if($this->suspended()){return;} // Ignore stale preference fields; unrelated Profile updates remain valid.
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Unslash structured payload exactly once; Profile_Service::plan strictly validates fields, catalog values, identity and permissions. Do not sanitize malformed fields into valid preferences.
 		$payload=wp_unslash($_POST['pjh5pwp_profile']);
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Opaque token unslashed once; Profile_Service::plan verifies it against the current stored snapshot, and save_request repeats validation before permission-guarded CAS.
-		$nonce=isset($_POST['pjh5pwp_profile_nonce'])?wp_unslash($_POST['pjh5pwp_profile_nonce']):null;
+		$unslashed_nonce=null;
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Normalize the nonce once at ingress; Profile_Service::plan verifies the sanitized token against the stored snapshot and save_request repeats authorization before CAS.
+		$nonce=isset($_POST['pjh5pwp_profile_nonce'])&&is_string($_POST['pjh5pwp_profile_nonce'])?sanitize_text_field($unslashed_nonce=wp_unslash($_POST['pjh5pwp_profile_nonce'])):null;
+		if($nonce!==$unslashed_nonce){$nonce=null;}
 		$this->attempt[$id]=array('payload'=>$payload,'nonce'=>$nonce);
 		$result=$this->service->plan($id,$payload,$nonce);
-		if(!$update||$result['errors']){$errors->add('pjh5pwp_profile',esc_html( __( 'H5P preferences were not saved. The profile may be stale, its nonce invalid, storage unavailable, or a choice unauthorized. Reload and review.', 'papijo-h5p-themer' ) ));return;}
+		if(!$update||$result['errors']){$errors->add('pjh5pwp_profile',esc_html( __( 'H5P preferences were not saved. The profile may be stale, its nonce invalid, storage unavailable, or a choice unauthorized. Reload and review.', 'papijo-appearance-manager-for-h5p' ) ));return;}
 		if(!$errors->has_errors()){$this->pending[$id]=$this->attempt[$id];}
 	}
 	public function save($id){
 		$id=(int)$id;if(!isset($this->pending[$id])){return;}$request=$this->pending[$id];unset($this->pending[$id]);
 		if($this->suspended()){return;} // Suspension may begin after validation but before profile_update.
 		$result=$this->service->save_request($id,$request['payload'],$request['nonce']);
-		if(!in_array($result,array('committed','noop'),true)){wp_die(esc_html( __( 'WordPress core profile fields may already have saved. H5P state was not confirmed saved: conflict, invalid request or database failure. Reload and review; an unknown write outcome must not be retried blindly.', 'papijo-h5p-themer' ) ).' <code>'.esc_html($result).'</code>');}
+		if(!in_array($result,array('committed','noop'),true)){wp_die(esc_html( __( 'WordPress core profile fields may already have saved. H5P state was not confirmed saved: conflict, invalid request or database failure. Reload and review; an unknown write outcome must not be retried blindly.', 'papijo-appearance-manager-for-h5p' ) ).' <code>'.esc_html($result).'</code>');}
 	}
 }

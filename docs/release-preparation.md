@@ -1,9 +1,11 @@
 # Proposed release and GitHub preparation
 
-Phase 2A: current display name is Papijo's H5P Themer; distribution slug/text
-domain is `papijo-h5p-themer`, entry `papijo-h5p-themer.php`. Repository remains
-`rezeau/papijo-h5p-themer-wordpress`. Earlier examples below retain historical
-context. Current development version is 0.3.1; see release-0.3.1-wp72-inputs.json and release-candidate-0.3.1.json. No final package or release is authorized.
+Phase 5B current identity: **Papijo Appearance Manager for H5P**, version **0.3.2**;
+distribution slug/text domain `papijo-appearance-manager-for-h5p`, entry `papijo-appearance-manager-for-h5p.php`.
+The slug is provisional pending WordPress.org reservation. Repository remains
+`rezeau/papijo-h5p-themer-wordpress`. Current source metadata is recorded in
+`docs/development-inputs.json`. Historical procedures, manifests and examples
+below retain their original identity. No installer, deployment or publication is authorized.
 
 > G4 addendum: stable **0.2.0** is prepared locally from accepted 0.2.0-beta.1,
 > with metadata/documentation changes only. See [G4](stage-g4-release.md) and

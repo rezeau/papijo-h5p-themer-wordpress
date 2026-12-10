@@ -95,6 +95,6 @@ includes/wordpress-storage.php
 languages/README.md
 licenses/GPL-2.0.txt
 licenses/MIT-H5P-THEME-PICKER.txt
-papijo-h5p-themer.php
+papijo-appearance-manager-for-h5p.php
 presets/moodle-478fed30d2a4.php
 readme.txt

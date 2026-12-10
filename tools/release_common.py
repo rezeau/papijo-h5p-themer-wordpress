@@ -6,9 +6,9 @@ import os
 import re
 import stat
 
-SLUG = 'papijo-h5p-themer'
+SLUG = 'papijo-appearance-manager-for-h5p'
 ENTRY = SLUG + '.php'
-ZIP_POLICY_DIGEST = '9f900fb4ab57d19367578e0675227c79e86850013ab8dbdb9d37af4cea9b7907'
+ZIP_POLICY_DIGEST = 'c910e1537a22f8fc7dd12f7cd6ed2312c4a6a756b48d1a4337d7f13f67c5ad8e'
 PRODUCTION_DIRS = {'includes', 'assets', 'presets', 'languages', 'licenses'}
 EXCLUDED_ROOTS = {'.local-acceptance', '.git', 'build', 'dist', 'release', 'releases',
                   'node_modules', 'vendor', '.idea', '.vscode'}
@@ -144,7 +144,7 @@ def validate_payload(files, expected_version=None):
     for key, value in re.findall(r'^\s*\*\s*([^:\r\n]+):\s*([^\r\n]+)', block[1], re.M):
         require(key not in headers, 'Duplicate plugin header field')
         headers[key] = value.strip()
-    required = {"Plugin Name": "Papijo's H5P Themer", 'Requires at least': '6.5',
+    required = {"Plugin Name": "Papijo Appearance Manager for H5P", 'Requires at least': '6.5',
                 'Author': 'Joseph Rézeau (papijo)', 'Author URI': 'https://www.rezeau.org/',
                 'Requires PHP': '7.4', 'Text Domain': SLUG, 'Domain Path': '/languages',
                 'License': 'GPL-3.0-or-later', 'License URI': 'https://www.gnu.org/licenses/gpl-3.0.html'}
@@ -156,7 +156,7 @@ def validate_payload(files, expected_version=None):
     require('register_activation_hook(' in entry, 'Profile activation registration missing')
     if expected_version is not None:
         require(version == expected_version, 'Requested version does not match source; source will not be modified')
-    require(readme.splitlines()[0] == "=== Papijo's H5P Themer ===", 'Distribution readme title mismatch')
+    require(readme.splitlines()[0] == "=== Papijo Appearance Manager for H5P ===", 'Distribution readme title mismatch')
     for field, expected in [('Stable tag', version), ('Tested up to', '7.2'), ('Contributors', 'papijo'), ('Requires at least', '6.5'),
                             ('Requires PHP', '7.4'), ('License', 'GPL-3.0-or-later')]:
         require(re.findall(r'^' + re.escape(field) + r':\s*(\S+)\s*$', readme, re.M) == [expected],

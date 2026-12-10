@@ -1,6 +1,6 @@
 # Offline release tooling
 
-Current release preparation: **0.3.1**; use `--expect-version 0.3.1` and `release-0.3.1-wp72-inputs.json`. The installer policy contains 100 files. Final publication and deployment remain unapproved.
+Current development: **0.3.2**, Papijo Appearance Manager for H5P; use `--expect-version 0.3.2` and `development-inputs.json`. The distribution slug `papijo-appearance-manager-for-h5p` is provisional pending WordPress.org reservation. The policy remains 100 files. No installer, deployment or publication is authorized.
 
 Historical maintenance candidate: **0.2.1**. See [release notes](release-notes-0.2.1.md). The v0.2.0 procedures and historical evidence below are retained. For 0.2.1 use `--expect-version 0.2.1`; database/lifecycle suites are excluded under the no-database-changes constraint. No candidate installation or publication is authorized.
 
@@ -18,8 +18,8 @@ and `release-g2-inputs.json`; all 91 non-metadata/documentation payloads remain 
 G4 records 17/17 owner-reported Firefox passes, scoped resolution of the two viewing
 limitations, unchanged readiness and accepted G3A database uncertainty. It excludes
 the nine database/lifecycle jobs under the no-database-changes constraint.
-Current checks separately require equality of stable audited inputs,
-`development-inputs.json` and `release-candidate.json`. F8 changes only version and
+Current checks compare audited development inputs with `development-inputs.json`;
+historical release/candidate manifests retain their original bytes. F8 changes only version and
 release metadata/documentation and their checks. F8 excludes all nine native
 database/lifecycle jobs because its authorization prohibits database changes;
 F6's 208/208 PASS results remain historical evidence, not fresh stable native tests.
@@ -40,7 +40,7 @@ backups, database snapshots and generated artifacts.
 ## Read-only input audit
 
 ```text
-python -B tools/package_release.py audit --expect-version 0.2.0
+python -B tools/package_release.py audit --expect-version 0.3.2
 ```
 
 This checks all 100 working-source files, exact production inventory (including unreviewed files
@@ -79,7 +79,7 @@ source is limited to ignored build/private trees, never production directories.
 Keep the source quiescent during audit/build; the tool is not a hostile concurrent
 filesystem sandbox or a cryptographic signature system.
 
-Archive names contain exactly `papijo-h5p-themer/` plus each approved
+Archive names contain exactly `papijo-appearance-manager-for-h5p/` plus each approved
 relative path, in lexical order. Files have timestamp 1980-01-01 00:00:00, Unix
 regular-file mode 0644, fixed creator/extractor metadata, DEFLATE level 9 and no
 comments/extra fields/directory entries. No network, WordPress, Git, npm or Composer
@@ -87,7 +87,7 @@ operation is invoked. Pin Python/zlib for identical compressed archive hashes.
 
 The fresh output directory contains:
 
-- `papijo-h5p-themer-<version>.zip`
+- `papijo-appearance-manager-for-h5p-<version>.zip`
 - its `.zip.sha256` sidecar (digest and artifact filename)
 - `inputs.json` (reviewed payload manifest)
 - `verification.json` (archive digest/size/member count, input digest and toolchain)

@@ -29,7 +29,7 @@ final class Appearance_Endpoint {
 		if ( ! $this->targeted() ) { return; }
 		$this->send_headers();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- Early read-only rejection through request_error: method, same-origin/header and schema checks; administration transport additionally requires session nonce and content ownership/access.
-		$error = $this->request_error( WordPress_Context::request_server(), $_GET, $_POST, home_url( '/' ), admin_url() );
+		$error = $this->request_error( WordPress_Context::request_server(), $_GET, WordPress_Context::request_post(), home_url( '/' ), admin_url() );
 		if ( null !== $error ) { $this->send( $this->response( $error[0], $this->suspended( $error[1] ), null ) ); }
 	}
 
@@ -93,6 +93,6 @@ final class Appearance_Endpoint {
 	}
 	public function handle() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- respond applies request_error and server-derived identity; read-only frontend transport intentionally has no nonce, while administration requires session nonce and content authorization.
-		$this->send( $this->respond( WordPress_Context::request_server(), $_GET, $_POST, home_url( '/' ), admin_url() ) );
+		$this->send( $this->respond( WordPress_Context::request_server(), $_GET, WordPress_Context::request_post(), home_url( '/' ), admin_url() ) );
 	}
 }

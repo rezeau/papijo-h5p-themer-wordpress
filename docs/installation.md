@@ -1,45 +1,44 @@
-# Installation and updates — 0.3.1
+# Installation and updates — 0.3.2
 
-## One-time identity transition (Phase 2A; deployment not authorized)
+## Identity transition (Phase 5B; deployment not authorized)
 
-The distribution identity for 0.3.1 is **Papijo's H5P Themer**,
-slug/text domain `papijo-h5p-themer`, entry `papijo-h5p-themer.php`.
-Version headers and stable tag are 0.3.1 in development source. Slug
-availability remains unconfirmed. Source input metadata is recorded separately; no final installer is produced.
+The development identity is **Papijo Appearance Manager for H5P**, version **0.3.2**;
+slug/text domain `papijo-appearance-manager-for-h5p`, entry `papijo-appearance-manager-for-h5p.php`.
+The slug remains provisional pending WordPress.org reservation. Current source
+metadata is recorded in `development-inputs.json`; no 0.3.2 installer is produced.
+Published 0.3.1 release files and historical evidence remain unchanged.
 
 After separate deployment approval:
 
-1. Back up plugin files and the database; record Themes, publication, global defaults,
-   role permissions, signed-in preferences and browser-local anonymous preferences.
-2. Deactivate the old `papijo-h5p-themer-wordpress/papijo-h5p-themer-wordpress.php`
-   plugin and any standalone Anonymous companion. Do not reset or initialize existing data.
-3. Install the separately approved dedicated ZIP, rooted at `papijo-h5p-themer/`.
-   Activate `papijo-h5p-themer/papijo-h5p-themer.php`. This is a manual identity
-   transition: WordPress does not transfer activation status between basenames.
-4. Verify retained Themes/publication/defaults/permissions and signed-in Theme/Density.
-   In the same browser, origin and site-home URL, verify anonymous Theme/Density.
-   Confirm assets and the accepted loading message; test one supported H5P activity.
-5. After acceptance remove the inactive legacy directory to prevent reactivation.
-   For rollback, deactivate the new copy before restoring/activating the old copy.
-   Deactivation/deletion preserve settings; restore a database backup only through
-   a separately agreed recovery procedure.
+1. Back up files and the database; record Themes/publication/defaults/permissions,
+   signed-in preferences and browser-local anonymous preferences.
+2. Deactivate both prior identities, if installed:
+   `papijo-h5p-themer-wordpress/papijo-h5p-themer-wordpress.php` and
+   `papijo-h5p-themer/papijo-h5p-themer.php`, plus any standalone Anonymous companion.
+   Do not reset or initialize existing data.
+3. Install a separately approved ZIP rooted at `papijo-appearance-manager-for-h5p/` and activate
+   `papijo-appearance-manager-for-h5p/papijo-appearance-manager-for-h5p.php`.
+   WordPress does not transfer activation status between basenames.
+4. Verify retained settings, signed-in Theme/Density, assets and supported playback.
+   In the same browser, origin and site-home URL, verify anonymous preferences.
+5. After acceptance remove inactive prior copies to prevent reactivation.
+   Rollback requires deactivating the new copy before activating an old copy.
+   Deactivation/deletion preserve settings; database recovery needs separate approval.
 
-The renamed copy returns before constants/includes when the legacy basename is
-active (including network-active), or when another copy's constants are loaded.
-It shows an administrator notice and rejects its activation with instructions to
-first deactivate the other copy. Neither copy is automatically deactivated/deleted.
-This handles either normal active-plugin loading order. On WordPress 6.9+,
-a validate_plugin_requirements filter rejects activation of the exact legacy
-basename before WordPress includes it; unrelated plugin results are preserved.
-WordPress 6.5-6.8 do not expose this filter, so reverse legacy activation remains
-unsafe on those versions. This compatibility gap must be resolved before deployment
-approval for the declared supported range. Direct inclusion bypasses validation.
-Keep the legacy copy inactive during transition and remove it after acceptance.
-Old-domain translation catalogs need new-domain filenames/catalogs.
+The new copy returns before constants/includes if either exact prior basename is
+site/network active, or another copy has already defined `PJH5PWP_FILE`.
+It rejects activation and gives deactivation instructions; neither copy is
+changed automatically. Both ordinary loading orders remain protected.
+On WordPress 6.9+, `validate_plugin_requirements` rejects activation of either
+exact prior basename before target inclusion; unrelated results are preserved.
+WordPress 6.5–6.8 lack this filter: reverse activation of the original unguarded
+legacy copy remains unsafe. This limitation is retained; no broader activation
+protection or minimum-version change is claimed. Direct inclusion bypasses validation.
 
-Internal namespaces, constants, hooks, storage keys/tables/options, schema and
-preference behavior are unchanged. The GitHub repository and local project paths
-retain `papijo-h5p-themer-wordpress`. Historical evidence retains its original identity.
+Internal namespaces, constant names, hooks, storage keys/tables/options, schema,
+capabilities, nonces, handles and browser preference keys are unchanged. GitHub
+repository and local workspace retain `papijo-h5p-themer-wordpress`.
+Existing old-domain catalogs need new-domain filenames/catalogs.
 
 ## Requirements
 
@@ -60,7 +59,7 @@ manual acceptance on acceptance.example.test (maintainer-reported PASS). Other c
    for a first installation. An ordinary code update must preserve compatible tables,
    custom Themes, role permissions and personal preferences; do not reset them.
 4. Activation verifies/creates the empty plugin-owned State/Profile tables on a
-   supported installation. Open H5P Content → Papi Jo H5P Themes (Settings fallback
+   supported installation. Open H5P Content → Papijo Appearance Manager for H5P (Settings fallback
    if needed), then click Initialize theme storage only when the Theme library is absent.
    Schema/setup failures produce diagnostics; unsupported data is not silently repaired.
 5. Configure global defaults, custom Themes/publication and own-Profile role permissions.
@@ -78,9 +77,9 @@ complete database backup. Import creates unpublished Themes after explicit revie
 
 ## SNORDIAN and scope
 
-Active SNORDIAN/loaded markers suspend both Papi Jo runtime dimensions and Profile
+Active SNORDIAN/loaded markers suspend both Papijo Appearance Manager for H5P runtime dimensions and Profile
 controls, preserving preferences. Administration and color transfer remain available.
-Papi Jo never changes SNORDIAN settings or activation. Select your desired themer
+Papijo Appearance Manager for H5P never changes SNORDIAN settings or activation. Select your desired themer
 explicitly; installation must not deactivate SNORDIAN automatically.
 
 Supported playback is qualified native same-origin iframe/DIV embedding and the

@@ -14,7 +14,7 @@ use Papijo\H5PThemerWordPress\Runtime\Appearance_Endpoint;
 use Papijo\H5PThemerWordPress\Runtime\Appearance_Service;
 
 define( 'WP_PLUGIN_DIR', dirname( realpath( $argv[1] ) ) );
-define( 'PJH5PWP_FILE', dirname( __DIR__, 2 ) . '/papijo-h5p-themer.php' );
+define( 'PJH5PWP_FILE', dirname( __DIR__, 2 ) . '/papijo-appearance-manager-for-h5p.php' );
 $checks = 0; $viewer = 2; $admin_context = true; $ajax_context = false;
 $screen = 'toplevel_page_h5p'; $hooks = array(); $assets = array();
 $caps = array( 1 => array('view_h5p_contents','view_others_h5p_contents'), 2 => array('view_h5p_contents'), 3 => array() );
@@ -28,6 +28,8 @@ function current_user_can($cap) { return in_array($cap,$GLOBALS['caps'][get_curr
 function get_current_screen() { return (object) array('id'=>$GLOBALS['screen']); }
 function admin_url($path='') { return 'https://wp-test/wp-admin/' . $path; }
 function home_url($path='/') { return 'https://wp-test' . $path; }
+// ASCII nonce fixture seam: core trims whitespace, strips tags and encoded octets.
+function sanitize_text_field($value) { return trim(preg_replace('/[\r\n\t ]+/', ' ', preg_replace('/%[a-f0-9]{2}/i', '', strip_tags($value)))); }
 function wp_create_nonce($action) { return substr(hash('sha256',get_current_user_id().'|fixture-session|'.$action),0,10); }
 function wp_verify_nonce($nonce,$action) { return hash_equals(wp_create_nonce($action),$nonce); }
 function did_action($hook) { return is_admin()?0:1; }
@@ -41,7 +43,7 @@ function plugins_url($path,$file) { return 'https://wp-test/papijo/'.$path; }
 function esc_attr($value) { return htmlspecialchars($value,ENT_QUOTES,'UTF-8'); }
 // WordPress ingress seam; production wp_unslash removes its added layer once.
 function __($text,$domain) { return $text; }
-function wp_unslash($text) { return stripslashes($text); }
+function wp_unslash($text) { if (is_string($text)) { $GLOBALS['nonce_unslash_seen'][]=$text; }  return stripslashes($text); }
 function esc_html__($text,$domain) { return esc_attr($text); }
 function esc_attr__($text,$domain) { return esc_attr($text); }
 function wp_json_encode($value) { return json_encode($value); }
@@ -111,6 +113,13 @@ $server=array('REQUEST_METHOD'=>'POST','HTTP_ORIGIN'=>'https://wp-test','HTTP_RE
 $post=array('action'=>Appearance_Endpoint::ACTION,'request_id'=>str_repeat('a',32),'admin_content_id'=>'10',
 	'admin_nonce'=>$manifest['admin_viewer']['nonce'],'admin_players'=>'10,12');
 $request=static function($s=array(),$p=array(),$g=array())use($endpoint,&$server,&$post){return $endpoint->respond(array_replace($server,$s),$g,array_replace($post,$p),home_url(),admin_url());};
+$unslashBefore=count($GLOBALS['nonce_unslash_seen']??array());$_POST=$post;$raw=$_POST;same($post,Context::request_post(),'Nonce ingress preserves valid strict token');same($raw,$_POST,'Ingress does not mutate superglobal');same($unslashBefore+1,count($GLOBALS['nonce_unslash_seen']),'Strict admin nonce unslashed exactly once');
+foreach(array(null,array(),17,'','expired',wp_create_nonce('wrong-action'),' '.$post['admin_nonce'],$post['admin_nonce']."\n",'<b>'.$post['admin_nonce'].'</b>','%41'.$post['admin_nonce'],$post['admin_nonce'].'\\') as $badNonce){
+    $_POST=array_replace($post,array('admin_nonce'=>$badNonce));same($_POST,Context::request_post(),'Malformed ingress is never repaired');
+    same(403,$request(array(),array('admin_nonce'=>$badNonce))['status'],'Admin nonce rejected');
+}
+$missing=$post;unset($missing['admin_nonce']);same(403,$endpoint->respond($server,array(),$missing,home_url(),admin_url())['status'],'Missing admin nonce rejected');
+
 $r=$request();same(200,$r['status'],'Authorized admin transport succeeds');same('mint',$r['body']['appearance']['theme']['id'],'Existing personal Theme resolution');same('small',$r['body']['appearance']['density']['selection'],'Existing personal Density resolution');
 $saved=$profile_store->values;$role_store->grants=array();$r=$request();same('lavender',$r['body']['appearance']['theme']['id'],'Revoked personal permission falls back globally');same('original',$r['body']['appearance']['density']['selection'],'Revocation preserves native Density');same($saved,$profile_store->values,'Revocation never rewrites saved preferences');
 $state['settings']['default_theme']=null;same('core',$request()['body']['appearance']['theme']['kind'],'Core fallback retained');$role_store->grants=array('subscriber'=>true);

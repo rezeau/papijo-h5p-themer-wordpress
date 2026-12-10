@@ -10,6 +10,23 @@ set_error_handler( static function ( $severity, $message, $file, $line ) {
 
 $GLOBALS['pjh5pwp_scenario'] = isset( $argv[1] ) ? $argv[1] : 'compatible';
 $scenario = $GLOBALS['pjh5pwp_scenario'];
+
+// The compatible composition exercises actual sanitized setup links. Use core
+// KSES without bootstrapping WordPress; never substitute a passthrough sanitizer.
+if ( 'compatible' === $scenario && ! function_exists( 'wp_kses' ) ) {
+	$kses_source = getenv( 'PJH5PWP_TEST_WORDPRESS_KSES' );
+	if ( ! $kses_source || ! is_file( $kses_source ) ) {
+		throw new RuntimeException( 'Set PJH5PWP_TEST_WORDPRESS_KSES to an installed WordPress wp-includes/kses.php file.' );
+	}
+	function apply_filters( $hook, $value, ...$args ) {
+		if ( ! empty( $GLOBALS['pjh5pwp_hooks'][$hook] ) ) { throw new RuntimeException( 'Unexpected filter fixture: ' . $hook ); }
+		return $value;
+	}
+	// This isolated fixture supports only the HTTP(S) administration links it emits.
+	function wp_allowed_protocols() { return array( 'http', 'https' ); }
+	require_once $kses_source;
+	unset( $kses_source );
+}
 define( 'ABSPATH', __DIR__ . '/fixtures/' );
 $actual_root = 'actual-integration' === $scenario && isset( $argv[2] ) ? realpath( $argv[2] ) : false;
 if ( 'actual-integration' === $scenario && ! $actual_root ) {
@@ -33,6 +50,7 @@ function pjh5pwp_check( $condition, $message ) {
 }
 function get_option( $name, $default = false ) { return isset( $GLOBALS['pjh5pwp_options'][ $name ] ) ? $GLOBALS['pjh5pwp_options'][ $name ] : $default; }
 function get_site_option( $name, $default = false ) { return 'active_sitewide_plugins' === $name ? $GLOBALS['pjh5pwp_network'] : $default; }
+function is_network_admin() { return $GLOBALS['pjh5pwp_network_admin'] ?? false; }
 function is_multisite() { return $GLOBALS['pjh5pwp_multisite']; }
 function get_file_data( $path, $headers, $context = '' ) {
 	$result = array(); $source = file_get_contents( $path );
@@ -42,7 +60,7 @@ function get_file_data( $path, $headers, $context = '' ) {
 	return $result;
 }
 function plugin_dir_path( $file ) { return dirname( $file ) . '/'; }
-function plugin_basename( $file ) { return 'papijo-h5p-themer/' . basename( $file ); }
+function plugin_basename( $file ) { return 'papijo-appearance-manager-for-h5p/' . basename( $file ); }
 function add_action( $hook, $callback, $priority = 10, $arguments = 1 ) { $GLOBALS['pjh5pwp_hooks'][ $hook ][] = array( $callback, $priority, $arguments ); }
 function add_filter( $hook, $callback, $priority = 10, $arguments = 1 ) { add_action( $hook, $callback, $priority, $arguments ); }
 function has_action( $hook, $callback ) {
@@ -52,11 +70,11 @@ function has_action( $hook, $callback ) {
 	return false;
 }
 function register_activation_hook( $file, $callback ) { $GLOBALS['pjh5pwp_activations'][ $file ] = $callback; }
-function current_user_can( $capability ) { return $GLOBALS['pjh5pwp_can_manage']; }
+function current_user_can( $capability ) { return 'manage_network_plugins' === $capability ? ($GLOBALS['pjh5pwp_can_manage_network'] ?? false) : $GLOBALS['pjh5pwp_can_manage']; }
 function get_current_screen() { return $GLOBALS['pjh5pwp_screen'] ? (object) array( 'base' => $GLOBALS['pjh5pwp_screen'] ) : null; }
 function __( $text, $domain ) {
 	if ( ! $GLOBALS['pjh5pwp_i18n_ready'] ) { throw new RuntimeException( 'Translation called before init' ); }
-	pjh5pwp_check( 'papijo-h5p-themer' === $domain, 'Translation domain' );
+	pjh5pwp_check( 'papijo-appearance-manager-for-h5p' === $domain, 'Translation domain' );
 	return $text;
 }
 function esc_html( $text ) { return htmlspecialchars( $text, ENT_QUOTES, 'UTF-8' ); }
@@ -75,7 +93,7 @@ function menu_page_url( $slug, $echo = true ) {
 }
 function load_plugin_textdomain( $domain, $deprecated, $path ) {
 	pjh5pwp_check( $GLOBALS['pjh5pwp_i18n_ready'], 'Translation loader runs at init' );
-	pjh5pwp_check( 'papijo-h5p-themer/languages' === $path, 'Translation path' );
+	pjh5pwp_check( 'papijo-appearance-manager-for-h5p/languages' === $path, 'Translation path' );
 	$GLOBALS['pjh5pwp_i18n_loaded'] = true;
 }
 function update_option() { throw new RuntimeException( 'Database mutation' ); }
@@ -123,7 +141,7 @@ if ( 'multisite' === $scenario ) {
 $before_options = $GLOBALS['pjh5pwp_options'];
 $before_network = $GLOBALS['pjh5pwp_network'];
 $before_hooks = $GLOBALS['pjh5pwp_hooks'];
-require dirname( __DIR__ ) . '/papijo-h5p-themer.php';
+require dirname( __DIR__ ) . '/papijo-appearance-manager-for-h5p.php';
 use Papijo\H5PThemerWordPress\Plugin;
 Plugin::boot();
 Plugin::boot();
@@ -202,6 +220,13 @@ if ( 'compatible' === $scenario ) {
 	$property = new ReflectionProperty( Plugin::class, 'theme_store' );
 	$property->setAccessible( true );
 	$property->setValue( Plugin::instance(), $store );
+	$notice_state_property = new ReflectionProperty( Plugin::class, 'state_installation' );
+	$notice_state_property->setAccessible( true );
+	$previous_state_installation = $notice_state_property->getValue( Plugin::instance() );
+	$notice_state_property->setValue( Plugin::instance(), new class {
+		public function status() { return array( 'state' => 'ready' ); }
+		public function ensure_installed() { throw new RuntimeException( 'Notice attempted setup' ); }
+	} );
 	$render_notice = static function () use ( $notice ) { ob_start(); call_user_func( $notice ); return ob_get_clean(); };
 	$GLOBALS['pjh5pwp_screen'] = 'plugins';
 	$controller = new \Papijo\H5PThemerWordPress\Admin\Admin_Controller( static function () { throw new RuntimeException( 'Unexpected administration operation' ); } );
@@ -213,9 +238,9 @@ if ( 'compatible' === $scenario ) {
 		// Stress attribute escaping independently of route selection.
 		$GLOBALS['pjh5pwp_menu_urls'][\Papijo\H5PThemerWordPress\Admin\Admin_Controller::SLUG] .= '&probe="<test>';
 		$html = $render_notice();
-		pjh5pwp_check( strpos( $html, 'href="' . esc_url( $url . '&probe="<test>' ) . '">Papi Jo H5P Themes</a>' ) !== false, 'Registered URL is escaped in setup link' );
+		pjh5pwp_check( strpos( $html, 'href="' . esc_url( $url . '&probe="<test>' ) . '">Papijo Appearance Manager for H5P</a>' ) !== false, 'Registered URL is escaped in setup link' );
 		pjh5pwp_check( strpos( $html, '&amp;probe=&quot;&lt;test&gt;' ) !== false, 'URL cannot inject HTML attributes' );
-		foreach ( array( 'Papijo\'s H5P Themer — Setup required', 'Theme storage has not been initialized. No data has been changed.', 'To complete setup, go to H5P Content → ', 'and click Initialize theme storage.', 'Initialization requires an explicit administrator action to protect existing data.' ) as $text ) {
+		foreach ( array( 'Papijo Appearance Manager for H5P — Setup required', 'Theme storage has not been initialized. No data has been changed.', 'To complete setup, go to H5P Content → ', 'and click Initialize theme storage.', 'Initialization requires an explicit administrator action to protect existing data.' ) as $text ) {
 			pjh5pwp_check( strpos( $html, $text ) !== false, 'Absent-library setup instruction: ' . $text );
 		}
 	}
@@ -238,13 +263,14 @@ if ( 'compatible' === $scenario ) {
 	foreach ( array( 'owned_state_installation_required', 'owned_state_schema_unsupported', 'owned_state_legacy_unsupported', 'storage_write_failed', 'storage_read_failed' ) as $fault ) {
 		$store->fault = $fault;
 		$html = $render_notice();
-		pjh5pwp_check( strpos( $html, 'notice-warning' ) !== false && strpos( $html, 'Setup required' ) === false && strpos( $html, '<a ' ) === false, 'Distinct storage diagnostic without setup action: ' . $fault );
+		pjh5pwp_check( (strpos($fault,'owned_state_')===0 ? $html==='' : strpos($html,'notice-warning')!==false) && strpos($html,'Setup required')===false && strpos($html,'<a ')===false, 'State warning delegated; distinct theme diagnostic retained: '.$fault );
 	}
 	$store->fault = null;
 	pjh5pwp_check( $preserved === serialize( $store->state ) && $before_options === $GLOBALS['pjh5pwp_options'], 'Rendering preserves storage and options' );
 	unset( $GLOBALS['wpdb'] );
 	$property->setValue( Plugin::instance(), null );
+	$notice_state_property->setValue( Plugin::instance(), $previous_state_installation );
 }
-pjh5pwp_check( 'Papijo\'s H5P Themer' === $header['name'] && PJH5PWP_VERSION === $header['version'], 'Plugin header identity/version' );
-pjh5pwp_check( 'papijo-h5p-themer' === $header['domain'] && '7.4' === $header['php'] && 'GPL-3.0-or-later' === $header['license'], 'Plugin header requirements' );
+pjh5pwp_check( 'Papijo Appearance Manager for H5P' === $header['name'] && PJH5PWP_VERSION === $header['version'], 'Plugin header identity/version' );
+pjh5pwp_check( 'papijo-appearance-manager-for-h5p' === $header['domain'] && '7.4' === $header['php'] && 'GPL-3.0-or-later' === $header['license'], 'Plugin header requirements' );
 echo json_encode( array( 'scenario' => $scenario, 'checks' => $GLOBALS['pjh5pwp_checks'], 'status' => $status ) ) . PHP_EOL;

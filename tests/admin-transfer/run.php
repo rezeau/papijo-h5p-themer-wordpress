@@ -38,6 +38,15 @@ try {
 	check( false !== strpos( $preview_html, 'name="confirm" value="1" required' ), 'Explicit keyboard-accessible confirmation' );
 	$commit = transfer_commit( $preview['review'] ); $no = $commit; unset( $no['confirm'] ); reject( $factory()->submit( $no, array() ), 'import_confirmation_required' );
 	$no = $commit; $no['nonce'] = 'bad'; $reads = $store->reads; reject( $factory()->submit( $no, array() ), 'invalid_nonce' ); check( $reads === $store->reads, 'Bad commit nonce before repository access' );
+    foreach(array(transfer_post($store,'export',array('mode'=>'all')),transfer_post($store,'import_preview'),$commit) as $original){
+        $valid=$original['nonce'];$writesBefore=$store->writes;$stateBefore=$store->state;
+        foreach(array(null,array(),17,'','expired',wp_create_nonce('wrong-action'),' '.$valid,$valid."\n",'<b>'.$valid.'</b>','%41'.$valid,$valid.'\\') as $token){
+            $bad=$original;$bad['nonce']=$token;$response=$factory()->submit($bad,$original['pjh5pwp_op']==='import_preview'?$files:array());
+            check(!!$response['errors']&&!isset($response['download'])&&!isset($response['review']),'Transfer nonce rejection');
+            check($store->writes===$writesBefore&&$store->state===$stateBefore,'Transfer nonce rejection cannot write');
+        }
+        $bad=$original;unset($bad['nonce']);check(!!$factory()->submit($bad,array())['errors'],'Missing transfer nonce');
+    }
 	foreach ( array( 'payload', 'revision', 'context', 'digest', 'signature', 'expires' ) as $key ) { $bad = $commit; $bad['review'][$key] .= '0'; reject( $factory()->submit( $bad, array() ), 'invalid_review' ); }
 	$owner = '2:other-session'; reject( $factory()->submit( $commit, array() ), 'invalid_review' ); $owner = '1:session-a';
 	$owner = '1:logged-out-and-in'; reject( $factory()->submit( $commit, array() ), 'invalid_review' ); $owner = '1:session-a';

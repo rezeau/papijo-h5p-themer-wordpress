@@ -17,7 +17,7 @@ use Papijo\H5PThemerWordPress\Admin\Admin_View;
 use Papijo\H5PThemerWordPress\Admin\Admin_Controller;
 $core=isset($argv[1])?Theme_Preview::read_css($argv[1]):null;
 if(null===$core){fwrite(STDERR,"Supply the fixed official H5P variables CSS path.\n");exit(1);}
-define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-h5p-themer.php');define('PJH5PWP_VERSION','0.1.1-beta.1');
+define('PJH5PWP_FILE',dirname(__DIR__,2).'/papijo-appearance-manager-for-h5p.php');define('PJH5PWP_VERSION','0.3.2');
 $state=Schema::initial();
 $ref=array('kind'=>'builtin','id'=>'mint','version'=>Preset_Catalog::VERSION);
 $def=(new Theme_Operations())->duplicate($ref,'example','Mint example')['data'];

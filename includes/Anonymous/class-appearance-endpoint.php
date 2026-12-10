@@ -43,7 +43,8 @@ final class Appearance_Endpoint {
             if (!is_int($viewer) || $viewer<0) { return $this->response(403,$id,'identity_unavailable'); }
             if ($viewer>0) { return $this->response(409,$id,'authenticated_session'); }
             if (true!==call_user_func($this->permission)) { return $this->response(403,$id,'anonymous_disabled'); }
-            if (!wp_verify_nonce($post['nonce'],Player_Grants::action($page,$player))) { return $this->response(403,$id,'invalid_nonce'); }
+            $nonce=sanitize_text_field($post['nonce']);
+            if ($nonce!==$post['nonce']||!wp_verify_nonce($nonce,Player_Grants::action($page,$player))) { return $this->response(403,$id,'invalid_nonce'); }
             if (true!==call_user_func($this->runtime)) { return $this->response(403,$id,'runtime_unavailable'); }
             $result=$this->public->resolve($post['theme'],$post['density']);
             return $result['errors'] ? $this->response(403,$id,'appearance_unavailable') : $this->response(200,$id,null,$result);
